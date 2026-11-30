@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Plus } from '@gravity-ui/icons';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import useSWR from 'swr';
@@ -22,6 +24,7 @@ import Spinner from '@/components/elements/Spinner';
 import VirtualizedList from '@/components/elements/VirtualizedList';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/i18n/I18nProvider';
+import CreateAllocationModal from './CreateAllocationModal';
 import OwnerSelect from './OwnerSelect';
 
 const cardClass = 'flex flex-col gap-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4';
@@ -50,6 +53,7 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
     const [allocationId, setAllocationId] = useState('');
     const [additional, setAdditional] = useState<number[]>([]);
     const [allocSearch, setAllocSearch] = useState('');
+    const [createAllocationOpen, setCreateAllocationOpen] = useState(false);
 
     const [databaseLimit, setDatabaseLimit] = useState('');
     const [allocationLimit, setAllocationLimit] = useState('');
@@ -77,7 +81,7 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
     const [submitting, setSubmitting] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
 
-    const { data: allocations } = useSWR(
+    const { data: allocations, mutate: mutateAllocations } = useSWR(
         nodeId ? ['admin:create-allocations', nodeId] : null,
         () => getCreateAllocations(nodeId),
         { revalidateOnFocus: false, revalidateIfStale: false },
@@ -111,6 +115,27 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                 term ? `${allocation.alias}:${allocation.port} ${allocation.ip}`.toLowerCase().includes(term) : true,
             );
     }, [allocations, allocationId, allocSearch]);
+
+    const allocationIps = useMemo(
+        () => Array.from(new Set((allocations ?? []).map((allocation) => allocation.ip))),
+        [allocations],
+    );
+
+    const handleAllocationCreated = useCallback(
+        async (created: { ip: string; port?: number }) => {
+            setCreateAllocationOpen(false);
+
+            const next = await mutateAllocations().catch(() => undefined);
+            const match =
+                next?.find((allocation) => allocation.ip === created.ip && allocation.port === created.port) ??
+                next?.find((allocation) => allocation.ip === created.ip);
+
+            if (match) {
+                setAllocationId(String(match.id));
+            }
+        },
+        [mutateAllocations],
+    );
 
     const valueFor = (env: string, fallback: string) => environment[env] ?? fallback;
 
@@ -268,7 +293,20 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
             </div>
 
             <div className={cardClass}>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.allocation_title')}</h2>
+                <div className='flex items-center justify-between gap-3'>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.allocation_title')}</h2>
+                    <Button
+                        type='button'
+                        variant='secondary'
+                        size='sm'
+                        onClick={() => setCreateAllocationOpen(true)}
+                        disabled={!nodeId}
+                        title={!nodeId ? t('admin.servers.select_node_first') : undefined}
+                    >
+                        <Plus className='mr-1.5 size-3.5' />
+                        {t('admin.servers.new_allocation')}
+                    </Button>
+                </div>
                 <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
                     <Field label={t('admin.common.node')} error={errors.node_id} hint={t('admin.servers.node_hint')}>
                         <Dropdown
@@ -559,6 +597,16 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                     </Button>
                 </div>
             </div>
+            {createAllocationOpen &&
+                createPortal(
+                    <CreateAllocationModal
+                        nodeId={nodeId}
+                        ips={allocationIps}
+                        onClose={() => setCreateAllocationOpen(false)}
+                        onCreated={handleAllocationCreated}
+                    />,
+                    document.body,
+                )}
         </form>
     );
 };
