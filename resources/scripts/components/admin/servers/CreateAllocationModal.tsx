@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { errorToMessage, parseValidationErrors } from '@/api/admin/errors';
 import { createNodeAllocations } from '@/api/admin/nodes';
@@ -29,6 +29,14 @@ const CreateAllocationModal = ({ nodeId, ips, onClose, onCreated }: CreateAlloca
     const [ports, setPorts] = useState('');
     const [submitting, setSubmitting] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
+
+    const firstIp = ips[0];
+
+    useEffect(() => {
+        if (ip === '' && firstIp) {
+            setIp(firstIp);
+        }
+    }, [ip, firstIp]);
 
     const parsedPorts = parsePorts(ports);
     const canSubmit = ip.trim() !== '' && parsedPorts.length > 0 && !submitting;
@@ -69,17 +77,7 @@ const CreateAllocationModal = ({ nodeId, ips, onClose, onCreated }: CreateAlloca
         >
             <div className='mt-4 space-y-4'>
                 <Field label={t('admin.nodes.ip_address')} error={errors.allocation_ip}>
-                    <Input.Text
-                        list='create-server-allocation-ips'
-                        value={ip}
-                        placeholder='192.168.1.1'
-                        onChange={(event) => setIp(event.target.value)}
-                    />
-                    <datalist id='create-server-allocation-ips'>
-                        {ips.map((value) => (
-                            <option key={value} value={value} />
-                        ))}
-                    </datalist>
+                    <Input.Text value={ip} placeholder='192.168.1.1' onChange={(event) => setIp(event.target.value)} />
                 </Field>
                 <Field
                     label={t('admin.nodes.ip_alias')}
