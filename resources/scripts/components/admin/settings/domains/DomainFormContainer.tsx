@@ -290,12 +290,23 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
                                     hint={field.description}
                                     error={errors[`dns_config.${key}`]}
                                 >
-                                    <Input.Text
-                                        type={field.sensitive ? 'password' : 'text'}
-                                        autoComplete='off'
-                                        value={config[key] ?? field.default ?? ''}
-                                        onChange={(e) => setConfig({ ...config, [key]: e.target.value })}
-                                    />
+                                    {field.options ? (
+                                        <Dropdown
+                                            value={config[key] ?? field.default ?? ''}
+                                            onChange={(value) => setConfig({ ...config, [key]: value })}
+                                            options={Object.entries(field.options).map(([value, label]) => ({
+                                                value,
+                                                label,
+                                            }))}
+                                        />
+                                    ) : (
+                                        <Input.Text
+                                            type={field.sensitive ? 'password' : 'text'}
+                                            autoComplete='off'
+                                            value={config[key] ?? field.default ?? ''}
+                                            onChange={(e) => setConfig({ ...config, [key]: e.target.value })}
+                                        />
+                                    )}
                                 </Field>
                             ))}
                             {schema && Object.keys(schema).length === 0 && (

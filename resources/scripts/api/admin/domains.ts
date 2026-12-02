@@ -24,6 +24,7 @@ export interface ProviderSchemaField {
     description: string;
     sensitive?: boolean;
     default?: string | null;
+    options?: Record<string, string>;
 }
 
 export type ProviderSchema = Record<string, ProviderSchemaField>;

@@ -203,6 +203,11 @@ class OvhProvider implements DnsProviderInterface
                 'required' => false,
                 'description' => __('admin.domains.schema.ovh.endpoint'),
                 'default' => self::DEFAULT_ENDPOINT,
+                'options' => [
+                    'ovh-eu' => __('admin.domains.schema.ovh.endpoint_eu'),
+                    'ovh-ca' => __('admin.domains.schema.ovh.endpoint_ca'),
+                    'ovh-us' => __('admin.domains.schema.ovh.endpoint_us'),
+                ],
             ],
             'application_key' => [
                 'type' => 'string',

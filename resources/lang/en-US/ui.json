@@ -379,6 +379,31 @@
                     "api_key_label": "API key",
                     "api_secret": "The value Spaceship shows under \"Secret\" when the API key is created",
                     "api_secret_label": "Secret"
+                },
+                "infomaniak": {
+                    "api_token": "Infomaniak API token with access to your domains and DNS zones",
+                    "api_token_label": "API token",
+                    "zone": "Optional. The DNS zone to use, detected from the domain when left empty",
+                    "zone_label": "Zone"
+                },
+                "ovh": {
+                    "application_key": "The application key from your OVHcloud API credentials",
+                    "application_key_label": "Application key",
+                    "application_secret": "The application secret shown when the API credentials are created",
+                    "application_secret_label": "Application secret",
+                    "consumer_key": "Consumer key with GET on /domain/zone and GET, POST, PUT and DELETE on /domain/zone/*",
+                    "consumer_key_label": "Consumer key",
+                    "endpoint": "The OVHcloud region your account belongs to",
+                    "endpoint_ca": "OVHcloud Canada",
+                    "endpoint_eu": "OVHcloud Europe",
+                    "endpoint_label": "API endpoint",
+                    "endpoint_us": "OVHcloud US"
+                },
+                "porkbun": {
+                    "api_key": "Porkbun API key. API access must also be turned on for each domain in Porkbun",
+                    "api_key_label": "API key",
+                    "api_secret": "The secret API key Porkbun shows when the API key is created",
+                    "api_secret_label": "Secret API key"
                 }
             },
             "select_provider": "Select a DNS provider...",
@@ -5346,7 +5371,11 @@
                 "pds_url": "PDS URL",
                 "region": "AWS Region",
                 "secret_access_key": "Secret Access Key",
-                "session_id": "AT Protocol account"
+                "session_id": "AT Protocol account",
+                "application_key": "application key",
+                "application_secret": "application secret",
+                "consumer_key": "consumer key",
+                "endpoint": "API endpoint"
             },
             "dns_provider": "DNS provider",
             "dns_records": "dns records",
@@ -5554,9 +5583,9 @@
             "custom_nav_url_invalid": "The :attribute must be an HTTP(S) URL or internal path.",
             "database_unique": "The database name you have selected is already in use by this server.",
             "dns_access_key_id_required": "Access Key ID is required for Route53.",
-            "dns_api_key_required": "API key is required for Bunny.net and Spaceship.",
-            "dns_api_secret_required": "API secret is required for Spaceship.",
-            "dns_api_token_required": "API token is required for Cloudflare and Hetzner.",
+            "dns_api_key_required": "API key is required for Bunny.net, Spaceship and Porkbun.",
+            "dns_api_secret_required": "API secret is required for Spaceship and Porkbun.",
+            "dns_api_token_required": "API token is required for Cloudflare, Hetzner and Infomaniak.",
             "dns_config_required": "DNS configuration is required.",
             "dns_provider_invalid": "The selected DNS provider is not supported.",
             "dns_provider_required": "A DNS provider must be selected.",
@@ -5574,7 +5603,10 @@
             "revert_docker_image_confirm": "You must confirm that you understand this action cannot be undone without administrator assistance.",
             "subdomain_invalid_characters": "Subdomain contains invalid characters.",
             "subdomain_reserved": "This subdomain is reserved and cannot be used.",
-            "subdomain_taken": "This subdomain is already taken."
+            "subdomain_taken": "This subdomain is already taken.",
+            "dns_application_key_required": "Application key is required for OVHcloud.",
+            "dns_application_secret_required": "Application secret is required for OVHcloud.",
+            "dns_consumer_key_required": "Consumer key is required for OVHcloud."
         },
         "max": {
             "array": "The :attribute may not have more than :max items.",
