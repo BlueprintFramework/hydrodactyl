@@ -1,11 +1,11 @@
 <h1 align="center">Hydrodactyl — Local Development</h1>
 
 <p align="center">
-  <img src="https://shieldcn.dev/badge/Formatted%20with-Biome-93c5fd.svg?logo=biome" alt="Formatted with Biome">
-  <img src="https://shieldcn.dev/badge/Linted%20with-Biome-93c5fd.svg?logo=biome" alt="Linted with Biome">
+  <img src="https://shieldcn.dev/badge/Formatted%20with-Biome-93c5fd.svg?logo=biome" alt="Formatted with Biome" />
+  <img src="https://shieldcn.dev/badge/Linted%20with-Biome-93c5fd.svg?logo=biome" alt="Linted with Biome" />
 </p>
 
-<br/>
+<br />
 
 This guide covers setting up a local Hydrodactyl development environment. For production deployments, see the [Installation Guide](https://hydrodactyl.dev/docs/hydrodactyl/installation).
 
@@ -14,13 +14,13 @@ This guide covers setting up a local Hydrodactyl development environment. For pr
 
 ## Prerequisites
 
-| Tool | Version |
-| --- | --- |
-| PHP | `^8.4` |
-| Node.js | `>= 22.13` |
-| pnpm | `11.x` (see [`package.json`](./package.json)) |
-| Lerd | Latest (used for the dev environment, see [`.lerd.yaml`](./.lerd.yaml)) |
-| Docker | Optional, for containerized development |
+| Tool    | Version                                                                 |
+| ------- | ----------------------------------------------------------------------- |
+| PHP     | `^8.4`                                                                  |
+| Node.js | `>= 22.13`                                                              |
+| pnpm    | `11.x` (see [`package.json`](./package.json))                           |
+| Lerd    | Latest (used for the dev environment, see [`.lerd.yaml`](./.lerd.yaml)) |
+| Docker  | Optional, for containerized development                                 |
 
 > [!NOTE]
 > Windows is supported for **local development only**.
@@ -48,16 +48,16 @@ On first boot, navigate to `http://localhost:3000` and complete the setup wizard
 
 The following commands are defined in [`package.json`](./package.json):
 
-| Script | Description |
-| --- | --- |
-| `pnpm dev` | Start the Vite development server with hot reload |
-| `pnpm dev:setup` | Bootstrap the full local development environment |
-| `pnpm build` | Build frontend assets |
-| `pnpm lint` | Run Biome and apply fixes |
-| `pnpm check` | Run Biome checks |
-| `pnpm test` | Run the PHPUnit test suite |
-| `pnpm test:unit` | Run the unit test suite only |
-| `pnpm test:integration` | Run the integration test suite only |
+| Script                  | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `pnpm dev`              | Start the Vite development server with hot reload |
+| `pnpm dev:setup`        | Bootstrap the full local development environment  |
+| `pnpm build`            | Build frontend assets                             |
+| `pnpm lint`             | Run Biome and apply fixes                         |
+| `pnpm check`            | Run Biome checks                                  |
+| `pnpm test`             | Run the PHPUnit test suite                        |
+| `pnpm test:unit`        | Run the unit test suite only                      |
+| `pnpm test:integration` | Run the integration test suite only               |
 
 ## Running the test suite
 
