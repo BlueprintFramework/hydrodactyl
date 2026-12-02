@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import { useNode, useNodeStatus } from '@/api/admin/useNodes';
 import Spinner from '@/components/elements/Spinner';
 import { useTranslation } from '@/i18n/I18nProvider';
+import { regionLabel } from '@/lib/regions';
 import { cn } from '@/lib/utils';
 import CalagopusNodePanel from './CalagopusNodePanel';
 
@@ -56,7 +57,7 @@ const Stat = ({ label, value }: { label: string; value: string }) => (
 );
 
 const NodeOverviewContainer = () => {
-    const { t } = useTranslation();
+    const { t, locale } = useTranslation();
     const { id } = useParams<'id'>();
     const { data: node } = useNode(id);
     const { data: status } = useNodeStatus(id);
@@ -106,6 +107,7 @@ const NodeOverviewContainer = () => {
                 <Stat label={t('ui.admin.nodes.internal_fqdn')} value={node.internal_fqdn || '—'} />
                 <Stat label={t('ui.admin.nodes.scheme')} value={node.scheme.toUpperCase()} />
                 <Stat label={t('ui.admin.nodes.location')} value={node.location?.short ?? '—'} />
+                <Stat label={t('ui.admin.locations.region')} value={regionLabel(node.region, locale) || '—'} />
                 <Stat label={t('ui.admin.nodes.daemon')} value={node.daemonType} />
                 <Stat label={t('ui.admin.nodes.backup_storage')} value={node.backupDisk.replace(/_/g, ' ')} />
                 <Stat label={t('ui.common.server')} value={String(node.servers_count)} />

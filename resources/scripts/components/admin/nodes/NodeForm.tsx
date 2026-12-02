@@ -5,6 +5,7 @@ import Dropdown from '@/components/elements/Dropdown';
 import { Input } from '@/components/elements/inputs';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/i18n/I18nProvider';
+import { regionLabel } from '@/lib/regions';
 
 export const emptyNodeValues: NodeValues = {
     name: '',
@@ -59,7 +60,7 @@ const NodeForm = ({
     resetSecret,
     onResetSecretChange,
 }: Props) => {
-    const { t } = useTranslation();
+    const { t, locale } = useTranslation();
     const [values, setValues] = useState<NodeValues>(initialValues);
 
     const set = <K extends keyof NodeValues>(key: K, value: NodeValues[K]) =>
@@ -111,7 +112,10 @@ const NodeForm = ({
                                 options={options.locations.map((location) => ({
                                     value: String(location.id),
                                     label: location.short,
-                                    description: location.long ?? undefined,
+                                    description:
+                                        [regionLabel(location.region, locale), location.long]
+                                            .filter(Boolean)
+                                            .join(' · ') || undefined,
                                 }))}
                             />
                         </Field>

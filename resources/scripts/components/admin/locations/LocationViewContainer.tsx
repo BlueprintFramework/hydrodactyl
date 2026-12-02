@@ -12,7 +12,9 @@ import PageContentBlock from '@/components/elements/PageContentBlock';
 import Spinner from '@/components/elements/Spinner';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/i18n/I18nProvider';
+import { regionLabel } from '@/lib/regions';
 import { cn } from '@/lib/utils';
+import RegionFields from './RegionFields';
 
 const formatMib = (mib: number): string => {
     if (!mib) return '0 B';
@@ -60,6 +62,8 @@ const LocationDetails = ({ location, onSaved }: { location: AdminLocationDetail;
     const navigate = useNavigate();
     const [short, setShort] = useState(location.short);
     const [long, setLong] = useState(location.long ?? '');
+    const [regionFlag, setRegionFlag] = useState(location.region?.flag ?? '');
+    const [regionName, setRegionName] = useState(location.region?.name ?? '');
     const [submitting, setSubmitting] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [confirmDelete, setConfirmDelete] = useState(false);
@@ -70,7 +74,7 @@ const LocationDetails = ({ location, onSaved }: { location: AdminLocationDetail;
         setErrors({});
 
         try {
-            await updateLocation(location.id, { short, long });
+            await updateLocation(location.id, { short, long, region_flag: regionFlag, region_name: regionName });
             await onSaved();
             toast.success(t('ui.admin.locations.updated'));
         } catch (error) {
@@ -113,6 +117,13 @@ const LocationDetails = ({ location, onSaved }: { location: AdminLocationDetail;
                         <Field label={t('ui.admin.common.description')} error={errors.long}>
                             <Input.Text value={long} onChange={(event) => setLong(event.target.value)} />
                         </Field>
+                        <RegionFields
+                            flag={regionFlag}
+                            name={regionName}
+                            onFlagChange={setRegionFlag}
+                            onNameChange={setRegionName}
+                            errors={errors}
+                        />
                         <div className='flex justify-end'>
                             <Button type='submit' disabled={submitting}>
                                 {t('ui.common.save')}
@@ -207,7 +218,7 @@ const LocationDetails = ({ location, onSaved }: { location: AdminLocationDetail;
 };
 
 const LocationViewContainer = () => {
-    const { t } = useTranslation();
+    const { t, locale } = useTranslation();
     const { id } = useParams<'id'>();
     const { data: location, error, isLoading, mutate } = useLocation(id);
 
@@ -232,6 +243,7 @@ const LocationViewContainer = () => {
     return (
         <PageContentBlock title={location.short}>
             <MainPageHeader direction='column' title={location.short}>
+                {location.region && <p className='text-sm text-cream-100'>{regionLabel(location.region, locale)}</p>}
                 <p className='text-sm text-neutral-400'>{location.long || t('ui.admin.locations.no_description')}</p>
             </MainPageHeader>
 

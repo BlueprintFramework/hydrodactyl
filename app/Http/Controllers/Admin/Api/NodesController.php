@@ -33,8 +33,7 @@ class NodesController extends Controller
         private LocationRepositoryInterface $locationRepository,
         private DaemonConfigurationRepository $daemonConfigurationRepository,
         private DaemonVersionService $daemonVersionService,
-    ) {
-    }
+    ) {}
 
     /**
      * Return a paginated list of nodes with their resource usage.
@@ -184,12 +183,13 @@ class NodesController extends Controller
     private function optionsData(): array
     {
         return [
-            'locations' => $this->locationRepository->setColumns(['id', 'short', 'long'])
+            'locations' => $this->locationRepository->setColumns(['id', 'short', 'long', 'region_flag', 'region_name'])
                 ->all()
-                ->map(fn ($location) => [
+                ->map(fn($location) => [
                     'id' => $location->id,
                     'short' => $location->short,
                     'long' => $location->long,
+                    'region' => $location->region(),
                 ])
                 ->values(),
             'daemonTypes' => DaemonType::values(),
@@ -197,7 +197,7 @@ class NodesController extends Controller
             's3Buckets' => S3::where('enabled', true)
                 ->orderBy('name')
                 ->get(['id', 'name', 'bucket_name'])
-                ->map(fn ($s3) => ['id' => $s3->id, 'name' => $s3->name, 'bucket_name' => $s3->bucket_name])
+                ->map(fn($s3) => ['id' => $s3->id, 'name' => $s3->name, 'bucket_name' => $s3->bucket_name])
                 ->values(),
             's3Required' => [
                 Adapters::ADAPTER_WINGS_S3->value,
@@ -222,6 +222,7 @@ class NodesController extends Controller
                 'short' => $node->location->short,
                 'long' => $node->location->long,
             ] : null,
+            'region' => $node->relationLoaded('location') && $node->location ? $node->location->region() : null,
             'fqdn' => $node->fqdn,
             'internal_fqdn' => $node->internal_fqdn,
             'scheme' => $node->scheme,

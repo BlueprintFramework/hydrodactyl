@@ -9,6 +9,7 @@ import PageContentBlock from '@/components/elements/PageContentBlock';
 import PaginationFooter from '@/components/elements/table/PaginationFooter';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/i18n/I18nProvider';
+import { regionLabel } from '@/lib/regions';
 import { cn } from '@/lib/utils';
 
 const formatBytes = (bytes: number): string => {
@@ -137,7 +138,7 @@ const ServerStatus = ({ id }: { id: number }) => {
 };
 
 const NodesContainer = () => {
-    const { t } = useTranslation();
+    const { t, locale } = useTranslation();
     const [page, setPage] = useState(1);
     const [searchTerm, setSearchTerm] = useState('');
     const [search] = useDebounce(searchTerm, 300);
@@ -199,7 +200,14 @@ const NodesContainer = () => {
                                         </span>
                                     )}
                                 </td>
-                                <td className='px-4 py-3 text-cream-400/70'>{node.location?.short ?? '—'}</td>
+                                <td className='px-4 py-3 text-cream-400/70'>
+                                    {node.location?.short ?? '—'}
+                                    {node.region && (
+                                        <span className='block text-xs text-cream-400/50'>
+                                            {regionLabel(node.region, locale)}
+                                        </span>
+                                    )}
+                                </td>
                                 <td className='px-4 py-3'>
                                     <UsageBar
                                         percent={node.memory_percent}

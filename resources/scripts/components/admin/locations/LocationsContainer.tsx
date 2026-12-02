@@ -12,7 +12,9 @@ import PageContentBlock from '@/components/elements/PageContentBlock';
 import Spinner from '@/components/elements/Spinner';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/i18n/I18nProvider';
+import { regionLabel } from '@/lib/regions';
 import { cn } from '@/lib/utils';
+import RegionFields from './RegionFields';
 
 const formatMib = (mib: number): string => {
     if (!mib) return '0 B';
@@ -39,6 +41,8 @@ const CreateLocationDialog = ({
     const { t } = useTranslation();
     const [short, setShort] = useState('');
     const [long, setLong] = useState('');
+    const [regionFlag, setRegionFlag] = useState('');
+    const [regionName, setRegionName] = useState('');
     const [submitting, setSubmitting] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -53,10 +57,12 @@ const CreateLocationDialog = ({
         setErrors({});
 
         try {
-            const location = await createLocation({ short, long });
+            const location = await createLocation({ short, long, region_flag: regionFlag, region_name: regionName });
             toast.success(t('ui.admin.locations.created'));
             setShort('');
             setLong('');
+            setRegionFlag('');
+            setRegionName('');
             onCreated(location);
             onClose();
         } catch (error) {
@@ -92,6 +98,13 @@ const CreateLocationDialog = ({
                     >
                         <Input.Text value={long} onChange={(event) => setLong(event.target.value)} />
                     </Field>
+                    <RegionFields
+                        flag={regionFlag}
+                        name={regionName}
+                        onFlagChange={setRegionFlag}
+                        onNameChange={setRegionName}
+                        errors={errors}
+                    />
                     <Dialog.Footer>
                         <Button type='button' variant='secondary' onClick={close} disabled={submitting}>
                             {t('ui.common.cancel')}
@@ -107,7 +120,7 @@ const CreateLocationDialog = ({
 };
 
 const LocationsContainer = () => {
-    const { t } = useTranslation();
+    const { t, locale } = useTranslation();
     const navigate = useNavigate();
     const { data, mutate } = useLocations();
     const [createOpen, setCreateOpen] = useState(false);
@@ -137,6 +150,7 @@ const LocationsContainer = () => {
                             <th className='px-4 py-3'>{t('ui.admin.common.id')}</th>
                             <th className='px-4 py-3'>{t('ui.admin.locations.short_code')}</th>
                             <th className='px-4 py-3'>{t('ui.admin.common.description')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.locations.region')}</th>
                             <th className='px-4 py-3 text-center'>{t('ui.admin.locations.memory_alloc')}</th>
                             <th className='px-4 py-3 text-center'>{t('ui.admin.locations.disk_alloc')}</th>
                             <th className='px-4 py-3 text-center'>{t('ui.admin.common.nodes')}</th>
@@ -156,6 +170,9 @@ const LocationsContainer = () => {
                                     </Link>
                                 </td>
                                 <td className='px-4 py-3 text-cream-400/70'>{location.long}</td>
+                                <td className='px-4 py-3 text-cream-400/70'>
+                                    {regionLabel(location.region, locale) || '—'}
+                                </td>
                                 <td className='px-4 py-3 text-center'>
                                     <span
                                         className={cn(percentColor(location.memory_percent))}
@@ -184,7 +201,7 @@ const LocationsContainer = () => {
                         ))}
                         {data.length === 0 && (
                             <tr>
-                                <td colSpan={7} className='px-4 py-8 text-center text-cream-400/50'>
+                                <td colSpan={8} className='px-4 py-8 text-center text-cream-400/50'>
                                     {t('ui.admin.locations.empty')}
                                 </td>
                             </tr>

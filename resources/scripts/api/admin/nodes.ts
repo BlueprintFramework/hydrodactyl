@@ -1,9 +1,11 @@
 import http, { getPaginationSet, type PaginatedResult } from '@/api/http';
+import type { Region } from '@/lib/regions';
 
 export interface NodeLocation {
     id: number;
     short: string;
     long: string | null;
+    region?: Region | null;
 }
 
 export interface AdminNode {
@@ -13,6 +15,8 @@ export interface AdminNode {
     description: string | null;
     location_id: number;
     location: NodeLocation | null;
+    /** Inherited from the node's location. */
+    region: Region | null;
     fqdn: string;
     internal_fqdn: string | null;
     scheme: string;

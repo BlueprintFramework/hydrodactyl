@@ -1,9 +1,18 @@
 import http from '@/api/http';
+import type { Region } from '@/lib/regions';
 
 export interface AdminLocation {
     id: number;
     short: string;
     long: string | null;
+    region: Region | null;
+}
+
+export interface LocationValues {
+    short: string;
+    long: string;
+    region_flag: string;
+    region_name: string;
 }
 
 export interface AdminLocationListItem extends AdminLocation {
@@ -44,10 +53,10 @@ export const getLocations = (): Promise<AdminLocationListItem[]> =>
 export const getLocation = (id: number | string): Promise<AdminLocationDetail> =>
     http.get(`/admin/api/locations/${id}`).then(({ data }) => data.data);
 
-export const createLocation = (values: { short: string; long: string }): Promise<AdminLocation> =>
+export const createLocation = (values: LocationValues): Promise<AdminLocation> =>
     http.post('/admin/api/locations', values).then(({ data }) => data.data);
 
-export const updateLocation = (id: number | string, values: { short: string; long: string }): Promise<AdminLocation> =>
+export const updateLocation = (id: number | string, values: LocationValues): Promise<AdminLocation> =>
     http.patch(`/admin/api/locations/${id}`, values).then(({ data }) => data.data);
 
 export const deleteLocation = (id: number | string): Promise<void> =>
