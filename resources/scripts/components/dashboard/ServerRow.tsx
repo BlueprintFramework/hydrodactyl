@@ -121,6 +121,9 @@ const ServerRow = ({ server, className, hideGroup, dragHandleProps }: ServerRowP
     return (
         <StatusIndicatorBox
             as={Link}
+            // Firefox starts a native link drag on anchors, which prevents the
+            // parent draggable row from receiving the drag events.
+            draggable={false}
             to={`/server/${server.id}`}
             className={`${className} group bg-mocha-500 hover:bg-mocha-400 border border-[1px] border-mocha-400 hover:border-mocha-400`}
             $status={stats?.status || 'offline'}
