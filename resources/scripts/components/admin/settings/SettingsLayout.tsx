@@ -15,6 +15,7 @@ const SettingsLayout = () => {
         { label: t('admin.settings.tab_captcha'), to: '/settings/captcha' },
         { label: t('admin.settings.tab_domains'), to: '/settings/domains' },
         { label: t('admin.settings.tab_custom_nav'), to: '/settings/custom-navigation' },
+        { label: t('admin.settings.tab_holiday'), to: '/settings/holiday-themes' },
         { label: t('admin.settings.tab_branding'), to: '/settings/logo' },
         { label: t('admin.settings.tab_advanced'), to: '/settings/advanced' },
     ];

@@ -13,6 +13,7 @@ import AppearanceToaster from '@/components/AppearanceToaster';
 import AuthenticatedRoute from '@/components/elements/AuthenticatedRoute';
 import { NotFound } from '@/components/elements/ScreenBlock';
 import Spinner from '@/components/elements/Spinner';
+import HolidayThemes from '@/components/holiday/HolidayThemes';
 import I18nProvider from '@/i18n/I18nProvider';
 
 import { store } from '@/state';
@@ -42,6 +43,7 @@ const App = () => {
                         >
                             <AppearanceToaster />
                             <BrowserRouter>
+                                <HolidayThemes />
                                 <Routes>
                                     <Route
                                         path='/setup/*'

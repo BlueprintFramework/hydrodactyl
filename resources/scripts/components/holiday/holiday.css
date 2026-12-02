@@ -1,0 +1,195 @@
+/* Holiday themes. Pure CSS animation, drawn above the panel, never blocking clicks. */
+
+.hd-holiday {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hd-holiday__tint {
+    position: absolute;
+    inset: 0;
+}
+
+.hd-holiday--halloween .hd-holiday__tint {
+    background: radial-gradient(120% 60% at 50% 110%, rgb(255 117 24 / 0.16), transparent 70%);
+}
+
+.hd-holiday--christmas .hd-holiday__tint {
+    background: radial-gradient(120% 50% at 50% -10%, rgb(180 215 255 / 0.12), transparent 70%);
+}
+
+.hd-holiday--easter .hd-holiday__tint {
+    background:
+        radial-gradient(60% 40% at 0% 100%, rgb(255 182 217 / 0.14), transparent 70%),
+        radial-gradient(60% 40% at 100% 100%, rgb(168 230 207 / 0.14), transparent 70%);
+}
+
+/* Christmas: snowflakes */
+
+.hd-snowflake {
+    position: absolute;
+    top: -8vh;
+    left: var(--x);
+    font-size: var(--size);
+    line-height: 1;
+    color: rgb(255 255 255 / var(--alpha));
+    text-shadow: 0 0 6px rgb(190 220 255 / 0.6);
+    animation:
+        hd-snow-fall var(--fall) linear var(--delay) infinite,
+        hd-snow-sway var(--sway) ease-in-out var(--delay) infinite alternate;
+    will-change: transform;
+}
+
+@keyframes hd-snow-fall {
+    from {
+        top: -8vh;
+    }
+    to {
+        top: 108vh;
+    }
+}
+
+@keyframes hd-snow-sway {
+    from {
+        transform: translateX(-18px) rotate(-20deg);
+    }
+    to {
+        transform: translateX(18px) rotate(20deg);
+    }
+}
+
+/* Halloween: bats, ghosts, pumpkins */
+
+.hd-bat {
+    position: absolute;
+    top: var(--y);
+    left: -10vw;
+    font-size: var(--size);
+    line-height: 1;
+    animation:
+        hd-bat-fly var(--fly) linear var(--delay) infinite,
+        hd-bat-flap 0.5s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes hd-bat-fly {
+    from {
+        transform: translateX(0) translateY(0);
+    }
+    25% {
+        transform: translateX(30vw) translateY(-24px);
+    }
+    50% {
+        transform: translateX(60vw) translateY(16px);
+    }
+    75% {
+        transform: translateX(90vw) translateY(-20px);
+    }
+    to {
+        transform: translateX(120vw) translateY(0);
+    }
+}
+
+@keyframes hd-bat-flap {
+    from {
+        scale: 1 1;
+    }
+    to {
+        scale: 1 0.7;
+    }
+}
+
+.hd-ghost {
+    position: absolute;
+    bottom: -12vh;
+    left: var(--x);
+    font-size: var(--size);
+    line-height: 1;
+    opacity: 0;
+    filter: drop-shadow(0 0 8px rgb(255 255 255 / 0.5));
+    animation: hd-ghost-float var(--float) ease-in-out var(--delay) infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes hd-ghost-float {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.55;
+    }
+    50% {
+        transform: translateY(-60vh) translateX(40px);
+    }
+    85% {
+        opacity: 0.55;
+    }
+    100% {
+        transform: translateY(-125vh) translateX(-30px);
+        opacity: 0;
+    }
+}
+
+.hd-pumpkin {
+    position: absolute;
+    bottom: 4px;
+    font-size: var(--size);
+    line-height: 1;
+    filter: drop-shadow(0 0 10px rgb(255 140 0 / 0.55));
+    animation: hd-pumpkin-glow 2.6s ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes hd-pumpkin-glow {
+    from {
+        filter: drop-shadow(0 0 4px rgb(255 140 0 / 0.3));
+    }
+    to {
+        filter: drop-shadow(0 0 14px rgb(255 140 0 / 0.8));
+    }
+}
+
+/* Easter: the hidden egg */
+
+.hd-egg {
+    position: fixed;
+    z-index: 45;
+    width: 22px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: var(--egg-bg);
+    box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.12);
+    opacity: 0.4;
+    cursor: pointer;
+    pointer-events: auto;
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.hd-egg:hover,
+.hd-egg:focus-visible {
+    opacity: 1;
+    transform: scale(1.25) rotate(-8deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hd-snowflake,
+    .hd-bat,
+    .hd-ghost {
+        display: none;
+    }
+
+    .hd-pumpkin {
+        animation: none;
+    }
+
+    .hd-egg {
+        transition: none;
+    }
+}

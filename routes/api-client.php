@@ -52,6 +52,9 @@ Route::prefix('/account')->middleware(AccountSubject::class)->group(function () 
     Route::put('/password', [Client\AccountController::class, 'updatePassword'])->name('api:client.account.update-password');
     Route::put('/language', [Client\AccountController::class, 'updateLanguage'])->name('api:client.account.update-language');
 
+    Route::get('/easter-egg', [Client\EasterEggController::class, 'show'])->name('api:client.account.easter-egg');
+    Route::post('/easter-egg', [Client\EasterEggController::class, 'store'])->name('api:client.account.easter-egg.claim');
+
     Route::get('/activity', Client\ActivityLogController::class)->name('api:client.account.activity');
     Route::get('/activity/events', [Client\ActivityLogController::class, 'events'])->name('api:client.account.activity-events');
 

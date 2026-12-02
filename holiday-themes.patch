@@ -1,0 +1,1350 @@
+diff --git a/app/Http/Controllers/Admin/Api/SettingsController.php b/app/Http/Controllers/Admin/Api/SettingsController.php
+index d86cf8d..f1aa791 100644
+--- a/app/Http/Controllers/Admin/Api/SettingsController.php
++++ b/app/Http/Controllers/Admin/Api/SettingsController.php
+@@ -17,6 +17,8 @@ use Pterodactyl\Http\Requests\Admin\Settings\MailSettingsFormRequest;
+ use Pterodactyl\Http\Requests\Admin\Settings\AdvancedSettingsFormRequest;
+ use Pterodactyl\Http\Requests\Admin\Settings\CaptchaSettingsFormRequest;
+ use Pterodactyl\Http\Requests\Admin\Settings\CustomNavigationSettingsFormRequest;
++use Pterodactyl\Http\Requests\Admin\Settings\HolidayThemesSettingsFormRequest;
++use Pterodactyl\Services\Holiday\HolidayThemeService;
+ 
+ class SettingsController extends Controller
+ {
+@@ -30,6 +32,7 @@ class SettingsController extends Controller
+         private Encrypter $encrypter,
+         private Kernel $kernel,
+         private SettingsRepositoryInterface $settings,
++        private HolidayThemeService $holidayThemes,
+     ) {
+     }
+ 
+@@ -94,6 +97,7 @@ class SettingsController extends Controller
+             'custom_navigation' => [
+                 'items' => $items,
+             ],
++            'holiday_themes' => $this->holidayThemes->config(),
+             'languages' => $this->getAvailableLanguages(true),
+         ]);
+     }
+@@ -144,6 +148,14 @@ class SettingsController extends Controller
+         return $this->store($request->normalize());
+     }
+ 
++    /**
++     * Update the holiday theme settings.
++     */
++    public function updateHolidayThemes(HolidayThemesSettingsFormRequest $request): JsonResponse
++    {
++        return $this->store($request->normalize());
++    }
++
+     /**
+      * Persist a set of settings keys and restart the queue worker.
+      */
+diff --git a/app/Http/Controllers/Api/Client/EasterEggController.php b/app/Http/Controllers/Api/Client/EasterEggController.php
+new file mode 100644
+index 0000000..fd00e7d
+--- /dev/null
++++ b/app/Http/Controllers/Api/Client/EasterEggController.php
+@@ -0,0 +1,68 @@
++<?php
++
++namespace Pterodactyl\Http\Controllers\Api\Client;
++
++use Illuminate\Http\Request;
++use Illuminate\Http\JsonResponse;
++use Illuminate\Support\Arr;
++use Illuminate\Support\Facades\DB;
++use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
++use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
++use Pterodactyl\Services\Holiday\HolidayThemeService;
++
++class EasterEggController extends ClientApiController
++{
++    public function __construct(private HolidayThemeService $themes)
++    {
++        parent::__construct();
++    }
++
++    /**
++     * Whether the authenticated user can still find an egg this year.
++     */
++    public function show(Request $request): JsonResponse
++    {
++        $year = $this->themes->currentYear();
++
++        $found = DB::table('easter_egg_claims')
++            ->where('user_id', $request->user()->id)
++            ->where('year', $year)
++            ->exists();
++
++        return new JsonResponse([
++            'available' => $this->themes->active() === 'easter' && !$found,
++            'found' => $found,
++            'year' => $year,
++        ]);
++    }
++
++    /**
++     * Claim this year's egg and receive a random hidden message. Each user can
++     * do this once per year; the unique index makes it safe against races.
++     */
++    public function store(Request $request): JsonResponse
++    {
++        if ($this->themes->active() !== 'easter') {
++            throw new NotFoundHttpException();
++        }
++
++        $year = $this->themes->currentYear();
++        $messages = trans('holiday.easter.messages');
++        $message = is_array($messages) && count($messages) > 0
++            ? (string) Arr::random($messages)
++            : 'Happy Easter!';
++
++        $inserted = DB::table('easter_egg_claims')->insertOrIgnore([
++            'user_id' => $request->user()->id,
++            'year' => $year,
++            'message' => $message,
++            'created_at' => now(),
++        ]);
++
++        if ($inserted === 0) {
++            throw new ConflictHttpException(__('holiday.easter.already_found'));
++        }
++
++        return new JsonResponse(['message' => $message, 'year' => $year]);
++    }
++}
+diff --git a/app/Http/Requests/Admin/Settings/HolidayThemesSettingsFormRequest.php b/app/Http/Requests/Admin/Settings/HolidayThemesSettingsFormRequest.php
+new file mode 100644
+index 0000000..c90f6a8
+--- /dev/null
++++ b/app/Http/Requests/Admin/Settings/HolidayThemesSettingsFormRequest.php
+@@ -0,0 +1,33 @@
++<?php
++
++namespace Pterodactyl\Http\Requests\Admin\Settings;
++
++use Pterodactyl\Http\Requests\Admin\AdminFormRequest;
++
++class HolidayThemesSettingsFormRequest extends AdminFormRequest
++{
++    public function rules(): array
++    {
++        return [
++            'app:holiday_themes' => 'required|array',
++            'app:holiday_themes.halloween' => 'required|boolean',
++            'app:holiday_themes.christmas' => 'required|boolean',
++            'app:holiday_themes.easter' => 'required|boolean',
++            'app:holiday_themes.always_on' => 'required|boolean',
++        ];
++    }
++
++    public function normalize(?array $only = null): array
++    {
++        $input = (array) $this->input('app:holiday_themes', []);
++
++        return [
++            'app:holiday_themes' => json_encode([
++                'halloween' => filter_var($input['halloween'] ?? false, FILTER_VALIDATE_BOOLEAN),
++                'christmas' => filter_var($input['christmas'] ?? false, FILTER_VALIDATE_BOOLEAN),
++                'easter' => filter_var($input['easter'] ?? false, FILTER_VALIDATE_BOOLEAN),
++                'always_on' => filter_var($input['always_on'] ?? false, FILTER_VALIDATE_BOOLEAN),
++            ]),
++        ];
++    }
++}
+diff --git a/app/Http/ViewComposers/AssetComposer.php b/app/Http/ViewComposers/AssetComposer.php
+index f33c54a..a081e08 100644
+--- a/app/Http/ViewComposers/AssetComposer.php
++++ b/app/Http/ViewComposers/AssetComposer.php
+@@ -5,6 +5,7 @@ namespace Pterodactyl\Http\ViewComposers;
+ use Illuminate\View\View;
+ use Illuminate\Support\Facades\Storage;
+ use Pterodactyl\Services\Captcha\CaptchaManager;
++use Pterodactyl\Services\Holiday\HolidayThemeService;
+ use Pterodactyl\Traits\Helpers\AvailableLanguages;
+ use Pterodactyl\Contracts\Repository\SettingsRepositoryInterface;
+ 
+@@ -18,8 +19,11 @@ class AssetComposer
+     protected CaptchaManager $captcha;
+     protected SettingsRepositoryInterface $settings;
+ 
+-    public function __construct(CaptchaManager $captcha, SettingsRepositoryInterface $settings)
+-    {
++    public function __construct(
++        CaptchaManager $captcha,
++        SettingsRepositoryInterface $settings,
++        protected HolidayThemeService $holidayThemes,
++    ) {
+         $this->captcha = $captcha;
+         $this->settings = $settings;
+     }
+@@ -47,6 +51,7 @@ class AssetComposer
+             'timezone' => config('app.timezone') ?? '',
+             'logo' => $logoUrl,
+             'customNavItems' => $this->getCustomNavItems(),
++            'holidayTheme' => $this->holidayThemes->active(),
+             'locales' => collect($this->getAvailableLanguages(true))
+                 ->map(fn ($name, $code) => ['code' => $code, 'name' => $name])
+                 ->values()
+diff --git a/app/Providers/SettingsServiceProvider.php b/app/Providers/SettingsServiceProvider.php
+index e83bb5c..2d7cf2e 100644
+--- a/app/Providers/SettingsServiceProvider.php
++++ b/app/Providers/SettingsServiceProvider.php
+@@ -30,6 +30,7 @@ class SettingsServiceProvider extends ServiceProvider
+     'app:logo:value',
+     'app:brand_color',
+     'app:custom_nav_items',
++    'app:holiday_themes',
+     'pterodactyl:client_features:allocations:enabled',
+     'pterodactyl:client_features:allocations:range_start',
+     'pterodactyl:client_features:allocations:range_end',
+diff --git a/app/Services/Holiday/HolidayThemeService.php b/app/Services/Holiday/HolidayThemeService.php
+new file mode 100644
+index 0000000..c03a2e4
+--- /dev/null
++++ b/app/Services/Holiday/HolidayThemeService.php
+@@ -0,0 +1,113 @@
++<?php
++
++namespace Pterodactyl\Services\Holiday;
++
++use Carbon\CarbonImmutable;
++
++class HolidayThemeService
++{
++    /**
++     * Every theme the panel knows about, in priority order. When several are
++     * enabled and in season at the same time the first one wins.
++     */
++    public const THEMES = ['halloween', 'christmas', 'easter'];
++
++    /**
++     * The admin configuration, normalized so missing keys are always false.
++     *
++     * @return array{halloween: bool, christmas: bool, easter: bool, always_on: bool}
++     */
++    public function config(): array
++    {
++        $raw = json_decode((string) config('app.holiday_themes', '{}'), true);
++        $raw = is_array($raw) ? $raw : [];
++
++        return [
++            'halloween' => (bool) ($raw['halloween'] ?? false),
++            'christmas' => (bool) ($raw['christmas'] ?? false),
++            'easter' => (bool) ($raw['easter'] ?? false),
++            'always_on' => (bool) ($raw['always_on'] ?? false),
++        ];
++    }
++
++    /**
++     * The theme that should currently be shown, or null when none applies.
++     */
++    public function active(?CarbonImmutable $now = null): ?string
++    {
++        $now ??= CarbonImmutable::now();
++        $config = $this->config();
++
++        foreach (self::THEMES as $theme) {
++            if (!$config[$theme]) {
++                continue;
++            }
++
++            if ($config['always_on'] || $this->inSeason($theme, $now)) {
++                return $theme;
++            }
++        }
++
++        return null;
++    }
++
++    /**
++     * The year used to limit egg hunting to one find per user per year.
++     */
++    public function currentYear(?CarbonImmutable $now = null): int
++    {
++        return ($now ?? CarbonImmutable::now())->year;
++    }
++
++    /**
++     * Whether the given date falls inside a theme's automatic window:
++     *
++     *  - halloween: 15 October to 1 November
++     *  - christmas: 1 December to 31 December
++     *  - easter:    two weeks before Easter Sunday up to Easter Monday
++     */
++    public function inSeason(string $theme, CarbonImmutable $now): bool
++    {
++        $today = $now->startOfDay();
++
++        return match ($theme) {
++            'halloween' => $today->between(
++                CarbonImmutable::create($today->year, 10, 15)->startOfDay(),
++                CarbonImmutable::create($today->year, 11, 1)->endOfDay(),
++            ),
++            'christmas' => $today->between(
++                CarbonImmutable::create($today->year, 12, 1)->startOfDay(),
++                CarbonImmutable::create($today->year, 12, 31)->endOfDay(),
++            ),
++            'easter' => $today->between(
++                $this->easterSunday($today->year)->subDays(14)->startOfDay(),
++                $this->easterSunday($today->year)->addDay()->endOfDay(),
++            ),
++            default => false,
++        };
++    }
++
++    /**
++     * Easter Sunday for a Gregorian year (Meeus/Jones/Butcher algorithm). This
++     * avoids depending on PHP's optional calendar extension.
++     */
++    public function easterSunday(int $year): CarbonImmutable
++    {
++        $a = $year % 19;
++        $b = intdiv($year, 100);
++        $c = $year % 100;
++        $d = intdiv($b, 4);
++        $e = $b % 4;
++        $f = intdiv($b + 8, 25);
++        $g = intdiv($b - $f + 1, 3);
++        $h = (19 * $a + $b - $d - $g + 15) % 30;
++        $i = intdiv($c, 4);
++        $k = $c % 4;
++        $l = (32 + 2 * $e + 2 * $i - $h - $k) % 7;
++        $m = intdiv($a + 11 * $h + 22 * $l, 451);
++        $month = intdiv($h + $l - 7 * $m + 114, 31);
++        $day = (($h + $l - 7 * $m + 114) % 31) + 1;
++
++        return CarbonImmutable::create($year, $month, $day)->startOfDay();
++    }
++}
+diff --git a/config/app.php b/config/app.php
+index d4b7cec..b9edc79 100644
+--- a/config/app.php
++++ b/config/app.php
+@@ -28,6 +28,9 @@ return [
+ 
+   'custom_nav_items' => '[]',
+ 
++  // JSON map of enabled holiday themes — overridden by settings::app:holiday_themes.
++  'holiday_themes' => '{}',
++
+   // Brand accent color — overridden by settings::app:brand_color when set.
+   // Rendered from config so markup never hardcodes the hex.
+   'brand_color' => env('APP_BRAND_COLOR', '#52A9FF'),
+diff --git a/database/migrations/2026_12_02_000001_create_easter_egg_claims_table.php b/database/migrations/2026_12_02_000001_create_easter_egg_claims_table.php
+new file mode 100644
+index 0000000..8cd12ac
+--- /dev/null
++++ b/database/migrations/2026_12_02_000001_create_easter_egg_claims_table.php
+@@ -0,0 +1,26 @@
++<?php
++
++use Illuminate\Support\Facades\Schema;
++use Illuminate\Database\Schema\Blueprint;
++use Illuminate\Database\Migrations\Migration;
++
++return new class () extends Migration {
++    public function up(): void
++    {
++        Schema::create('easter_egg_claims', function (Blueprint $table) {
++            $table->id();
++            $table->unsignedInteger('user_id');
++            $table->unsignedSmallInteger('year');
++            $table->string('message', 500);
++            $table->timestamp('created_at')->useCurrent();
++
++            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
++            $table->unique(['user_id', 'year']);
++        });
++    }
++
++    public function down(): void
++    {
++        Schema::dropIfExists('easter_egg_claims');
++    }
++};
+diff --git a/resources/lang/en-US/holiday.php b/resources/lang/en-US/holiday.php
+new file mode 100644
+index 0000000..c89e2c7
+--- /dev/null
++++ b/resources/lang/en-US/holiday.php
+@@ -0,0 +1,21 @@
++<?php
++
++return [
++    'easter' => [
++        'already_found' => 'You already found your egg this year. Come back next Easter!',
++        'messages' => [
++            'You cracked it! This egg was hiding a very important secret: you are doing great.',
++            'Fun fact: your servers are, statistically, the best-hosted servers in the whole basket.',
++            'Hop to it! Today is a perfect day to take a backup.',
++            'Egg-cellent find! May your uptime be as long as a rabbit\'s ears.',
++            'This egg was laid by a chicken that definitely does not run Minecraft on a potato.',
++            'Shh... the Easter Bunny restarted your server last night. You are welcome.',
++            'You found a golden egg! Sadly it is only worth bragging rights.',
++            'Roses are red, violets are blue, your ping is low, and the bunny likes you.',
++            'No bugs here, only eggs. Probably.',
++            'Somebody once told us that all good admins hide eggs in the console.',
++            'An egg a year keeps the downtime away. Happy Easter!',
++            'You have excellent egg-hunting instincts. Consider a career in DevOps.',
++        ],
++    ],
++];
+diff --git a/resources/lang/en-US/ui.json b/resources/lang/en-US/ui.json
+index bc4ec3b..122bc58 100644
+--- a/resources/lang/en-US/ui.json
++++ b/resources/lang/en-US/ui.json
+@@ -1209,7 +1209,18 @@
+             "brand_color_updated": "Brand color updated.",
+             "brand_color_update_failed": "Failed to save brand color.",
+             "brand_color_reset": "Brand color reset to default.",
+-            "brand_color_reset_failed": "Failed to reset brand color."
++            "brand_color_reset_failed": "Failed to reset brand color.",
++            "tab_holiday": "Holiday Themes",
++            "holiday_title": "Holiday Themes",
++            "holiday_description": "Decorate the panel for the holidays. Each theme switches on automatically during its season and switches itself off again afterwards.",
++            "holiday_halloween": "Halloween",
++            "holiday_halloween_hint": "Pumpkins, bats and ghosts. Active 15 October to 1 November.",
++            "holiday_christmas": "Christmas",
++            "holiday_christmas_hint": "Snowflakes falling down. Active 1 December to 31 December.",
++            "holiday_easter": "Easter",
++            "holiday_easter_hint": "Little eggs hidden around the panel. Each user can find one per year for a random hidden message. Active from two weeks before Easter Sunday until Easter Monday.",
++            "holiday_always_on": "Ignore the calendar",
++            "holiday_always_on_hint": "Show every enabled theme right now, whatever the date. Handy for previewing. If several are enabled, Halloween comes before Christmas, then Easter."
+         },
+         "system_info": {
+             "cpu_cores": "CPU Cores",
+@@ -2719,5 +2730,10 @@
+             "notice": "You won't see this again. Once an account exists, this setup screen disappears entirely.",
+             "title": "Welcome."
+         }
++    },
++    "holiday": {
++        "egg_label": "A hidden egg. Click to open it.",
++        "egg_found_title": "You found an egg!",
++        "egg_already_found": "You already found your egg this year. Come back next Easter!"
+     }
+ }
+diff --git a/resources/scripts/api/account/easterEgg.ts b/resources/scripts/api/account/easterEgg.ts
+new file mode 100644
+index 0000000..4ef63f0
+--- /dev/null
++++ b/resources/scripts/api/account/easterEgg.ts
+@@ -0,0 +1,18 @@
++import http from '@/api/http';
++
++export interface EasterEggStatus {
++    available: boolean;
++    found: boolean;
++    year: number;
++}
++
++export interface EasterEggClaim {
++    message: string;
++    year: number;
++}
++
++export const getEasterEggStatus = (): Promise<EasterEggStatus> =>
++    http.get('/api/client/account/easter-egg').then(({ data }) => data);
++
++export const claimEasterEgg = (): Promise<EasterEggClaim> =>
++    http.post('/api/client/account/easter-egg').then(({ data }) => data);
+diff --git a/resources/scripts/api/admin/settings.ts b/resources/scripts/api/admin/settings.ts
+index 01701f9..4d3e1ff 100644
+--- a/resources/scripts/api/admin/settings.ts
++++ b/resources/scripts/api/admin/settings.ts
+@@ -47,12 +47,20 @@ export interface CustomNavigationSettings {
+     items: { label: string; url: string; icon: string }[];
+ }
+ 
++export interface HolidayThemesSettings {
++    halloween: boolean;
++    christmas: boolean;
++    easter: boolean;
++    always_on: boolean;
++}
++
+ export interface SettingsResponse {
+     general: GeneralSettings;
+     advanced: AdvancedSettings;
+     mail: MailSettings;
+     captcha: CaptchaSettings;
+     custom_navigation: CustomNavigationSettings;
++    holiday_themes: HolidayThemesSettings;
+     languages: Record<string, string>;
+ }
+ 
+diff --git a/resources/scripts/components/App.tsx b/resources/scripts/components/App.tsx
+index 5414c7f..ff7e01b 100644
+--- a/resources/scripts/components/App.tsx
++++ b/resources/scripts/components/App.tsx
+@@ -13,6 +13,7 @@ import AppearanceToaster from '@/components/AppearanceToaster';
+ import AuthenticatedRoute from '@/components/elements/AuthenticatedRoute';
+ import { NotFound } from '@/components/elements/ScreenBlock';
+ import Spinner from '@/components/elements/Spinner';
++import HolidayThemes from '@/components/holiday/HolidayThemes';
+ import I18nProvider from '@/i18n/I18nProvider';
+ 
+ import { store } from '@/state';
+@@ -42,6 +43,7 @@ const App = () => {
+                         >
+                             <AppearanceToaster />
+                             <BrowserRouter>
++                                <HolidayThemes />
+                                 <Routes>
+                                     <Route
+                                         path='/setup/*'
+diff --git a/resources/scripts/components/admin/AdminApp.tsx b/resources/scripts/components/admin/AdminApp.tsx
+index 1b9741b..056ea8b 100644
+--- a/resources/scripts/components/admin/AdminApp.tsx
++++ b/resources/scripts/components/admin/AdminApp.tsx
+@@ -22,6 +22,7 @@ import AppearanceToaster from '@/components/AppearanceToaster';
+ import MainWrapper from '@/components/elements/MainWrapper';
+ import { NotFound } from '@/components/elements/ScreenBlock';
+ import HydrodactylProvider from '@/components/HydrodactylProvider';
++import HolidayThemes from '@/components/holiday/HolidayThemes';
+ import BottomNav from '@/components/layout/BottomNav';
+ import AppHeader from '@/components/layout/header/AppHeader';
+ import MobileSidebar from '@/components/layout/sidebar/MobileSidebar';
+@@ -94,6 +95,7 @@ const AdvancedSettings = lazy(() => import('./settings/AdvancedSettings'));
+ const MailSettings = lazy(() => import('./settings/MailSettings'));
+ const CaptchaSettings = lazy(() => import('./settings/CaptchaSettings'));
+ const CustomNavigationSettings = lazy(() => import('./settings/CustomNavigationSettings'));
++const HolidayThemesSettings = lazy(() => import('./settings/HolidayThemesSettings'));
+ const DomainsContainer = lazy(() => import('./settings/domains/DomainsContainer'));
+ const DomainFormContainer = lazy(() => import('./settings/domains/DomainFormContainer'));
+ const BrandingSettings = lazy(() => import('./settings/BrandingSettings'));
+@@ -301,6 +303,7 @@ const AdminShell = () => {
+                                         <Route path='mail' element={<MailSettings />} />
+                                         <Route path='captcha' element={<CaptchaSettings />} />
+                                         <Route path='custom-navigation' element={<CustomNavigationSettings />} />
++                                        <Route path='holiday-themes' element={<HolidayThemesSettings />} />
+                                         <Route path='domains' element={<DomainsContainer />} />
+                                         <Route path='domains/new' element={<DomainFormContainer />} />
+                                         <Route path='domains/:id' element={<DomainFormContainer />} />
+@@ -350,6 +353,7 @@ const AdminApp = () => {
+                         >
+                             <AppearanceToaster />
+                             <BrowserRouter basename='/admin'>
++                                <HolidayThemes eggs={false} />
+                                 <AdminShell />
+                             </BrowserRouter>
+                         </div>
+diff --git a/resources/scripts/components/admin/settings/HolidayThemesSettings.tsx b/resources/scripts/components/admin/settings/HolidayThemesSettings.tsx
+new file mode 100644
+index 0000000..3bff1f4
+--- /dev/null
++++ b/resources/scripts/components/admin/settings/HolidayThemesSettings.tsx
+@@ -0,0 +1,109 @@
++import { useState } from 'react';
++import { toast } from 'sonner';
++import { errorToMessage, parseValidationErrors } from '@/api/admin/errors';
++import { type HolidayThemesSettings as HolidayValues, updateSettings } from '@/api/admin/settings';
++import { useSettings } from '@/api/admin/useSettings';
++import { Field } from '@/components/admin/Field';
++import Dropdown from '@/components/elements/Dropdown';
++import Spinner from '@/components/elements/Spinner';
++import { Button } from '@/components/ui/button';
++import { useTranslation } from '@/i18n/I18nProvider';
++import type { TranslationKey } from '@/i18n/types';
++
++const THEMES = ['halloween', 'christmas', 'easter'] as const;
++
++const Toggle = ({ value, onChange }: { value: boolean; onChange: (value: boolean) => void }) => {
++    const { t } = useTranslation();
++
++    return (
++        <Dropdown
++            value={value ? 'true' : 'false'}
++            onChange={(next) => onChange(next === 'true')}
++            options={[
++                { value: 'false', label: t('common.disabled') },
++                { value: 'true', label: t('common.enabled') },
++            ]}
++        />
++    );
++};
++
++const HolidayThemesForm = ({ settings, onSaved }: { settings: HolidayValues; onSaved: () => void }) => {
++    const { t } = useTranslation();
++    const [values, setValues] = useState<HolidayValues>(settings);
++    const [submitting, setSubmitting] = useState(false);
++    const [errors, setErrors] = useState<Record<string, string>>({});
++
++    const save = async () => {
++        setSubmitting(true);
++        setErrors({});
++
++        try {
++            await updateSettings('holiday-themes', { 'app:holiday_themes': values });
++            await onSaved();
++            toast.success(t('admin.settings.saved'));
++        } catch (error) {
++            setErrors(parseValidationErrors(error));
++            toast.error(errorToMessage(error, t('admin.settings.save_failed')));
++        } finally {
++            setSubmitting(false);
++        }
++    };
++
++    return (
++        <form
++            onSubmit={(event) => {
++                event.preventDefault();
++                void save();
++            }}
++            className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'
++        >
++            <div>
++                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.holiday_title')}</h2>
++                <p className='mt-1 text-xs text-cream-400/50'>{t('admin.settings.holiday_description')}</p>
++            </div>
++
++            <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
++                {THEMES.map((theme) => (
++                    <Field
++                        key={theme}
++                        label={t(`admin.settings.holiday_${theme}` as TranslationKey)}
++                        error={errors[`app:holiday_themes.${theme}`]}
++                        hint={t(`admin.settings.holiday_${theme}_hint` as TranslationKey)}
++                    >
++                        <Toggle value={values[theme]} onChange={(value) => setValues({ ...values, [theme]: value })} />
++                    </Field>
++                ))}
++            </div>
++
++            <Field
++                label={t('admin.settings.holiday_always_on')}
++                error={errors['app:holiday_themes.always_on']}
++                hint={t('admin.settings.holiday_always_on_hint')}
++            >
++                <Toggle value={values.always_on} onChange={(value) => setValues({ ...values, always_on: value })} />
++            </Field>
++
++            <div className='flex justify-end'>
++                <Button type='submit' disabled={submitting}>
++                    {t('common.save')}
++                </Button>
++            </div>
++        </form>
++    );
++};
++
++const HolidayThemesSettings = () => {
++    const { data, mutate } = useSettings();
++
++    if (!data) {
++        return (
++            <div className='flex items-center justify-center py-16'>
++                <Spinner centered size={Spinner.Size.LARGE} />
++            </div>
++        );
++    }
++
++    return <HolidayThemesForm settings={data.holiday_themes} onSaved={mutate} />;
++};
++
++export default HolidayThemesSettings;
+diff --git a/resources/scripts/components/admin/settings/SettingsLayout.tsx b/resources/scripts/components/admin/settings/SettingsLayout.tsx
+index 17c3794..50a1718 100644
+--- a/resources/scripts/components/admin/settings/SettingsLayout.tsx
++++ b/resources/scripts/components/admin/settings/SettingsLayout.tsx
+@@ -15,6 +15,7 @@ const SettingsLayout = () => {
+         { label: t('admin.settings.tab_captcha'), to: '/settings/captcha' },
+         { label: t('admin.settings.tab_domains'), to: '/settings/domains' },
+         { label: t('admin.settings.tab_custom_nav'), to: '/settings/custom-navigation' },
++        { label: t('admin.settings.tab_holiday'), to: '/settings/holiday-themes' },
+         { label: t('admin.settings.tab_branding'), to: '/settings/logo' },
+         { label: t('admin.settings.tab_advanced'), to: '/settings/advanced' },
+     ];
+diff --git a/resources/scripts/components/holiday/HolidayThemes.tsx b/resources/scripts/components/holiday/HolidayThemes.tsx
+new file mode 100644
+index 0000000..eda5098
+--- /dev/null
++++ b/resources/scripts/components/holiday/HolidayThemes.tsx
+@@ -0,0 +1,265 @@
++import { useStoreState } from 'easy-peasy';
++import { useEffect, useMemo, useState } from 'react';
++import { useLocation } from 'react-router-dom';
++import { toast } from 'sonner';
++import { claimEasterEgg, getEasterEggStatus } from '@/api/account/easterEgg';
++import { useTranslation } from '@/i18n/I18nProvider';
++import type { HolidayTheme } from '@/state/settings';
++import './holiday.css';
++
++/**
++ * A small deterministic pseudo random generator so the decorations keep the
++ * same layout between renders instead of jumping around.
++ */
++const seeded = (seed: number) => {
++    let value = seed;
++
++    return () => {
++        value = (value * 16807) % 2147483647;
++
++        return (value - 1) / 2147483646;
++    };
++};
++
++const hash = (input: string): number => {
++    let h = 7;
++
++    for (let i = 0; i < input.length; i++) {
++        h = (h * 31 + input.charCodeAt(i)) % 2147483647;
++    }
++
++    return h;
++};
++
++const Snow = () => {
++    const flakes = useMemo(() => {
++        const random = seeded(2025);
++
++        return Array.from({ length: 44 }, (_, i) => ({
++            id: i,
++            glyph: i % 4 === 0 ? '\u2745' : '\u2022',
++            x: `${(random() * 100).toFixed(1)}%`,
++            size: `${(8 + random() * 14).toFixed(0)}px`,
++            alpha: (0.45 + random() * 0.5).toFixed(2),
++            fall: `${(9 + random() * 12).toFixed(1)}s`,
++            sway: `${(2.5 + random() * 3).toFixed(1)}s`,
++            delay: `-${(random() * 20).toFixed(1)}s`,
++        }));
++    }, []);
++
++    return (
++        <>
++            {flakes.map((flake) => (
++                <span
++                    key={flake.id}
++                    className='hd-snowflake'
++                    style={
++                        {
++                            '--x': flake.x,
++                            '--size': flake.size,
++                            '--alpha': flake.alpha,
++                            '--fall': flake.fall,
++                            '--sway': flake.sway,
++                            '--delay': flake.delay,
++                        } as React.CSSProperties
++                    }
++                >
++                    {flake.glyph}
++                </span>
++            ))}
++        </>
++    );
++};
++
++const Spooky = () => {
++    const { bats, ghosts, pumpkins } = useMemo(() => {
++        const random = seeded(1031);
++
++        return {
++            bats: Array.from({ length: 5 }, (_, i) => ({
++                id: i,
++                y: `${(6 + random() * 40).toFixed(0)}%`,
++                size: `${(18 + random() * 14).toFixed(0)}px`,
++                fly: `${(14 + random() * 12).toFixed(1)}s`,
++                delay: `-${(random() * 24).toFixed(1)}s`,
++            })),
++            ghosts: Array.from({ length: 4 }, (_, i) => ({
++                id: i,
++                x: `${(8 + random() * 84).toFixed(0)}%`,
++                size: `${(26 + random() * 16).toFixed(0)}px`,
++                float: `${(22 + random() * 14).toFixed(1)}s`,
++                delay: `-${(random() * 30).toFixed(1)}s`,
++            })),
++            pumpkins: [
++                { id: 0, side: 'left' as const, size: '34px', delay: '0s' },
++                { id: 1, side: 'right' as const, size: '40px', delay: '-1.2s' },
++            ],
++        };
++    }, []);
++
++    return (
++        <>
++            {bats.map((bat) => (
++                <span
++                    key={`bat-${bat.id}`}
++                    className='hd-bat'
++                    style={
++                        {
++                            '--y': bat.y,
++                            '--size': bat.size,
++                            '--fly': bat.fly,
++                            '--delay': bat.delay,
++                        } as React.CSSProperties
++                    }
++                >
++                    {'\u{1F987}'}
++                </span>
++            ))}
++            {ghosts.map((ghost) => (
++                <span
++                    key={`ghost-${ghost.id}`}
++                    className='hd-ghost'
++                    style={
++                        {
++                            '--x': ghost.x,
++                            '--size': ghost.size,
++                            '--float': ghost.float,
++                            '--delay': ghost.delay,
++                        } as React.CSSProperties
++                    }
++                >
++                    {'\u{1F47B}'}
++                </span>
++            ))}
++            {pumpkins.map((pumpkin) => (
++                <span
++                    key={`pumpkin-${pumpkin.id}`}
++                    className='hd-pumpkin'
++                    style={
++                        {
++                            [pumpkin.side]: '8px',
++                            '--size': pumpkin.size,
++                            '--delay': pumpkin.delay,
++                        } as React.CSSProperties
++                    }
++                >
++                    {'\u{1F383}'}
++                </span>
++            ))}
++        </>
++    );
++};
++
++const EGG_COLORS = [
++    'linear-gradient(160deg, #ffb3d9 0 40%, #fff3a8 40% 60%, #ffb3d9 60%)',
++    'linear-gradient(160deg, #a8e6cf 0 35%, #ffffff 35% 50%, #a8e6cf 50%)',
++    'linear-gradient(160deg, #b5c9ff 0 45%, #ffd6a5 45% 60%, #b5c9ff 60%)',
++    'linear-gradient(160deg, #fdffb6 0 30%, #ffadad 30% 45%, #fdffb6 45%)',
++];
++
++// Where an egg can hide: edges and corners that sit out of the way.
++const EGG_SPOTS: React.CSSProperties[] = [
++    { left: '4px', top: '22%' },
++    { right: '5px', top: '38%' },
++    { left: '30%', bottom: '4px' },
++    { right: '18%', bottom: '5px' },
++    { left: '58%', top: '3px' },
++    { right: '6px', bottom: '28%' },
++    { left: '3px', bottom: '14%' },
++    { left: '76%', top: '4px' },
++];
++
++const EasterEgg = () => {
++    const { t } = useTranslation();
++    const { pathname } = useLocation();
++    const signedIn = useStoreState((state) => !!state.user.data);
++    const [available, setAvailable] = useState(false);
++
++    useEffect(() => {
++        if (!signedIn) {
++            return;
++        }
++
++        let cancelled = false;
++
++        getEasterEggStatus()
++            .then((status) => {
++                if (!cancelled) {
++                    setAvailable(status.available);
++                }
++            })
++            .catch(() => undefined);
++
++        return () => {
++            cancelled = true;
++        };
++    }, [signedIn]);
++
++    // Only some pages hide an egg, and always in the same place for that page.
++    const spot = useMemo(() => {
++        const h = hash(`${pathname}:${new Date().getFullYear()}`);
++
++        if (h % 3 === 0) {
++            return null;
++        }
++
++        return {
++            position: EGG_SPOTS[h % EGG_SPOTS.length],
++            color: EGG_COLORS[h % EGG_COLORS.length],
++        };
++    }, [pathname]);
++
++    if (!available || !spot) {
++        return null;
++    }
++
++    const open = () => {
++        claimEasterEgg()
++            .then(({ message }) => {
++                setAvailable(false);
++                toast(t('holiday.egg_found_title'), { description: message, duration: 15000 });
++            })
++            .catch((error) => {
++                if (error?.response?.status === 409) {
++                    setAvailable(false);
++                    toast.info(t('holiday.egg_already_found'));
++                }
++            });
++    };
++
++    return (
++        <button
++            type='button'
++            className='hd-egg'
++            aria-label={t('holiday.egg_label')}
++            onClick={open}
++            style={{ ...spot.position, '--egg-bg': spot.color } as React.CSSProperties}
++        />
++    );
++};
++
++const decorations: Record<HolidayTheme, React.ReactNode> = {
++    halloween: <Spooky />,
++    christmas: <Snow />,
++    easter: null,
++};
++
++const HolidayThemes = ({ eggs = true }: { eggs?: boolean }) => {
++    const theme = useStoreState((state) => state.settings.data?.holidayTheme);
++
++    if (!theme) {
++        return null;
++    }
++
++    return (
++        <>
++            <div className={`hd-holiday hd-holiday--${theme}`} aria-hidden='true' data-holiday-theme={theme}>
++                <div className='hd-holiday__tint' />
++                {decorations[theme]}
++            </div>
++            {theme === 'easter' && eggs ? <EasterEgg /> : null}
++        </>
++    );
++};
++
++export default HolidayThemes;
+diff --git a/resources/scripts/components/holiday/holiday.css b/resources/scripts/components/holiday/holiday.css
+new file mode 100644
+index 0000000..582ef19
+--- /dev/null
++++ b/resources/scripts/components/holiday/holiday.css
+@@ -0,0 +1,195 @@
++/* Holiday themes. Pure CSS animation, drawn above the panel, never blocking clicks. */
++
++.hd-holiday {
++    position: fixed;
++    inset: 0;
++    z-index: 40;
++    overflow: hidden;
++    pointer-events: none;
++}
++
++.hd-holiday__tint {
++    position: absolute;
++    inset: 0;
++}
++
++.hd-holiday--halloween .hd-holiday__tint {
++    background: radial-gradient(120% 60% at 50% 110%, rgb(255 117 24 / 0.16), transparent 70%);
++}
++
++.hd-holiday--christmas .hd-holiday__tint {
++    background: radial-gradient(120% 50% at 50% -10%, rgb(180 215 255 / 0.12), transparent 70%);
++}
++
++.hd-holiday--easter .hd-holiday__tint {
++    background:
++        radial-gradient(60% 40% at 0% 100%, rgb(255 182 217 / 0.14), transparent 70%),
++        radial-gradient(60% 40% at 100% 100%, rgb(168 230 207 / 0.14), transparent 70%);
++}
++
++/* Christmas: snowflakes */
++
++.hd-snowflake {
++    position: absolute;
++    top: -8vh;
++    left: var(--x);
++    font-size: var(--size);
++    line-height: 1;
++    color: rgb(255 255 255 / var(--alpha));
++    text-shadow: 0 0 6px rgb(190 220 255 / 0.6);
++    animation:
++        hd-snow-fall var(--fall) linear var(--delay) infinite,
++        hd-snow-sway var(--sway) ease-in-out var(--delay) infinite alternate;
++    will-change: transform;
++}
++
++@keyframes hd-snow-fall {
++    from {
++        top: -8vh;
++    }
++    to {
++        top: 108vh;
++    }
++}
++
++@keyframes hd-snow-sway {
++    from {
++        transform: translateX(-18px) rotate(-20deg);
++    }
++    to {
++        transform: translateX(18px) rotate(20deg);
++    }
++}
++
++/* Halloween: bats, ghosts, pumpkins */
++
++.hd-bat {
++    position: absolute;
++    top: var(--y);
++    left: -10vw;
++    font-size: var(--size);
++    line-height: 1;
++    animation:
++        hd-bat-fly var(--fly) linear var(--delay) infinite,
++        hd-bat-flap 0.5s ease-in-out infinite alternate;
++    will-change: transform;
++}
++
++@keyframes hd-bat-fly {
++    from {
++        transform: translateX(0) translateY(0);
++    }
++    25% {
++        transform: translateX(30vw) translateY(-24px);
++    }
++    50% {
++        transform: translateX(60vw) translateY(16px);
++    }
++    75% {
++        transform: translateX(90vw) translateY(-20px);
++    }
++    to {
++        transform: translateX(120vw) translateY(0);
++    }
++}
++
++@keyframes hd-bat-flap {
++    from {
++        scale: 1 1;
++    }
++    to {
++        scale: 1 0.7;
++    }
++}
++
++.hd-ghost {
++    position: absolute;
++    bottom: -12vh;
++    left: var(--x);
++    font-size: var(--size);
++    line-height: 1;
++    opacity: 0;
++    filter: drop-shadow(0 0 8px rgb(255 255 255 / 0.5));
++    animation: hd-ghost-float var(--float) ease-in-out var(--delay) infinite;
++    will-change: transform, opacity;
++}
++
++@keyframes hd-ghost-float {
++    0% {
++        transform: translateY(0) translateX(0);
++        opacity: 0;
++    }
++    15% {
++        opacity: 0.55;
++    }
++    50% {
++        transform: translateY(-60vh) translateX(40px);
++    }
++    85% {
++        opacity: 0.55;
++    }
++    100% {
++        transform: translateY(-125vh) translateX(-30px);
++        opacity: 0;
++    }
++}
++
++.hd-pumpkin {
++    position: absolute;
++    bottom: 4px;
++    font-size: var(--size);
++    line-height: 1;
++    filter: drop-shadow(0 0 10px rgb(255 140 0 / 0.55));
++    animation: hd-pumpkin-glow 2.6s ease-in-out var(--delay) infinite alternate;
++}
++
++@keyframes hd-pumpkin-glow {
++    from {
++        filter: drop-shadow(0 0 4px rgb(255 140 0 / 0.3));
++    }
++    to {
++        filter: drop-shadow(0 0 14px rgb(255 140 0 / 0.8));
++    }
++}
++
++/* Easter: the hidden egg */
++
++.hd-egg {
++    position: fixed;
++    z-index: 45;
++    width: 22px;
++    height: 28px;
++    padding: 0;
++    border: 0;
++    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
++    background: var(--egg-bg);
++    box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.12);
++    opacity: 0.4;
++    cursor: pointer;
++    pointer-events: auto;
++    transition:
++        opacity 0.2s ease,
++        transform 0.2s ease;
++}
++
++.hd-egg:hover,
++.hd-egg:focus-visible {
++    opacity: 1;
++    transform: scale(1.25) rotate(-8deg);
++}
++
++@media (prefers-reduced-motion: reduce) {
++    .hd-snowflake,
++    .hd-bat,
++    .hd-ghost {
++        display: none;
++    }
++
++    .hd-pumpkin {
++        animation: none;
++    }
++
++    .hd-egg {
++        transition: none;
++    }
++}
+diff --git a/resources/scripts/state/settings.ts b/resources/scripts/state/settings.ts
+index 45e6e88..5eb5713 100644
+--- a/resources/scripts/state/settings.ts
++++ b/resources/scripts/state/settings.ts
+@@ -1,5 +1,7 @@
+ import { type Action, action } from 'easy-peasy';
+ 
++export type HolidayTheme = 'halloween' | 'christmas' | 'easter';
++
+ export interface SiteSettings {
+     name: string;
+     locale: string;
+@@ -9,6 +11,7 @@ export interface SiteSettings {
+         code: string;
+         name: string;
+     }[];
++    holidayTheme?: HolidayTheme | null;
+     customNavItems?: {
+         label: string;
+         url: string;
+diff --git a/routes/admin.php b/routes/admin.php
+index 6734b00..9208190 100644
+--- a/routes/admin.php
++++ b/routes/admin.php
+@@ -55,6 +55,7 @@ Route::group(['prefix' => 'api'], function () {
+     Route::patch('/settings/mail', [Admin\Api\SettingsController::class, 'updateMail']);
+     Route::patch('/settings/captcha', [Admin\Api\SettingsController::class, 'updateCaptcha']);
+     Route::patch('/settings/custom-navigation', [Admin\Api\SettingsController::class, 'updateCustomNavigation']);
++    Route::patch('/settings/holiday-themes', [Admin\Api\SettingsController::class, 'updateHolidayThemes']);
+ 
+     Route::group(['prefix' => 'settings/domains'], function () {
+         Route::get('/', [Admin\Api\DomainsController::class, 'index'])->name('admin.api.settings.domains');
+@@ -222,6 +223,7 @@ Route::get('/settings/advanced', [Admin\AppController::class, 'index'])->name('a
+ Route::get('/settings/mail', [Admin\AppController::class, 'index'])->name('admin.settings.mail');
+ Route::get('/settings/captcha', [Admin\AppController::class, 'index'])->name('admin.settings.captcha');
+ Route::get('/settings/custom-navigation', [Admin\AppController::class, 'index'])->name('admin.settings.custom-navigation');
++Route::get('/settings/holiday-themes', [Admin\AppController::class, 'index'])->name('admin.settings.holiday-themes');
+ Route::get('/settings/domains', [Admin\AppController::class, 'index'])->name('admin.settings.domains.index');
+ Route::get('/settings/domains/new', [Admin\AppController::class, 'index'])->name('admin.settings.domains.create');
+ Route::get('/settings/domains/connect/atproto', [Admin\Api\AtprotoOAuthController::class, 'start'])->name('admin.settings.domains.atproto.start');
+diff --git a/routes/api-client.php b/routes/api-client.php
+index cf0062e..bdb0909 100644
+--- a/routes/api-client.php
++++ b/routes/api-client.php
+@@ -52,6 +52,9 @@ Route::prefix('/account')->middleware(AccountSubject::class)->group(function ()
+     Route::put('/password', [Client\AccountController::class, 'updatePassword'])->name('api:client.account.update-password');
+     Route::put('/language', [Client\AccountController::class, 'updateLanguage'])->name('api:client.account.update-language');
+ 
++    Route::get('/easter-egg', [Client\EasterEggController::class, 'show'])->name('api:client.account.easter-egg');
++    Route::post('/easter-egg', [Client\EasterEggController::class, 'store'])->name('api:client.account.easter-egg.claim');
++
+     Route::get('/activity', Client\ActivityLogController::class)->name('api:client.account.activity');
+     Route::get('/activity/events', [Client\ActivityLogController::class, 'events'])->name('api:client.account.activity-events');
+ 
+diff --git a/tests/Integration/Api/Client/EasterEggControllerTest.php b/tests/Integration/Api/Client/EasterEggControllerTest.php
+new file mode 100644
+index 0000000..a3afab6
+--- /dev/null
++++ b/tests/Integration/Api/Client/EasterEggControllerTest.php
+@@ -0,0 +1,65 @@
++<?php
++
++namespace Pterodactyl\Tests\Integration\Api\Client;
++
++use Pterodactyl\Models\User;
++use Illuminate\Support\Facades\DB;
++
++class EasterEggControllerTest extends ClientApiIntegrationTestCase
++{
++    private function enableEaster(): void
++    {
++        config(['app.holiday_themes' => json_encode([
++            'halloween' => false,
++            'christmas' => false,
++            'easter' => true,
++            'always_on' => true,
++        ])]);
++    }
++
++    public function testEggCanBeClaimedOncePerYear(): void
++    {
++        $this->enableEaster();
++
++        /** @var User $user */
++        $user = User::factory()->create();
++
++        $this->actingAs($user)->getJson('/api/client/account/easter-egg')
++            ->assertOk()
++            ->assertJson(['available' => true, 'found' => false]);
++
++        $response = $this->actingAs($user)->postJson('/api/client/account/easter-egg')->assertOk();
++        $this->assertNotEmpty($response->json('message'));
++
++        $this->assertSame(1, DB::table('easter_egg_claims')->where('user_id', $user->id)->count());
++
++        $this->actingAs($user)->postJson('/api/client/account/easter-egg')->assertStatus(409);
++
++        $this->actingAs($user)->getJson('/api/client/account/easter-egg')
++            ->assertOk()
++            ->assertJson(['available' => false, 'found' => true]);
++    }
++
++    public function testEveryUserGetsTheirOwnEgg(): void
++    {
++        $this->enableEaster();
++
++        $first = User::factory()->create();
++        $second = User::factory()->create();
++
++        $this->actingAs($first)->postJson('/api/client/account/easter-egg')->assertOk();
++        $this->actingAs($second)->postJson('/api/client/account/easter-egg')->assertOk();
++    }
++
++    public function testEggCannotBeClaimedWhenEasterThemeIsOff(): void
++    {
++        config(['app.holiday_themes' => '{}']);
++
++        $user = User::factory()->create();
++
++        $this->actingAs($user)->postJson('/api/client/account/easter-egg')->assertNotFound();
++        $this->actingAs($user)->getJson('/api/client/account/easter-egg')
++            ->assertOk()
++            ->assertJson(['available' => false]);
++    }
++}
+diff --git a/tests/Unit/Services/Holiday/HolidayThemeServiceTest.php b/tests/Unit/Services/Holiday/HolidayThemeServiceTest.php
+new file mode 100644
+index 0000000..1d66218
+--- /dev/null
++++ b/tests/Unit/Services/Holiday/HolidayThemeServiceTest.php
+@@ -0,0 +1,85 @@
++<?php
++
++namespace Pterodactyl\Tests\Unit\Services\Holiday;
++
++use Carbon\CarbonImmutable;
++use Pterodactyl\Tests\TestCase;
++use Pterodactyl\Services\Holiday\HolidayThemeService;
++
++class HolidayThemeServiceTest extends TestCase
++{
++    private HolidayThemeService $service;
++
++    public function setUp(): void
++    {
++        parent::setUp();
++
++        $this->service = new HolidayThemeService();
++    }
++
++    private function enable(array $themes, bool $alwaysOn = false): void
++    {
++        config(['app.holiday_themes' => json_encode(array_merge(
++            ['halloween' => false, 'christmas' => false, 'easter' => false, 'always_on' => $alwaysOn],
++            array_fill_keys($themes, true),
++        ))]);
++    }
++
++    public function testNothingIsActiveByDefault(): void
++    {
++        config(['app.holiday_themes' => '{}']);
++
++        $this->assertNull($this->service->active(CarbonImmutable::create(2026, 12, 20)));
++    }
++
++    public function testEasterSundayIsCalculatedCorrectly(): void
++    {
++        $this->assertSame('2025-04-20', $this->service->easterSunday(2025)->toDateString());
++        $this->assertSame('2026-04-05', $this->service->easterSunday(2026)->toDateString());
++        $this->assertSame('2027-03-28', $this->service->easterSunday(2027)->toDateString());
++    }
++
++    public function testChristmasOnlyShowsInDecember(): void
++    {
++        $this->enable(['christmas']);
++
++        $this->assertSame('christmas', $this->service->active(CarbonImmutable::create(2026, 12, 2)));
++        $this->assertNull($this->service->active(CarbonImmutable::create(2026, 11, 30)));
++        $this->assertNull($this->service->active(CarbonImmutable::create(2027, 1, 2)));
++    }
++
++    public function testHalloweenWindow(): void
++    {
++        $this->enable(['halloween']);
++
++        $this->assertNull($this->service->active(CarbonImmutable::create(2026, 10, 14)));
++        $this->assertSame('halloween', $this->service->active(CarbonImmutable::create(2026, 10, 15)));
++        $this->assertSame('halloween', $this->service->active(CarbonImmutable::create(2026, 11, 1, 23, 30)));
++        $this->assertNull($this->service->active(CarbonImmutable::create(2026, 11, 2)));
++    }
++
++    public function testEasterWindowRunsFromTwoWeeksBeforeToEasterMonday(): void
++    {
++        $this->enable(['easter']);
++
++        // Easter Sunday 2026 is 5 April.
++        $this->assertNull($this->service->active(CarbonImmutable::create(2026, 3, 21)));
++        $this->assertSame('easter', $this->service->active(CarbonImmutable::create(2026, 3, 22)));
++        $this->assertSame('easter', $this->service->active(CarbonImmutable::create(2026, 4, 6, 18)));
++        $this->assertNull($this->service->active(CarbonImmutable::create(2026, 4, 7)));
++    }
++
++    public function testDisabledThemesNeverShowEvenInSeason(): void
++    {
++        $this->enable(['halloween']);
++
++        $this->assertNull($this->service->active(CarbonImmutable::create(2026, 12, 20)));
++    }
++
++    public function testAlwaysOnIgnoresTheCalendar(): void
++    {
++        $this->enable(['easter'], true);
++
++        $this->assertSame('easter', $this->service->active(CarbonImmutable::create(2026, 8, 1)));
++    }
++}

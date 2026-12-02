@@ -30,6 +30,7 @@ class SettingsServiceProvider extends ServiceProvider
     'app:logo:value',
     'app:brand_color',
     'app:custom_nav_items',
+    'app:holiday_themes',
     'pterodactyl:client_features:allocations:enabled',
     'pterodactyl:client_features:allocations:range_start',
     'pterodactyl:client_features:allocations:range_end',

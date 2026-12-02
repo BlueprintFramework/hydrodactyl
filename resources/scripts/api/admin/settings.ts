@@ -47,12 +47,20 @@ export interface CustomNavigationSettings {
     items: { label: string; url: string; icon: string }[];
 }
 
+export interface HolidayThemesSettings {
+    halloween: boolean;
+    christmas: boolean;
+    easter: boolean;
+    always_on: boolean;
+}
+
 export interface SettingsResponse {
     general: GeneralSettings;
     advanced: AdvancedSettings;
     mail: MailSettings;
     captcha: CaptchaSettings;
     custom_navigation: CustomNavigationSettings;
+    holiday_themes: HolidayThemesSettings;
     languages: Record<string, string>;
 }
 

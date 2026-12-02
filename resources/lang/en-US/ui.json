@@ -1209,7 +1209,18 @@
             "brand_color_updated": "Brand color updated.",
             "brand_color_update_failed": "Failed to save brand color.",
             "brand_color_reset": "Brand color reset to default.",
-            "brand_color_reset_failed": "Failed to reset brand color."
+            "brand_color_reset_failed": "Failed to reset brand color.",
+            "tab_holiday": "Holiday Themes",
+            "holiday_title": "Holiday Themes",
+            "holiday_description": "Decorate the panel for the holidays. Each theme switches on automatically during its season and switches itself off again afterwards.",
+            "holiday_halloween": "Halloween",
+            "holiday_halloween_hint": "Pumpkins, bats and ghosts. Active 15 October to 1 November.",
+            "holiday_christmas": "Christmas",
+            "holiday_christmas_hint": "Snowflakes falling down. Active 1 December to 31 December.",
+            "holiday_easter": "Easter",
+            "holiday_easter_hint": "Little eggs hidden around the panel. Each user can find one per year for a random hidden message. Active from two weeks before Easter Sunday until Easter Monday.",
+            "holiday_always_on": "Ignore the calendar",
+            "holiday_always_on_hint": "Show every enabled theme right now, whatever the date. Handy for previewing. If several are enabled, Halloween comes before Christmas, then Easter."
         },
         "system_info": {
             "cpu_cores": "CPU Cores",
@@ -2719,5 +2730,10 @@
             "notice": "You won't see this again. Once an account exists, this setup screen disappears entirely.",
             "title": "Welcome."
         }
+    },
+    "holiday": {
+        "egg_label": "A hidden egg. Click to open it.",
+        "egg_found_title": "You found an egg!",
+        "egg_already_found": "You already found your egg this year. Come back next Easter!"
     }
 }

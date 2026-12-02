@@ -5,6 +5,7 @@ namespace Pterodactyl\Http\ViewComposers;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Storage;
 use Pterodactyl\Services\Captcha\CaptchaManager;
+use Pterodactyl\Services\Holiday\HolidayThemeService;
 use Pterodactyl\Traits\Helpers\AvailableLanguages;
 use Pterodactyl\Contracts\Repository\SettingsRepositoryInterface;
 
@@ -18,8 +19,11 @@ class AssetComposer
     protected CaptchaManager $captcha;
     protected SettingsRepositoryInterface $settings;
 
-    public function __construct(CaptchaManager $captcha, SettingsRepositoryInterface $settings)
-    {
+    public function __construct(
+        CaptchaManager $captcha,
+        SettingsRepositoryInterface $settings,
+        protected HolidayThemeService $holidayThemes,
+    ) {
         $this->captcha = $captcha;
         $this->settings = $settings;
     }
@@ -47,6 +51,7 @@ class AssetComposer
             'timezone' => config('app.timezone') ?? '',
             'logo' => $logoUrl,
             'customNavItems' => $this->getCustomNavItems(),
+            'holidayTheme' => $this->holidayThemes->active(),
             'locales' => collect($this->getAvailableLanguages(true))
                 ->map(fn ($name, $code) => ['code' => $code, 'name' => $name])
                 ->values()

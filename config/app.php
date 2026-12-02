@@ -28,6 +28,9 @@ return [
 
   'custom_nav_items' => '[]',
 
+  // JSON map of enabled holiday themes — overridden by settings::app:holiday_themes.
+  'holiday_themes' => '{}',
+
   // Brand accent color — overridden by settings::app:brand_color when set.
   // Rendered from config so markup never hardcodes the hex.
   'brand_color' => env('APP_BRAND_COLOR', '#52A9FF'),

@@ -22,6 +22,7 @@ import AppearanceToaster from '@/components/AppearanceToaster';
 import MainWrapper from '@/components/elements/MainWrapper';
 import { NotFound } from '@/components/elements/ScreenBlock';
 import HydrodactylProvider from '@/components/HydrodactylProvider';
+import HolidayThemes from '@/components/holiday/HolidayThemes';
 import BottomNav from '@/components/layout/BottomNav';
 import AppHeader from '@/components/layout/header/AppHeader';
 import MobileSidebar from '@/components/layout/sidebar/MobileSidebar';
@@ -94,6 +95,7 @@ const AdvancedSettings = lazy(() => import('./settings/AdvancedSettings'));
 const MailSettings = lazy(() => import('./settings/MailSettings'));
 const CaptchaSettings = lazy(() => import('./settings/CaptchaSettings'));
 const CustomNavigationSettings = lazy(() => import('./settings/CustomNavigationSettings'));
+const HolidayThemesSettings = lazy(() => import('./settings/HolidayThemesSettings'));
 const DomainsContainer = lazy(() => import('./settings/domains/DomainsContainer'));
 const DomainFormContainer = lazy(() => import('./settings/domains/DomainFormContainer'));
 const BrandingSettings = lazy(() => import('./settings/BrandingSettings'));
@@ -301,6 +303,7 @@ const AdminShell = () => {
                                         <Route path='mail' element={<MailSettings />} />
                                         <Route path='captcha' element={<CaptchaSettings />} />
                                         <Route path='custom-navigation' element={<CustomNavigationSettings />} />
+                                        <Route path='holiday-themes' element={<HolidayThemesSettings />} />
                                         <Route path='domains' element={<DomainsContainer />} />
                                         <Route path='domains/new' element={<DomainFormContainer />} />
                                         <Route path='domains/:id' element={<DomainFormContainer />} />
@@ -350,6 +353,7 @@ const AdminApp = () => {
                         >
                             <AppearanceToaster />
                             <BrowserRouter basename='/admin'>
+                                <HolidayThemes eggs={false} />
                                 <AdminShell />
                             </BrowserRouter>
                         </div>

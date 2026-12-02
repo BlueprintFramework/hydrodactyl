@@ -17,6 +17,8 @@ use Pterodactyl\Http\Requests\Admin\Settings\MailSettingsFormRequest;
 use Pterodactyl\Http\Requests\Admin\Settings\AdvancedSettingsFormRequest;
 use Pterodactyl\Http\Requests\Admin\Settings\CaptchaSettingsFormRequest;
 use Pterodactyl\Http\Requests\Admin\Settings\CustomNavigationSettingsFormRequest;
+use Pterodactyl\Http\Requests\Admin\Settings\HolidayThemesSettingsFormRequest;
+use Pterodactyl\Services\Holiday\HolidayThemeService;
 
 class SettingsController extends Controller
 {
@@ -30,6 +32,7 @@ class SettingsController extends Controller
         private Encrypter $encrypter,
         private Kernel $kernel,
         private SettingsRepositoryInterface $settings,
+        private HolidayThemeService $holidayThemes,
     ) {
     }
 
@@ -94,6 +97,7 @@ class SettingsController extends Controller
             'custom_navigation' => [
                 'items' => $items,
             ],
+            'holiday_themes' => $this->holidayThemes->config(),
             'languages' => $this->getAvailableLanguages(true),
         ]);
     }
@@ -140,6 +144,14 @@ class SettingsController extends Controller
      * Update the custom navigation settings.
      */
     public function updateCustomNavigation(CustomNavigationSettingsFormRequest $request): JsonResponse
+    {
+        return $this->store($request->normalize());
+    }
+
+    /**
+     * Update the holiday theme settings.
+     */
+    public function updateHolidayThemes(HolidayThemesSettingsFormRequest $request): JsonResponse
     {
         return $this->store($request->normalize());
     }
