@@ -25,9 +25,9 @@ const UpdateNameForm = () => {
         () =>
             Yup.object().shape({
                 firstName: Yup.string()
-                    .required(t('account.name.first_name_required'))
-                    .max(191, t('common.max_length', { max: 191 })),
-                lastName: Yup.string().max(191, t('common.max_length', { max: 191 })),
+                    .required(t('ui.account.name.first_name_required'))
+                    .max(191, t('ui.common.max_length', { max: 191 })),
+                lastName: Yup.string().max(191, t('ui.common.max_length', { max: 191 })),
             }),
         [t],
     );
@@ -48,14 +48,14 @@ const UpdateNameForm = () => {
                 addFlash({
                     type: 'success',
                     key: 'account:name',
-                    message: t('account.name.updated'),
+                    message: t('ui.account.name.updated'),
                 }),
             )
             .catch((error) =>
                 addFlash({
                     type: 'error',
                     key: 'account:name',
-                    title: t('common.error'),
+                    title: t('ui.common.error'),
                     message: httpErrorToHuman(error),
                 }),
             )
@@ -83,18 +83,18 @@ const UpdateNameForm = () => {
                                     id={'first_name'}
                                     type={'text'}
                                     name={'firstName'}
-                                    label={t('account.name.first_name_label')}
+                                    label={t('ui.account.name.first_name_label')}
                                 />
                                 <Field
                                     id={'last_name'}
                                     type={'text'}
                                     name={'lastName'}
-                                    label={t('account.name.last_name_label')}
+                                    label={t('ui.account.name.last_name_label')}
                                 />
                             </div>
                             <div className={'mt-6'}>
                                 <Button variant='secondary' disabled={isSubmitting || !isValid || isUnchanged}>
-                                    {t('account.name.submit')}
+                                    {t('ui.account.name.submit')}
                                 </Button>
                             </div>
                         </Form>

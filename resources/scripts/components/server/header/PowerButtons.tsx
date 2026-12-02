@@ -34,11 +34,11 @@ const PowerButtons = ({ className }: PowerButtonProps) => {
 
         if (instance) {
             if (action === 'start') {
-                toast.success(t('server.console.power_starting'));
+                toast.success(t('ui.server.console.power_starting'));
             } else if (action === 'restart') {
-                toast.success(t('server.console.power_restarting'));
+                toast.success(t('ui.server.console.power_restarting'));
             } else {
-                toast.success(t('server.console.power_stopping'));
+                toast.success(t('ui.server.console.power_stopping'));
             }
             setOpen(false);
             instance.send('set state', action === 'kill-confirmed' ? 'kill' : action);
@@ -67,11 +67,11 @@ const PowerButtons = ({ className }: PowerButtonProps) => {
                 open={open}
                 hideCloseIcon
                 onClose={() => setOpen(false)}
-                title={t('server.console.forcibly_stop_title')}
-                confirm={t('server.console.continue')}
+                title={t('ui.server.console.forcibly_stop_title')}
+                confirm={t('ui.server.console.continue')}
                 onConfirmed={onButtonClick.bind(this, 'kill-confirmed')}
             >
-                {t('server.console.forcibly_stop_message')}
+                {t('ui.server.console.forcibly_stop_message')}
             </Dialog.Confirm>
             <Can action={'control.start'}>
                 <Button
@@ -80,11 +80,11 @@ const PowerButtons = ({ className }: PowerButtonProps) => {
                     className='px-3 gap-1 rounded-full'
                     disabled={status !== 'offline'}
                     onClick={onButtonClick.bind(this, 'start')}
-                    aria-label={t('server.console.start_server')}
+                    aria-label={t('ui.server.console.start_server')}
                 >
                     <div className='flex flex-row items-center gap-1.5'>
                         <HugeiconsIcon size={16} strokeWidth={2} icon={PlayIcon} className='size-4' />
-                        {t('server.console.start')}
+                        {t('ui.server.console.start')}
                     </div>
                 </Button>
             </Can>
@@ -95,7 +95,7 @@ const PowerButtons = ({ className }: PowerButtonProps) => {
                     className='p-1 gap-1 rounded-full size-8'
                     disabled={!status}
                     onClick={onButtonClick.bind(this, 'restart')}
-                    aria-label={t('server.console.restart_server')}
+                    aria-label={t('ui.server.console.restart_server')}
                 >
                     <HugeiconsIcon size={16} icon={Rotate01FreeIcons} />
                 </Button>
@@ -107,7 +107,7 @@ const PowerButtons = ({ className }: PowerButtonProps) => {
                     className='p-1 gap-1 rounded-full size-8'
                     disabled={status === 'offline'}
                     onClick={onButtonClick.bind(this, killable ? 'kill' : 'stop')}
-                    aria-label={killable ? t('server.console.kill_server') : t('server.console.stop_server')}
+                    aria-label={killable ? t('ui.server.console.kill_server') : t('ui.server.console.stop_server')}
                 >
                     <HugeiconsIcon size={16} icon={StopIcon} />
                 </Button>

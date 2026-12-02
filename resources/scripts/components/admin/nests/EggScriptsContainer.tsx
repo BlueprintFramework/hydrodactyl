@@ -50,10 +50,10 @@ const EggScriptsForm = ({
                 copy_script_from: copyScriptFrom,
             });
             await onSaved();
-            toast.success(t('admin.nests.script_updated'));
+            toast.success(t('ui.admin.nests.script_updated'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.nests.script_update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nests.script_update_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -67,9 +67,13 @@ const EggScriptsForm = ({
             }}
             className={cardClass}
         >
-            <h2 className='text-sm font-semibold text-cream-50'>{t('admin.nests.install_script')}</h2>
+            <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.nests.install_script')}</h2>
 
-            <Field label={t('admin.nests.script')} error={errors.script_install} hint={t('admin.nests.script_hint')}>
+            <Field
+                label={t('ui.admin.nests.script')}
+                error={errors.script_install}
+                hint={t('ui.admin.nests.script_hint')}
+            >
                 <textarea
                     className='w-full rounded-lg bg-[#ffffff11] px-4 py-2 font-mono text-sm text-cream-100 outline-none'
                     rows={14}
@@ -80,32 +84,32 @@ const EggScriptsForm = ({
 
             {data.data.copy_from && (
                 <div className='rounded-lg border border-brand-400/40 bg-brand-400/10 px-4 py-3 text-sm text-brand-400'>
-                    {t('admin.nests.copy_notice_prefix')} <strong>{data.data.copy_from.name}</strong>
-                    {t('admin.nests.copy_notice_suffix')}
+                    {t('ui.admin.nests.copy_notice_prefix')} <strong>{data.data.copy_from.name}</strong>
+                    {t('ui.admin.nests.copy_notice_suffix')}
                 </div>
             )}
 
             <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
-                <Field label={t('admin.nests.copy_script')} error={errors.copy_script_from}>
+                <Field label={t('ui.admin.nests.copy_script')} error={errors.copy_script_from}>
                     <Dropdown value={copyScriptFrom} onChange={setCopyScriptFrom} options={copyOptions} />
                 </Field>
-                <Field label={t('admin.nests.script_container')} error={errors.script_container}>
+                <Field label={t('ui.admin.nests.script_container')} error={errors.script_container}>
                     <Input.Text value={scriptContainer} onChange={(event) => setScriptContainer(event.target.value)} />
                 </Field>
-                <Field label={t('admin.nests.script_entry')} error={errors.script_entry}>
+                <Field label={t('ui.admin.nests.script_entry')} error={errors.script_entry}>
                     <Input.Text value={scriptEntry} onChange={(event) => setScriptEntry(event.target.value)} />
                 </Field>
             </div>
 
             {data.rely_on_script.length > 0 && (
                 <p className='text-xs text-cream-400/60'>
-                    {t('admin.nests.rely_notice', { list: data.rely_on_script.map((egg) => egg.name).join(', ') })}
+                    {t('ui.admin.nests.rely_notice', { list: data.rely_on_script.map((egg) => egg.name).join(', ') })}
                 </p>
             )}
 
             <div className='flex justify-end'>
                 <Button type='submit' disabled={submitting}>
-                    {t('common.save')}
+                    {t('ui.common.save')}
                 </Button>
             </div>
         </form>

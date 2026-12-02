@@ -42,8 +42,8 @@ const UserForm = ({ languages, initialValues, errors = {}, submitting, submitLab
             className='grid grid-cols-1 lg:grid-cols-2 gap-4'
         >
             <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.users.identity')}</h2>
-                <Field label={t('admin.users.email')} error={errors.email}>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.users.identity')}</h2>
+                <Field label={t('ui.admin.users.email')} error={errors.email}>
                     <Input.Text
                         type='email'
                         autoComplete='off'
@@ -51,28 +51,28 @@ const UserForm = ({ languages, initialValues, errors = {}, submitting, submitLab
                         onChange={(e) => set('email', e.target.value)}
                     />
                 </Field>
-                <Field label={t('admin.users.username')} error={errors.username}>
+                <Field label={t('ui.admin.users.username')} error={errors.username}>
                     <Input.Text
                         autoComplete='off'
                         value={values.username}
                         onChange={(e) => set('username', e.target.value)}
                     />
                 </Field>
-                <Field label={t('admin.users.first_name')} error={errors.name_first}>
+                <Field label={t('ui.admin.users.first_name')} error={errors.name_first}>
                     <Input.Text
                         autoComplete='off'
                         value={values.name_first}
                         onChange={(e) => set('name_first', e.target.value)}
                     />
                 </Field>
-                <Field label={t('admin.users.last_name')} error={errors.name_last}>
+                <Field label={t('ui.admin.users.last_name')} error={errors.name_last}>
                     <Input.Text
                         autoComplete='off'
                         value={values.name_last}
                         onChange={(e) => set('name_last', e.target.value)}
                     />
                 </Field>
-                <Field label={t('admin.users.default_language')} error={errors.language}>
+                <Field label={t('ui.admin.users.default_language')} error={errors.language}>
                     <Dropdown
                         value={values.language}
                         onChange={(value) => set('language', value)}
@@ -83,11 +83,11 @@ const UserForm = ({ languages, initialValues, errors = {}, submitting, submitLab
 
             <div className='space-y-4'>
                 <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.users.password')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.users.password')}</h2>
                     <Field
-                        label={t('admin.users.password')}
+                        label={t('ui.admin.users.password')}
                         error={errors.password}
-                        hint={t('admin.users.password_hint')}
+                        hint={t('ui.admin.users.password_hint')}
                     >
                         <Input.Text
                             type='password'
@@ -99,18 +99,18 @@ const UserForm = ({ languages, initialValues, errors = {}, submitting, submitLab
                 </div>
 
                 <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.users.permissions')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.users.permissions')}</h2>
                     <Field
-                        label={t('admin.users.administrator')}
+                        label={t('ui.admin.users.administrator')}
                         error={errors.root_admin}
-                        hint={t('admin.users.administrator_hint')}
+                        hint={t('ui.admin.users.administrator_hint')}
                     >
                         <Dropdown
                             value={values.root_admin ? '1' : '0'}
                             onChange={(value) => set('root_admin', value === '1')}
                             options={[
-                                { value: '0', label: t('common.no') },
-                                { value: '1', label: t('common.yes') },
+                                { value: '0', label: t('ui.common.no') },
+                                { value: '1', label: t('ui.common.yes') },
                             ]}
                         />
                     </Field>
@@ -119,7 +119,7 @@ const UserForm = ({ languages, initialValues, errors = {}, submitting, submitLab
 
             <div className='lg:col-span-2 flex justify-end gap-2'>
                 <Button type='button' variant='secondary' onClick={onCancel} disabled={submitting}>
-                    {t('common.cancel')}
+                    {t('ui.common.cancel')}
                 </Button>
                 <Button type='submit' disabled={submitting}>
                     {submitLabel}

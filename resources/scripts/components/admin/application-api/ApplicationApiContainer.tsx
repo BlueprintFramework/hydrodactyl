@@ -17,7 +17,7 @@ const CopyButton = ({ value }: { value: string }) => {
 
     const copy = async () => {
         if (!navigator.clipboard) {
-            toast.error(t('admin.common.clipboard_unavailable'));
+            toast.error(t('ui.admin.common.clipboard_unavailable'));
             return;
         }
 
@@ -28,7 +28,7 @@ const CopyButton = ({ value }: { value: string }) => {
 
     return (
         <Button type='button' variant='secondary' size='sm' onClick={() => void copy()}>
-            {copied ? t('admin.common.copied') : t('admin.common.copy')}
+            {copied ? t('ui.admin.common.copied') : t('ui.admin.common.copy')}
         </Button>
     );
 };
@@ -58,25 +58,25 @@ const ApplicationApiContainer = () => {
 
         try {
             await revokeApplicationApiKey(confirm);
-            toast.success(t('admin.api.revoked'));
+            toast.success(t('ui.admin.api.revoked'));
             await mutate();
             setConfirm(undefined);
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.api.revoke_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.api.revoke_failed')));
         } finally {
             setRevoking(false);
         }
     };
 
     return (
-        <PageContentBlock title={t('admin.nav.api')}>
-            <MainPageHeader direction='column' title={t('admin.nav.api')}>
-                <p className='text-sm text-neutral-400'>{t('admin.api.description')}</p>
+        <PageContentBlock title={t('ui.admin.nav.api')}>
+            <MainPageHeader direction='column' title={t('ui.admin.nav.api')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.api.description')}</p>
             </MainPageHeader>
 
             <div className='mb-4 flex justify-end'>
                 <Button asChild>
-                    <Link to='/api/new'>{t('admin.api.create_credentials')}</Link>
+                    <Link to='/api/new'>{t('ui.admin.api.create_credentials')}</Link>
                 </Button>
             </div>
 
@@ -84,10 +84,10 @@ const ApplicationApiContainer = () => {
                 <table className='w-full text-sm'>
                     <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                         <tr className='border-b border-mocha-400'>
-                            <th className='px-4 py-3'>{t('admin.api.key')}</th>
-                            <th className='px-4 py-3'>{t('admin.common.description')}</th>
-                            <th className='px-4 py-3'>{t('admin.api.last_used')}</th>
-                            <th className='px-4 py-3'>{t('admin.api.created_at')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.api.key')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.description')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.api.last_used')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.api.created_at')}</th>
                             <th className='px-4 py-3' />
                         </tr>
                     </thead>
@@ -105,7 +105,7 @@ const ApplicationApiContainer = () => {
                                 <td className='px-4 py-3 text-cream-400/70'>{formatDate(key.created_at)}</td>
                                 <td className='px-4 py-3 text-right'>
                                     <Button variant='attention' size='sm' onClick={() => setConfirm(key.identifier)}>
-                                        {t('admin.api.revoke')}
+                                        {t('ui.admin.api.revoke')}
                                     </Button>
                                 </td>
                             </tr>
@@ -113,7 +113,7 @@ const ApplicationApiContainer = () => {
                         {data.data.length === 0 && (
                             <tr>
                                 <td colSpan={5} className='px-4 py-8 text-center text-cream-400/50'>
-                                    {t('admin.api.empty')}
+                                    {t('ui.admin.api.empty')}
                                 </td>
                             </tr>
                         )}
@@ -123,13 +123,13 @@ const ApplicationApiContainer = () => {
 
             <Dialog.Confirm
                 open={!!confirm}
-                title={t('admin.api.revoke_title')}
-                confirm={t('admin.api.revoke')}
+                title={t('ui.admin.api.revoke_title')}
+                confirm={t('ui.admin.api.revoke')}
                 loading={revoking}
                 onClose={() => setConfirm(undefined)}
                 onConfirmed={revoke}
             >
-                {t('admin.api.revoke_confirm')}
+                {t('ui.admin.api.revoke_confirm')}
             </Dialog.Confirm>
         </PageContentBlock>
     );

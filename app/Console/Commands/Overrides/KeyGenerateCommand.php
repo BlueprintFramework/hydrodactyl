@@ -13,12 +13,12 @@ class KeyGenerateCommand extends BaseKeyGenerateCommand
     public function handle()
     {
         if (!empty(config('app.key')) && $this->input->isInteractive()) {
-            $this->output->warning(__('command/messages.overrides.key_exists_warning'));
-            if (!$this->confirm(__('command/messages.overrides.key_exists_confirm'))) {
+            $this->output->warning(__('command.messages.overrides.key_exists_warning'));
+            if (!$this->confirm(__('command.messages.overrides.key_exists_confirm'))) {
                 return;
             }
 
-            if (!$this->confirm(__('command/messages.overrides.key_generate_confirm'))) {
+            if (!$this->confirm(__('command.messages.overrides.key_generate_confirm'))) {
                 return;
             }
         }

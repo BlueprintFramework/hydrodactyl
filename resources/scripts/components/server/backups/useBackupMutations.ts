@@ -17,7 +17,7 @@ export const useBackupMutations = () => {
                 name,
                 ignored,
                 isLocked,
-                pendingName: t('server.backups.pending_name'),
+                pendingName: t('ui.server.backups.pending_name'),
             });
             mutate();
             return result;

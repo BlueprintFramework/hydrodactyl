@@ -16,7 +16,7 @@ class LocaleDictionaryControllerTest extends IntegrationTestCase
 
         $response->assertOk();
         $response->assertHeader('Content-Type', 'application/json');
-        $response->assertJsonStructure(['common', 'navigation', 'panel']);
+        $response->assertJsonStructure(['ui' => ['common', 'navigation', 'panel']]);
     }
 
     public function testUnknownLocaleReturnsNotFound()

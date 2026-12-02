@@ -23,11 +23,11 @@ const UserCreateContainer = () => {
 
         try {
             const user = await createUser(values);
-            toast.success(t('admin.users.created'));
+            toast.success(t('ui.admin.users.created'));
             navigate(`/users/${user.id}`);
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.users.create_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.users.create_failed')));
             setSubmitting(false);
         }
     };
@@ -41,14 +41,14 @@ const UserCreateContainer = () => {
     }
 
     return (
-        <PageContentBlock title={t('admin.users.create')}>
-            <MainPageHeader direction='column' title={t('admin.users.create')}>
-                <p className='text-sm text-neutral-400'>{t('admin.users.create_description')}</p>
+        <PageContentBlock title={t('ui.admin.users.create')}>
+            <MainPageHeader direction='column' title={t('ui.admin.users.create')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.users.create_description')}</p>
             </MainPageHeader>
 
             <UserForm
                 languages={languages}
-                submitLabel={t('admin.users.create')}
+                submitLabel={t('ui.admin.users.create')}
                 submitting={submitting}
                 errors={errors}
                 onSubmit={handleSubmit}

@@ -32,14 +32,14 @@ const DatabaseConnectionModal = ({ database, onRotate, visible, onDismissed, ...
             visible={visible}
             onDismissed={onDismissed}
             {...props}
-            title={t('server.databases.connection_details')}
+            title={t('ui.server.databases.connection_details')}
             closeButton={true}
         >
             <FlashMessageRender byKey={'database-connection-modal'} />
             <div className='flex flex-col min-w-full gap-4'>
                 <div className='grid gap-4 sm:grid-cols-2 min-w-full'>
                     <div className='flex flex-col'>
-                        <Label>{t('server.databases.endpoint')}</Label>
+                        <Label>{t('ui.server.databases.endpoint')}</Label>
                         <CopyOnClick text={database.connectionString}>
                             <Input
                                 type={'text'}
@@ -51,7 +51,7 @@ const DatabaseConnectionModal = ({ database, onRotate, visible, onDismissed, ...
                         </CopyOnClick>
                     </div>
                     <div className='flex flex-col'>
-                        <Label>{t('server.databases.connections_from')}</Label>
+                        <Label>{t('ui.server.databases.connections_from')}</Label>
                         <CopyOnClick text={database.allowConnectionsFrom}>
                             <Input
                                 type={'text'}
@@ -63,7 +63,7 @@ const DatabaseConnectionModal = ({ database, onRotate, visible, onDismissed, ...
                         </CopyOnClick>
                     </div>
                     <div className='flex flex-col'>
-                        <Label>{t('server.databases.username')}</Label>
+                        <Label>{t('ui.server.databases.username')}</Label>
                         <CopyOnClick text={database.username}>
                             <Input
                                 type={'text'}
@@ -76,7 +76,7 @@ const DatabaseConnectionModal = ({ database, onRotate, visible, onDismissed, ...
                     </div>
                     <Can action={'database.view_password'}>
                         <div className='flex flex-col'>
-                            <Label>{t('server.databases.password')}</Label>
+                            <Label>{t('ui.server.databases.password')}</Label>
                             <div className='relative min-w-full'>
                                 <CopyOnClick text={database.password} showInNotification={false}>
                                     <Input
@@ -98,7 +98,7 @@ const DatabaseConnectionModal = ({ database, onRotate, visible, onDismissed, ...
                 </div>
                 <div className='flex flex-col'>
                     <div className='flex flex-row gap-2 align-middle items-center'>
-                        <Label>{t('server.databases.jdbc_connection_string')}</Label>
+                        <Label>{t('ui.server.databases.jdbc_connection_string')}</Label>
                     </div>
                     <CopyOnClick text={jdbcConnectionString} showInNotification={false}>
                         <Input

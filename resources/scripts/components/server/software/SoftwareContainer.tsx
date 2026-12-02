@@ -291,7 +291,7 @@ const SoftwareContainer = () => {
         if (!selectedEgg || !selectedNest || !eggPreview) return;
 
         if (!canApplyChanges) {
-            toast.error(t('server.software.configuration.missing_permissions'));
+            toast.error(t('ui.server.software.configuration.missing_permissions'));
             return;
         }
 
@@ -312,7 +312,7 @@ const SoftwareContainer = () => {
             const validationErrors = validateEnvironmentVariables(eggPreview.variables, pendingVariables, t);
 
             if (validationErrors.length > 0) {
-                throw new Error(`${t('server.software.validation.failed')}:\n${validationErrors.join('\n')}`);
+                throw new Error(`${t('ui.server.software.validation.failed')}:\n${validationErrors.join('\n')}`);
             }
 
             const actualDockerImage =
@@ -339,19 +339,19 @@ const SoftwareContainer = () => {
                 customStartup && customStartup !== eggPreview.egg.startup ? customStartup : undefined;
 
             if (!canReadStartup || !canUpdateStartup || !canChangeDockerImage || !canReinstall) {
-                throw new Error(t('server.software.configuration.missing_permissions'));
+                throw new Error(t('ui.server.software.configuration.missing_permissions'));
             }
 
             if (shouldBackup && !canCreateBackups) {
-                throw new Error(t('server.software.configuration.missing_backup_permission'));
+                throw new Error(t('ui.server.software.configuration.missing_backup_permission'));
             }
 
             if (shouldWipe && (!canReadFiles || !canDeleteFiles)) {
-                throw new Error(t('server.software.configuration.missing_file_permission'));
+                throw new Error(t('ui.server.software.configuration.missing_file_permission'));
             }
 
             if (startupCommand && !canCustomizeStartup) {
-                throw new Error(t('server.software.configuration.startup_command_forbidden'));
+                throw new Error(t('ui.server.software.configuration.startup_command_forbidden'));
             }
 
             const response = await applyEggChange(uuid, {
@@ -367,7 +367,7 @@ const SoftwareContainer = () => {
             setCurrentOperationId(response.operation_id);
             setShowOperationModal(true);
 
-            toast.success(t('server.software.operation_started'));
+            toast.success(t('ui.server.software.operation_started'));
 
             resetFlow();
         } catch (error) {
@@ -386,15 +386,15 @@ const SoftwareContainer = () => {
 
     const handleOperationComplete = (operation: ServerOperation) => {
         if (operation.is_completed) {
-            toast.success(t('server.software.operation_success'));
+            toast.success(t('ui.server.software.operation_success'));
             mutate();
         } else if (operation.has_failed) {
-            toast.error(operation.message || t('server.software.operation_failed'));
+            toast.error(operation.message || t('ui.server.software.operation_failed'));
         }
     };
 
     const handleOperationError = (error: Error) => {
-        toast.error(error.message || t('server.software.operation_monitor_error'));
+        toast.error(error.message || t('ui.server.software.operation_monitor_error'));
     };
 
     const closeOperationModal = () => {
@@ -409,14 +409,14 @@ const SoftwareContainer = () => {
             <div className='flex items-center justify-center h-64'>
                 <div className='flex flex-col items-center text-center'>
                     <Spinner size='large' />
-                    <p className='text-cream-400/70 mt-4'>{t('server.software.loading')}</p>
+                    <p className='text-cream-400/70 mt-4'>{t('ui.server.software.loading')}</p>
                 </div>
             </div>
         );
     }
 
     return (
-        <ServerContentBlock className='p-0!' title={t('server.software.title')} showFlashKey={'Software'}>
+        <ServerContentBlock className='p-0!' title={t('ui.server.software.title')} showFlashKey={'Software'}>
             <ServerHeader />
             <div className='px-2 pt-2 pb-6 sm:px-14 sm:pt-14'>
                 <div className='space-y-6'>
@@ -496,7 +496,7 @@ const SoftwareContainer = () => {
                                 shouldWipe={shouldWipe}
                                 isLoading={isLoading}
                                 canApply={canApplyChanges}
-                                blockedMessage={t('server.software.configuration.missing_permissions')}
+                                blockedMessage={t('ui.server.software.configuration.missing_permissions')}
                                 onBack={() => setCurrentStep('configure')}
                                 onApply={applyChanges}
                             />
@@ -518,7 +518,7 @@ const SoftwareContainer = () => {
                 <OperationProgressModal
                     visible={showOperationModal}
                     operationId={currentOperationId}
-                    operationType={t('server.software.operation_type')}
+                    operationType={t('ui.server.software.operation_type')}
                     onClose={closeOperationModal}
                     onComplete={handleOperationComplete}
                     onError={handleOperationError}
@@ -528,7 +528,7 @@ const SoftwareContainer = () => {
                 <WingsOperationProgressModal
                     visible={showOperationModal}
                     operationId={currentOperationId}
-                    operationType={t('server.software.operation_type')}
+                    operationType={t('ui.server.software.operation_type')}
                     onClose={closeOperationModal}
                     onComplete={handleOperationComplete}
                     onError={handleOperationError}
@@ -536,7 +536,7 @@ const SoftwareContainer = () => {
             )}
             {daemonType !== 'elytra' && daemonType !== 'wings' && daemonType !== 'calagopus' && (
                 <div>
-                    {t('server.software.operation_modal_missing', {
+                    {t('ui.server.software.operation_modal_missing', {
                         daemon: daemonType,
                     })}
                 </div>

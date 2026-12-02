@@ -17,29 +17,31 @@ const ConflictStateRenderer = () => {
         <div className={'flex flex-col items-center justify-center h-full'}>
             <Spinner size={'large'} />
             <div className='flex flex-col mt-4 text-center'>
-                <span className='text-neutral-100 text-lg font-bold'>{t('server.conflict.installing_title')}</span>
+                <span className='text-neutral-100 text-lg font-bold'>{t('ui.server.conflict.installing_title')}</span>
                 <span className='text-neutral-500 text-md font-semibold mt-1'>
-                    {t('server.conflict.installing_description')}
+                    {t('ui.server.conflict.installing_description')}
                 </span>
             </div>
         </div>
     ) : status === 'suspended' ? (
         <ScreenBlock
-            title={t('server.conflict.suspended_title')}
-            message={t('server.conflict.suspended_description')}
+            title={t('ui.server.conflict.suspended_title')}
+            message={t('ui.server.conflict.suspended_description')}
         />
     ) : isNodeUnderMaintenance ? (
         <ScreenBlock
-            title={t('server.conflict.maintenance_title')}
-            message={t('server.conflict.maintenance_description')}
+            title={t('ui.server.conflict.maintenance_title')}
+            message={t('ui.server.conflict.maintenance_description')}
         />
     ) : (
         <ScreenBlock
-            title={isTransferring ? t('server.conflict.transferring_title') : t('server.conflict.restoring_title')}
+            title={
+                isTransferring ? t('ui.server.conflict.transferring_title') : t('ui.server.conflict.restoring_title')
+            }
             message={
                 isTransferring
-                    ? t('server.conflict.transferring_description')
-                    : t('server.conflict.restoring_description')
+                    ? t('ui.server.conflict.transferring_description')
+                    : t('ui.server.conflict.restoring_description')
             }
         />
     );

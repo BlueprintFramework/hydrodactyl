@@ -21,7 +21,7 @@ const CreateUserContainer = () => {
     const back = () => navigate(`/server/${serverId}/users`);
 
     return (
-        <ServerContentBlock title={t('server.users.invite_user')} className='p-0!' showFlashKey={'users'}>
+        <ServerContentBlock title={t('ui.server.users.invite_user')} className='p-0!' showFlashKey={'users'}>
             <ServerHeader />
             <div className='flex flex-col gap-8 px-4 py-8 sm:px-14 sm:py-14'>
                 <div className='flex items-center gap-4 rounded-xl border border-[#ffffff10] bg-[#ffffff08] px-4 py-4'>
@@ -30,14 +30,14 @@ const CreateUserContainer = () => {
                     </div>
                     <div className='min-w-0'>
                         <h1 className='truncate text-sm font-medium text-zinc-100'>
-                            {trimmed || t('server.users.new_user')}
+                            {trimmed || t('ui.server.users.new_user')}
                         </h1>
                         <p className='mt-1 truncate text-xs text-zinc-400'>
                             {trimmed
                                 ? isEmail
-                                    ? t('server.users.inviting_by_email')
-                                    : t('server.users.adding_existing')
-                                : t('server.users.identifier_hint')}
+                                    ? t('ui.server.users.inviting_by_email')
+                                    : t('ui.server.users.adding_existing')
+                                : t('ui.server.users.identifier_hint')}
                         </p>
                     </div>
                 </div>

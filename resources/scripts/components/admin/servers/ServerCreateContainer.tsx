@@ -201,11 +201,11 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
 
         try {
             const server = await createServer(payload);
-            toast.success(t('admin.servers.created'));
+            toast.success(t('ui.admin.servers.created'));
             navigate(`/servers/${server.id}`);
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.servers.create_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.servers.create_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -220,17 +220,17 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
             className='flex flex-col gap-4'
         >
             <div className={cardClass}>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.template_title')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.servers.template_title')}</h2>
                 <Field
-                    label={t('admin.servers.server_template')}
+                    label={t('ui.admin.servers.server_template')}
                     optional
-                    hint={t('admin.servers.server_template_hint')}
+                    hint={t('ui.admin.servers.server_template_hint')}
                 >
                     <Dropdown
                         value={templateId}
                         onChange={applyTemplate}
                         options={[
-                            { value: '', label: t('admin.servers.custom_no_template') },
+                            { value: '', label: t('ui.admin.servers.custom_no_template') },
                             ...options.templates.map((template) => ({
                                 value: template.id,
                                 label: template.name,
@@ -241,20 +241,20 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                 </Field>
                 <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
                     <Field
-                        label={t('admin.servers.server_name')}
+                        label={t('ui.admin.servers.server_name')}
                         error={errors.name}
-                        hint={t('admin.servers.server_name_hint')}
+                        hint={t('ui.admin.servers.server_name_hint')}
                     >
                         <Input.Text value={name} onChange={(event) => setName(event.target.value)} />
                     </Field>
-                    <Field label={t('admin.servers.server_description')} error={errors.description}>
+                    <Field label={t('ui.admin.servers.server_description')} error={errors.description}>
                         <Input.Text value={description} onChange={(event) => setDescription(event.target.value)} />
                     </Field>
                 </div>
                 <Field
-                    label={t('admin.servers.server_owner')}
+                    label={t('ui.admin.servers.server_owner')}
                     error={errors.owner_id}
-                    hint={t('admin.servers.server_owner_hint')}
+                    hint={t('ui.admin.servers.server_owner_hint')}
                 >
                     <OwnerSelect onChange={setOwnerId} />
                 </Field>
@@ -263,18 +263,22 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                         checked={startOnCompletion}
                         onCheckedChange={(checked) => setStartOnCompletion(checked === true)}
                     />
-                    <span className='text-sm text-cream-100'>{t('admin.servers.start_on_completion')}</span>
+                    <span className='text-sm text-cream-100'>{t('ui.admin.servers.start_on_completion')}</span>
                 </div>
             </div>
 
             <div className={cardClass}>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.allocation_title')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.servers.allocation_title')}</h2>
                 <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-                    <Field label={t('admin.common.node')} error={errors.node_id} hint={t('admin.servers.node_hint')}>
+                    <Field
+                        label={t('ui.admin.common.node')}
+                        error={errors.node_id}
+                        hint={t('ui.admin.servers.node_hint')}
+                    >
                         <Dropdown
                             value={nodeId}
                             onChange={changeNode}
-                            placeholder={t('admin.servers.select_node')}
+                            placeholder={t('ui.admin.servers.select_node')}
                             options={options.locations.flatMap((location) =>
                                 location.nodes.map((node) => ({
                                     value: String(node.id),
@@ -284,12 +288,14 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                             )}
                         />
                     </Field>
-                    <Field label={t('admin.servers.default_allocation')} error={errors.allocation_id}>
+                    <Field label={t('ui.admin.servers.default_allocation')} error={errors.allocation_id}>
                         <Dropdown
                             value={allocationId}
                             onChange={setAllocationId}
                             placeholder={
-                                nodeId ? t('admin.servers.select_allocation') : t('admin.servers.select_node_first')
+                                nodeId
+                                    ? t('ui.admin.servers.select_allocation')
+                                    : t('ui.admin.servers.select_node_first')
                             }
                             disabled={!nodeId}
                             options={(allocations ?? []).map((allocation) => ({
@@ -301,13 +307,13 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                     </Field>
                 </div>
                 <Field
-                    label={t('admin.servers.additional_allocations')}
+                    label={t('ui.admin.servers.additional_allocations')}
                     error={errors.allocation_additional}
-                    hint={t('admin.servers.additional_allocations_hint')}
+                    hint={t('ui.admin.servers.additional_allocations_hint')}
                 >
                     <div className='flex flex-col gap-2'>
                         <Input.Text
-                            placeholder={t('admin.servers.search_allocations')}
+                            placeholder={t('ui.admin.servers.search_allocations')}
                             value={allocSearch}
                             onChange={(event) => setAllocSearch(event.target.value)}
                         />
@@ -337,7 +343,7 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                             )}
                             emptyState={
                                 <div className='px-3 py-2 text-sm text-cream-400/50'>
-                                    {t('admin.servers.no_unassigned')}
+                                    {t('ui.admin.servers.no_unassigned')}
                                 </div>
                             }
                         />
@@ -347,26 +353,26 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
 
             <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
                 <div className={cardClass}>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.resource_title')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.servers.resource_title')}</h2>
                     <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
                         <Field
-                            label={t('admin.servers.cpu_limit')}
+                            label={t('ui.admin.servers.cpu_limit')}
                             error={errors.cpu}
-                            hint={t('admin.servers.cpu_limit_hint')}
+                            hint={t('ui.admin.servers.cpu_limit_hint')}
                         >
                             <Input.Text type='number' value={cpu} onChange={(event) => setCpu(event.target.value)} />
                         </Field>
                         <Field
-                            label={t('admin.servers.cpu_pinning')}
+                            label={t('ui.admin.servers.cpu_pinning')}
                             error={errors.threads}
-                            hint={t('admin.servers.cpu_pinning_hint')}
+                            hint={t('ui.admin.servers.cpu_pinning_hint')}
                         >
                             <Input.Text value={threads} onChange={(event) => setThreads(event.target.value)} />
                         </Field>
                         <Field
-                            label={t('admin.common.memory')}
+                            label={t('ui.admin.common.memory')}
                             error={errors.memory}
-                            hint={t('admin.servers.memory_hint')}
+                            hint={t('ui.admin.servers.memory_hint')}
                         >
                             <Input.Text
                                 type='number'
@@ -375,9 +381,9 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                             />
                         </Field>
                         <Field
-                            label={t('admin.servers.overhead_memory')}
+                            label={t('ui.admin.servers.overhead_memory')}
                             error={errors.overhead_memory}
-                            hint={t('admin.servers.overhead_hint')}
+                            hint={t('ui.admin.servers.overhead_hint')}
                         >
                             <Input.Text
                                 type='number'
@@ -385,44 +391,48 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                                 onChange={(event) => setOverheadMemory(event.target.value)}
                             />
                         </Field>
-                        <Field label={t('admin.servers.swap')} error={errors.swap} hint={t('admin.servers.swap_hint')}>
+                        <Field
+                            label={t('ui.admin.servers.swap')}
+                            error={errors.swap}
+                            hint={t('ui.admin.servers.swap_hint')}
+                        >
                             <Input.Text type='number' value={swap} onChange={(event) => setSwap(event.target.value)} />
                         </Field>
                         <Field
-                            label={t('admin.servers.disk_space')}
+                            label={t('ui.admin.servers.disk_space')}
                             error={errors.disk}
-                            hint={t('admin.servers.disk_space_hint')}
+                            hint={t('ui.admin.servers.disk_space_hint')}
                         >
                             <Input.Text type='number' value={disk} onChange={(event) => setDisk(event.target.value)} />
                         </Field>
                         <Field
-                            label={t('admin.servers.block_io')}
+                            label={t('ui.admin.servers.block_io')}
                             error={errors.io}
-                            hint={t('admin.servers.block_io_hint')}
+                            hint={t('ui.admin.servers.block_io_hint')}
                         >
                             <Input.Text type='number' value={io} onChange={(event) => setIo(event.target.value)} />
                         </Field>
                     </div>
                     <div className='flex items-center gap-2'>
                         <Checkbox checked={oomKiller} onCheckedChange={(checked) => setOomKiller(checked === true)} />
-                        <span className='text-sm text-cream-100'>{t('admin.servers.oom_killer')}</span>
+                        <span className='text-sm text-cream-100'>{t('ui.admin.servers.oom_killer')}</span>
                     </div>
                     <div className='flex items-center gap-2'>
                         <Checkbox checked={exclude} onCheckedChange={(checked) => setExclude(checked === true)} />
-                        <span className='text-sm text-cream-100'>{t('admin.servers.exclude_resource')}</span>
+                        <span className='text-sm text-cream-100'>{t('ui.admin.servers.exclude_resource')}</span>
                     </div>
                 </div>
 
                 <div className='flex flex-col gap-4'>
                     <div className={cardClass}>
                         <h2 className='text-sm font-semibold text-cream-50'>
-                            {t('admin.servers.feature_limits_title')}
+                            {t('ui.admin.servers.feature_limits_title')}
                         </h2>
                         <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
                             <Field
-                                label={t('admin.servers.database_limit')}
+                                label={t('ui.admin.servers.database_limit')}
                                 error={errors.database_limit}
-                                hint={t('admin.servers.blank_unlimited')}
+                                hint={t('ui.admin.servers.blank_unlimited')}
                             >
                                 <Input.Text
                                     type='number'
@@ -431,9 +441,9 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                                 />
                             </Field>
                             <Field
-                                label={t('admin.servers.allocation_limit')}
+                                label={t('ui.admin.servers.allocation_limit')}
                                 error={errors.allocation_limit}
-                                hint={t('admin.servers.blank_unlimited')}
+                                hint={t('ui.admin.servers.blank_unlimited')}
                             >
                                 <Input.Text
                                     type='number'
@@ -442,9 +452,9 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                                 />
                             </Field>
                             <Field
-                                label={t('admin.servers.backup_limit')}
+                                label={t('ui.admin.servers.backup_limit')}
                                 error={errors.backup_limit}
-                                hint={t('admin.servers.blank_unlimited')}
+                                hint={t('ui.admin.servers.blank_unlimited')}
                             >
                                 <Input.Text
                                     type='number'
@@ -454,9 +464,9 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                             </Field>
                             {isElytra && (
                                 <Field
-                                    label={t('admin.servers.backup_storage_limit')}
+                                    label={t('ui.admin.servers.backup_storage_limit')}
                                     error={errors.backup_storage_limit}
-                                    hint={t('admin.servers.backup_storage_hint')}
+                                    hint={t('ui.admin.servers.backup_storage_hint')}
                                 >
                                     <Input.Text
                                         type='number'
@@ -469,41 +479,43 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                     </div>
 
                     <div className={cardClass}>
-                        <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.nest_docker_title')}</h2>
-                        <Field label={t('admin.servers.nest')} error={errors.nest_id}>
+                        <h2 className='text-sm font-semibold text-cream-50'>
+                            {t('ui.admin.servers.nest_docker_title')}
+                        </h2>
+                        <Field label={t('ui.admin.servers.nest')} error={errors.nest_id}>
                             <Dropdown
                                 value={nestId}
                                 onChange={changeNest}
                                 options={options.nests.map((nest) => ({ value: String(nest.id), label: nest.name }))}
                             />
                         </Field>
-                        <Field label={t('admin.servers.egg')} error={errors.egg_id}>
+                        <Field label={t('ui.admin.servers.egg')} error={errors.egg_id}>
                             <Dropdown
                                 value={eggId}
                                 onChange={applyEgg}
-                                placeholder={t('admin.servers.select_egg')}
+                                placeholder={t('ui.admin.servers.select_egg')}
                                 options={(selectedNest?.eggs ?? []).map((egg) => ({
                                     value: String(egg.id),
                                     label: egg.name,
                                 }))}
                             />
                         </Field>
-                        <Field label={t('admin.servers.docker_image')} error={errors.image}>
+                        <Field label={t('ui.admin.servers.docker_image')} error={errors.image}>
                             <Dropdown
                                 value={image}
                                 onChange={setImage}
-                                placeholder={t('admin.servers.select_image')}
+                                placeholder={t('ui.admin.servers.select_image')}
                                 options={dockerOptions}
                             />
                         </Field>
                         <Field
-                            label={t('admin.servers.custom_image')}
+                            label={t('ui.admin.servers.custom_image')}
                             error={errors.custom_image}
-                            hint={t('admin.servers.custom_image_hint')}
+                            hint={t('ui.admin.servers.custom_image_hint')}
                         >
                             <Input.Text
                                 value={customImage}
-                                placeholder={t('admin.servers.custom_image_placeholder')}
+                                placeholder={t('ui.admin.servers.custom_image_placeholder')}
                                 onChange={(event) => setCustomImage(event.target.value)}
                             />
                         </Field>
@@ -512,22 +524,22 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
                                 checked={skipScripts}
                                 onCheckedChange={(checked) => setSkipScripts(checked === true)}
                             />
-                            <span className='text-sm text-cream-100'>{t('admin.servers.skip_script')}</span>
+                            <span className='text-sm text-cream-100'>{t('ui.admin.servers.skip_script')}</span>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div className={cardClass}>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.startup_title')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.servers.startup_title')}</h2>
                 <Field
-                    label={t('admin.servers.startup_command')}
+                    label={t('ui.admin.servers.startup_command')}
                     error={errors.startup}
-                    hint={t('admin.servers.startup_hint')}
+                    hint={t('ui.admin.servers.startup_hint')}
                 >
                     <Input.Text value={startup} onChange={(event) => setStartup(event.target.value)} />
                 </Field>
-                <Field label={t('admin.servers.default_startup')} hint={t('admin.servers.default_startup_hint')}>
+                <Field label={t('ui.admin.servers.default_startup')} hint={t('ui.admin.servers.default_startup_hint')}>
                     <Input.Text readOnly className='opacity-70' value={defaultStartup} />
                 </Field>
 
@@ -555,7 +567,7 @@ const ServerCreateForm = ({ options }: { options: ServerCreateOptions }) => {
 
                 <div className='flex justify-end'>
                     <Button type='submit' disabled={submitting}>
-                        {t('admin.servers.create')}
+                        {t('ui.admin.servers.create')}
                     </Button>
                 </div>
             </div>
@@ -576,9 +588,9 @@ const ServerCreateContainer = () => {
     }
 
     return (
-        <PageContentBlock title={t('admin.servers.create')}>
-            <MainPageHeader direction='column' title={t('admin.servers.create')}>
-                <p className='text-sm text-neutral-400'>{t('admin.servers.create_description')}</p>
+        <PageContentBlock title={t('ui.admin.servers.create')}>
+            <MainPageHeader direction='column' title={t('ui.admin.servers.create')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.servers.create_description')}</p>
             </MainPageHeader>
 
             <ServerCreateForm options={options} />

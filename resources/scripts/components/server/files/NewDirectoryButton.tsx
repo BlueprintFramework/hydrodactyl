@@ -46,7 +46,7 @@ const NewDirectoryDialogContent = () => {
     const { clearAndAddHttpError } = useFlashKey('files:directory-modal');
 
     const schema = object().shape({
-        directoryName: string().required(t('server.files.directory_name_required')),
+        directoryName: string().required(t('ui.server.files.directory_name_required')),
     });
 
     useEffect(() => {
@@ -76,10 +76,10 @@ const NewDirectoryDialogContent = () => {
                             autoFocus
                             id={'directoryName'}
                             name={'directoryName'}
-                            label={t('server.files.name_label')}
+                            label={t('ui.server.files.name_label')}
                         />
                         <p className={`mt-2 text-xs! break-all`}>
-                            <span className={`text-zinc-200`}>{t('server.files.folder_created_as')}&nbsp;</span>
+                            <span className={`text-zinc-200`}>{t('ui.server.files.folder_created_as')}&nbsp;</span>
                             <Code>
                                 /root/
                                 <span className={`text-blue-200`}>
@@ -90,10 +90,10 @@ const NewDirectoryDialogContent = () => {
                     </Form>
                     <Dialog.Footer>
                         <Button variant='secondary' className={'w-full sm:w-auto'} onClick={close}>
-                            {t('common.cancel')}
+                            {t('ui.common.cancel')}
                         </Button>
                         <Button variant='attention' className={'w-full sm:w-auto'} onClick={submitForm}>
-                            {t('common.create')}
+                            {t('ui.common.create')}
                         </Button>
                     </Dialog.Footer>
                 </>
@@ -105,7 +105,7 @@ const NewDirectoryDialogContent = () => {
 const NewDirectoryDialog = ({ open, onClose }: DialogProps) => {
     const { t } = useTranslation();
     const DialogComponent = useMemo(
-        () => asDialog({ title: t('server.files.new_folder') })(NewDirectoryDialogContent),
+        () => asDialog({ title: t('ui.server.files.new_folder') })(NewDirectoryDialogContent),
         [t],
     );
 
@@ -124,7 +124,7 @@ const NewDirectoryButton = () => {
                 onClick={setOpen.bind(this, true)}
                 className='border-r-cream-600 rounded-r-none'
             >
-                {t('server.files.new_folder')}
+                {t('ui.server.files.new_folder')}
             </Button>
         </>
     );

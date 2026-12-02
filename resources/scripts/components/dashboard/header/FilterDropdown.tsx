@@ -34,10 +34,10 @@ const FilterDropdown = ({ filterOptions, activeField, activeValue, onFilterChang
     const { t } = useTranslation();
     const groups: CategoryGroup[] = useMemo(
         () => [
-            { category: 'owner_id', label: t('dashboard.filters.owner'), options: filterOptions.owners },
-            { category: 'nest_id', label: t('dashboard.filters.nest'), options: filterOptions.nests },
-            { category: 'egg_id', label: t('dashboard.filters.egg'), options: filterOptions.eggs },
-            { category: 'node_id', label: t('dashboard.filters.node'), options: filterOptions.nodes },
+            { category: 'owner_id', label: t('ui.dashboard.filters.owner'), options: filterOptions.owners },
+            { category: 'nest_id', label: t('ui.dashboard.filters.nest'), options: filterOptions.nests },
+            { category: 'egg_id', label: t('ui.dashboard.filters.egg'), options: filterOptions.eggs },
+            { category: 'node_id', label: t('ui.dashboard.filters.node'), options: filterOptions.nodes },
         ],
         [filterOptions, t],
     );
@@ -62,8 +62,8 @@ const FilterDropdown = ({ filterOptions, activeField, activeValue, onFilterChang
                     variant={'secondary'}
                     aria-label={
                         activeLabel
-                            ? t('dashboard.filters.aria_filtered', { filter: activeLabel })
-                            : t('dashboard.filters.aria')
+                            ? t('ui.dashboard.filters.aria_filtered', { filter: activeLabel })
+                            : t('ui.dashboard.filters.aria')
                     }
                     className={`h-11 sm:h-8 px-2 sm:px-3 gap-1 rounded-full hover:cursor-pointer ${
                         hasActiveFilter ? 'border-accent/50' : ''
@@ -72,7 +72,7 @@ const FilterDropdown = ({ filterOptions, activeField, activeValue, onFilterChang
                     <div className='flex flex-row items-center gap-1.5'>
                         <HugeiconsIcon size={16} strokeWidth={2} icon={FilterIcon} className='size-4' />
                         <span className='hidden sm:inline max-w-[140px] truncate'>
-                            {activeLabel || t('dashboard.filters.filter')}
+                            {activeLabel || t('ui.dashboard.filters.filter')}
                         </span>
                     </div>
                 </Button>
@@ -83,7 +83,7 @@ const FilterDropdown = ({ filterOptions, activeField, activeValue, onFilterChang
             >
                 {allEmpty ? (
                     <DropdownMenuItem disabled className='opacity-50'>
-                        {t('dashboard.filters.no_options')}
+                        {t('ui.dashboard.filters.no_options')}
                     </DropdownMenuItem>
                 ) : (
                     groups.map((group) =>
@@ -97,7 +97,7 @@ const FilterDropdown = ({ filterOptions, activeField, activeValue, onFilterChang
                                         onSelect={() => onFilterChange(undefined, undefined)}
                                         className='text-red-400 text-xs'
                                     >
-                                        {t('dashboard.filters.clear_one')}
+                                        {t('ui.dashboard.filters.clear_one')}
                                     </DropdownMenuItem>
                                     <DropdownMenuSeparator />
                                     {group.options.map((option) => (
@@ -125,7 +125,7 @@ const FilterDropdown = ({ filterOptions, activeField, activeValue, onFilterChang
                             onSelect={() => onFilterChange(undefined, undefined)}
                             className='text-red-400'
                         >
-                            {t('dashboard.filters.clear_all')}
+                            {t('ui.dashboard.filters.clear_all')}
                         </DropdownMenuItem>
                     </>
                 )}

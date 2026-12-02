@@ -23,14 +23,14 @@ export const StatusPillHeader = () => {
             ></div>
             <div className={`text-sm font-bold hidden`}>
                 {status === 'offline'
-                    ? t('server.status.offline')
+                    ? t('ui.server.status.offline')
                     : status === 'running'
-                      ? t('server.status.online')
+                      ? t('ui.server.status.online')
                       : status === 'stopping'
-                        ? t('server.status.stopping')
+                        ? t('ui.server.status.stopping')
                         : status === 'starting'
-                          ? t('server.status.starting')
-                          : t('server.status.fetching')}
+                          ? t('ui.server.status.starting')
+                          : t('ui.server.status.fetching')}
             </div>
         </div>
     );

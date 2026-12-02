@@ -41,11 +41,11 @@ const DatabasesContainer = () => {
         () =>
             object().shape({
                 databaseName: string()
-                    .required(t('server.databases.name_required'))
-                    .min(3, t('server.databases.name_min'))
-                    .max(48, t('server.databases.name_max'))
-                    .matches(/^[\w\-.]{3,48}$/, t('server.databases.name_format')),
-                connectionsFrom: string().matches(/^[\w\-./%:]+$/, t('server.databases.host_invalid')),
+                    .required(t('ui.server.databases.name_required'))
+                    .min(3, t('ui.server.databases.name_min'))
+                    .max(48, t('ui.server.databases.name_max'))
+                    .matches(/^[\w\-.]{3,48}$/, t('ui.server.databases.name_format')),
+                connectionsFrom: string().matches(/^[\w\-./%:]+$/, t('ui.server.databases.host_invalid')),
             }),
         [t],
     );
@@ -83,7 +83,7 @@ const DatabasesContainer = () => {
     }, [clearFlashes, uuid, setDatabases, addError]);
 
     return (
-        <ServerContentBlock className='p-0!' title={t('server.databases.title')} showFlashKey={'databases'}>
+        <ServerContentBlock className='p-0!' title={t('ui.server.databases.title')} showFlashKey={'databases'}>
             <ServerHeader />
             <div className='px-2 pt-2 sm:px-14 sm:pt-14 flex flex-col sm:flex-row items-center gap-4'>
                 {(databaseLimit === null || (databaseLimit > 0 && databaseLimit !== databases.length)) && (
@@ -94,22 +94,27 @@ const DatabasesContainer = () => {
                             className='flex items-center gap-2'
                         >
                             <Plus width={22} height={22} className='w-4 h-4' fill='currentColor' />
-                            {t('server.databases.new_database')}
+                            {t('ui.server.databases.new_database')}
                         </Button>
                     </Can>
                 )}
                 {databaseLimit === null && (
                     <p className='text-sm text-zinc-300 text-center sm:text-right'>
-                        {t('server.databases.unlimited_count', { count: databases.length })}
+                        {t('ui.server.databases.unlimited_count', { count: databases.length })}
                     </p>
                 )}
                 {databaseLimit > 0 && (
                     <p className='text-sm text-zinc-300 text-center sm:text-right'>
-                        {t('server.databases.count_of_limit', { count: databases.length, limit: databaseLimit ?? 0 })}
+                        {t('ui.server.databases.count_of_limit', {
+                            count: databases.length,
+                            limit: databaseLimit ?? 0,
+                        })}
                     </p>
                 )}
                 {databaseLimit === 0 && (
-                    <p className='text-sm text-red-400 text-center sm:text-right'>{t('server.databases.disabled')}</p>
+                    <p className='text-sm text-red-400 text-center sm:text-right'>
+                        {t('ui.server.databases.disabled')}
+                    </p>
                 )}
             </div>
             <Formik
@@ -126,7 +131,7 @@ const DatabasesContainer = () => {
                             resetForm();
                             setCreateModalVisible(false);
                         }}
-                        title={t('server.databases.create_title')}
+                        title={t('ui.server.databases.create_title')}
                     >
                         <div className='flex flex-col'>
                             <FlashMessageRender byKey={'database:create'} />
@@ -135,21 +140,21 @@ const DatabasesContainer = () => {
                                     type={'string'}
                                     id={'database_name'}
                                     name={'databaseName'}
-                                    label={t('server.databases.name_label')}
-                                    description={t('server.databases.name_description')}
+                                    label={t('ui.server.databases.name_label')}
+                                    description={t('ui.server.databases.name_description')}
                                 />
                                 <div className={`mt-6`}>
                                     <Field
                                         type={'string'}
                                         id={'connections_from'}
                                         name={'connectionsFrom'}
-                                        label={t('server.databases.connections_from_label')}
-                                        description={t('server.databases.connections_from_description')}
+                                        label={t('ui.server.databases.connections_from_label')}
+                                        description={t('ui.server.databases.connections_from_description')}
                                     />
                                 </div>
                                 <div className={`flex gap-3 justify-end my-6`}>
                                     <Button variant='attention' type={'submit'}>
-                                        {t('server.databases.create_confirm')}
+                                        {t('ui.server.databases.create_confirm')}
                                     </Button>
                                 </div>
                             </Form>
@@ -179,13 +184,13 @@ const DatabasesContainer = () => {
                         </div>
                         <h3 className='text-lg font-medium text-zinc-200 mb-2'>
                             {databaseLimit === 0
-                                ? t('server.databases.unavailable_title')
-                                : t('server.databases.empty_title')}
+                                ? t('ui.server.databases.unavailable_title')
+                                : t('ui.server.databases.empty_title')}
                         </h3>
                         <p className='text-sm text-zinc-400 max-w-sm'>
                             {databaseLimit === 0
-                                ? t('server.databases.unavailable_description')
-                                : t('server.databases.empty_description')}
+                                ? t('ui.server.databases.unavailable_description')
+                                : t('ui.server.databases.empty_description')}
                         </p>
                     </div>
                 </div>

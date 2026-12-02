@@ -1,10 +1,12 @@
-import type enUS from '@lang/en-US/ui.json';
+import type { ui } from '@lang/en-US/ui.json';
 
 /**
- * The canonical dictionary shape. Every locale must be assignable to a deep
+ * The canonical dictionary shape: the panel UI strings, which live under the
+ * `ui` key of `resources/lang/<locale>/ui.json`. Keys are full paths into that
+ * file (e.g. `ui.common.save`). Every locale must be assignable to a deep
  * partial of this type; missing keys fall back to English at runtime.
  */
-export type Translations = typeof enUS;
+export type Translations = { ui: typeof ui };
 
 /**
  * Locale codes are plain BCP-47-ish strings ("en-US", "es-ES", "fr-FR", ...).

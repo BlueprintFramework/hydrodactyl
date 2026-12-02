@@ -39,10 +39,10 @@ export const useUnifiedBackups = () => {
                 message: live
                     ? live.message
                     : backup.isSuccessful
-                      ? t('server.backups.status_completed')
+                      ? t('ui.server.backups.status_completed')
                       : isPending
-                        ? t('server.backups.status_in_progress')
-                        : t('server.backups.status_failed'),
+                        ? t('ui.server.backups.status_in_progress')
+                        : t('ui.server.backups.status_failed'),
                 isSuccessful: backup.isSuccessful,
                 isLocked: backup.isLocked,
                 isAutomatic: backup.isAutomatic,
@@ -67,7 +67,7 @@ export const useUnifiedBackups = () => {
         if (!existsInSwr && !live.isDeletion) {
             unifiedBackups.push({
                 uuid: backupUuid,
-                name: live.backupName || live.message || t('server.backups.processing'),
+                name: live.backupName || live.message || t('ui.server.backups.processing'),
                 status: live.status as UnifiedBackup['status'],
                 progress: live.progress,
                 message: live.message,

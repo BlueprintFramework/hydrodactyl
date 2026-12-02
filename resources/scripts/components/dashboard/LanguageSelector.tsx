@@ -32,7 +32,7 @@ const LanguageSelector = () => {
         updateAccountLanguage(code).catch(() => {
             setLocale(previous);
             updateUserData({ language: previous });
-            toast.error(t('account.language.update_failed'));
+            toast.error(t('ui.account.language.update_failed'));
         });
     };
 
@@ -42,11 +42,11 @@ const LanguageSelector = () => {
                 <Button
                     size={'sm'}
                     variant={'secondary'}
-                    aria-label={t('panel.language')}
+                    aria-label={t('ui.panel.language')}
                     className='h-11 sm:h-8 justify-between gap-2 rounded-full px-3'
                 >
                     <span>
-                        {t('panel.language')}: {current?.label ?? locale}
+                        {t('ui.panel.language')}: {current?.label ?? locale}
                     </span>
                 </Button>
             </DropdownMenuTrigger>

@@ -45,7 +45,7 @@ const StatusIndicator = ({ state, title }: { state: 'checking' | 'up' | 'down'; 
         return (
             <span className='inline-flex items-center gap-1.5 text-xs text-cream-400/50'>
                 <span className='h-2 w-2 animate-pulse rounded-full bg-cream-400/40' />
-                {t('admin.nodes.checking')}
+                {t('ui.admin.nodes.checking')}
             </span>
         );
     }
@@ -61,7 +61,7 @@ const StatusIndicator = ({ state, title }: { state: 'checking' | 'up' | 'down'; 
             )}
         >
             <span className={cn('h-2 w-2 rounded-full', up ? 'bg-hydro-500' : 'bg-brand-400')} />
-            {up ? t('admin.nodes.up') : t('admin.nodes.down')}
+            {up ? t('ui.admin.nodes.up') : t('ui.admin.nodes.down')}
         </span>
     );
 };
@@ -111,7 +111,7 @@ const BrowserStatus = ({ node }: { node: AdminNode }) => {
     return (
         <StatusIndicator
             state={state}
-            title={state === 'down' ? t('admin.nodes.browser_down_title') : t('admin.nodes.browser_up_title')}
+            title={state === 'down' ? t('ui.admin.nodes.browser_down_title') : t('ui.admin.nodes.browser_up_title')}
         />
     );
 };
@@ -125,12 +125,12 @@ const ServerStatus = ({ id }: { id: number }) => {
             state={!data ? 'checking' : data.up ? 'up' : 'down'}
             title={
                 !data
-                    ? t('admin.nodes.server_checking_title')
+                    ? t('ui.admin.nodes.server_checking_title')
                     : data.up
                       ? data.version
-                          ? t('admin.nodes.server_up_version_title', { version: data.version })
-                          : t('admin.nodes.server_up_title')
-                      : (data.error ?? t('admin.nodes.server_down_title'))
+                          ? t('ui.admin.nodes.server_up_version_title', { version: data.version })
+                          : t('ui.admin.nodes.server_up_title')
+                      : (data.error ?? t('ui.admin.nodes.server_down_title'))
             }
         />
     );
@@ -146,14 +146,14 @@ const NodesContainer = () => {
     const nodes = data?.items ?? [];
 
     return (
-        <PageContentBlock title={t('admin.nav.nodes')}>
-            <MainPageHeader direction='column' title={t('admin.nav.nodes')}>
-                <p className='text-sm text-neutral-400'>{t('admin.nodes.description')}</p>
+        <PageContentBlock title={t('ui.admin.nav.nodes')}>
+            <MainPageHeader direction='column' title={t('ui.admin.nav.nodes')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.nodes.description')}</p>
             </MainPageHeader>
 
             <div className='mb-4 flex flex-col gap-3 sm:flex-row sm:items-center'>
                 <Input.Text
-                    placeholder={t('admin.nodes.search_placeholder')}
+                    placeholder={t('ui.admin.nodes.search_placeholder')}
                     value={searchTerm}
                     onChange={(event) => {
                         setSearchTerm(event.target.value);
@@ -162,7 +162,7 @@ const NodesContainer = () => {
                     className='w-full sm:max-w-sm'
                 />
                 <Button asChild className='sm:ml-auto'>
-                    <Link to='/nodes/new'>{t('admin.nodes.create')}</Link>
+                    <Link to='/nodes/new'>{t('ui.admin.nodes.create')}</Link>
                 </Button>
             </div>
 
@@ -170,14 +170,14 @@ const NodesContainer = () => {
                 <table className='w-full text-sm'>
                     <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                         <tr className='border-b border-mocha-400'>
-                            <th className='px-4 py-3'>{t('admin.nodes.browser')}</th>
-                            <th className='px-4 py-3'>{t('common.server')}</th>
-                            <th className='px-4 py-3'>{t('admin.common.name')}</th>
-                            <th className='px-4 py-3'>{t('admin.nodes.location')}</th>
-                            <th className='px-4 py-3'>{t('admin.common.memory')}</th>
-                            <th className='px-4 py-3'>{t('admin.common.disk')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.common.servers')}</th>
-                            <th className='px-4 py-3'>{t('admin.nodes.daemon')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.nodes.browser')}</th>
+                            <th className='px-4 py-3'>{t('ui.common.server')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.name')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.nodes.location')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.memory')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.disk')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.common.servers')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.nodes.daemon')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -195,7 +195,7 @@ const NodesContainer = () => {
                                     </Link>
                                     {node.maintenance_mode && (
                                         <span className='ml-2 rounded-full bg-brand-400/20 px-2 py-0.5 text-[10px] font-semibold uppercase text-brand-400'>
-                                            {t('admin.nodes.maintenance_badge')}
+                                            {t('ui.admin.nodes.maintenance_badge')}
                                         </span>
                                     )}
                                 </td>
@@ -221,7 +221,7 @@ const NodesContainer = () => {
                         {!isValidating && nodes.length === 0 && (
                             <tr>
                                 <td colSpan={8} className='px-4 py-8 text-center text-cream-400/50'>
-                                    {t('admin.nodes.empty')}
+                                    {t('ui.admin.nodes.empty')}
                                 </td>
                             </tr>
                         )}

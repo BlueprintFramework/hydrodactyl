@@ -107,10 +107,10 @@ const ServerStartupForm = ({
                 environment: env,
             });
             await onSaved();
-            toast.success(t('admin.servers.startup_updated'));
+            toast.success(t('ui.admin.servers.startup_updated'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.servers.startup_update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.servers.startup_update_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -125,20 +125,20 @@ const ServerStartupForm = ({
             className='flex flex-col gap-4'
         >
             <div className={cardClass}>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.startup_mod_title')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.servers.startup_mod_title')}</h2>
                 <Field
-                    label={t('admin.servers.startup_command')}
+                    label={t('ui.admin.servers.startup_command')}
                     error={errors.startup}
-                    hint={t('admin.servers.startup_hint_default')}
+                    hint={t('ui.admin.servers.startup_hint_default')}
                 >
                     <Input.Text value={startup} onChange={(event) => setStartup(event.target.value)} />
                 </Field>
-                <Field label={t('admin.servers.default_startup')} hint={t('admin.servers.default_startup_hint')}>
+                <Field label={t('ui.admin.servers.default_startup')} hint={t('ui.admin.servers.default_startup_hint')}>
                     <Input.Text readOnly className='opacity-70' value={defaultStartup} />
                 </Field>
                 <div className='flex justify-end'>
                     <Button type='submit' disabled={submitting}>
-                        {t('admin.servers.save_modifications')}
+                        {t('ui.admin.servers.save_modifications')}
                     </Button>
                 </div>
             </div>
@@ -147,13 +147,13 @@ const ServerStartupForm = ({
                 <div className='flex flex-col gap-4'>
                     <div className={cardClass}>
                         <h2 className='text-sm font-semibold text-cream-50'>
-                            {t('admin.servers.service_configuration')}
+                            {t('ui.admin.servers.service_configuration')}
                         </h2>
-                        <p className='text-xs text-brand-400'>{t('admin.servers.service_warning')}</p>
+                        <p className='text-xs text-brand-400'>{t('ui.admin.servers.service_warning')}</p>
                         <Field
-                            label={t('admin.servers.nest')}
+                            label={t('ui.admin.servers.nest')}
                             error={errors.nest_id}
-                            hint={t('admin.servers.nest_hint')}
+                            hint={t('ui.admin.servers.nest_hint')}
                         >
                             <Dropdown
                                 value={nestId}
@@ -161,11 +161,15 @@ const ServerStartupForm = ({
                                 options={nests.map((nest) => ({ value: String(nest.id), label: nest.name }))}
                             />
                         </Field>
-                        <Field label={t('admin.servers.egg')} error={errors.egg_id} hint={t('admin.servers.egg_hint')}>
+                        <Field
+                            label={t('ui.admin.servers.egg')}
+                            error={errors.egg_id}
+                            hint={t('ui.admin.servers.egg_hint')}
+                        >
                             <Dropdown
                                 value={eggId}
                                 onChange={changeEgg}
-                                placeholder={t('admin.servers.select_egg')}
+                                placeholder={t('ui.admin.servers.select_egg')}
                                 options={(selectedNest?.eggs ?? []).map((egg) => ({
                                     value: String(egg.id),
                                     label: egg.name,
@@ -177,35 +181,35 @@ const ServerStartupForm = ({
                                 checked={skipScripts}
                                 onCheckedChange={(checked) => setSkipScripts(checked === true)}
                             />
-                            <span className='text-sm text-cream-100'>{t('admin.servers.skip_script')}</span>
+                            <span className='text-sm text-cream-100'>{t('ui.admin.servers.skip_script')}</span>
                         </div>
-                        <p className='text-xs text-cream-400/60'>{t('admin.servers.skip_script_hint')}</p>
+                        <p className='text-xs text-cream-400/60'>{t('ui.admin.servers.skip_script_hint')}</p>
                     </div>
 
                     <div className={cardClass}>
                         <h2 className='text-sm font-semibold text-cream-50'>
-                            {t('admin.servers.docker_config_title')}
+                            {t('ui.admin.servers.docker_config_title')}
                         </h2>
                         <Field
-                            label={t('admin.servers.image')}
+                            label={t('ui.admin.servers.image')}
                             error={errors.docker_image}
-                            hint={t('admin.servers.image_hint')}
+                            hint={t('ui.admin.servers.image_hint')}
                         >
                             <Dropdown
                                 value={dockerImage}
                                 onChange={setDockerImage}
-                                placeholder={t('admin.servers.select_image')}
+                                placeholder={t('ui.admin.servers.select_image')}
                                 options={dockerOptions}
                             />
                         </Field>
                         <Field
-                            label={t('admin.servers.custom_image')}
+                            label={t('ui.admin.servers.custom_image')}
                             error={errors.custom_docker_image}
-                            hint={t('admin.servers.custom_image_hint_startup')}
+                            hint={t('ui.admin.servers.custom_image_hint_startup')}
                         >
                             <Input.Text
                                 value={customDockerImage}
-                                placeholder={t('admin.servers.custom_image_placeholder')}
+                                placeholder={t('ui.admin.servers.custom_image_placeholder')}
                                 onChange={(event) => setCustomDockerImage(event.target.value)}
                             />
                         </Field>
@@ -218,7 +222,7 @@ const ServerStartupForm = ({
                             <h3 className='text-sm font-semibold text-cream-50'>
                                 {variable.required && (
                                     <span className='mr-2 rounded-full bg-brand-400/20 px-2 py-0.5 text-[10px] uppercase text-brand-400'>
-                                        {t('admin.servers.required_badge')}
+                                        {t('ui.admin.servers.required_badge')}
                                     </span>
                                 )}
                                 {variable.name}
@@ -237,11 +241,11 @@ const ServerStartupForm = ({
                             )}
                             <div className='text-xs text-cream-400/60'>
                                 <p>
-                                    {t('admin.servers.startup_var_label')}{' '}
+                                    {t('ui.admin.servers.startup_var_label')}{' '}
                                     <code className='text-cream-100'>{variable.env_variable}</code>
                                 </p>
                                 <p>
-                                    {t('admin.servers.input_rules')}{' '}
+                                    {t('ui.admin.servers.input_rules')}{' '}
                                     <code className='text-cream-100'>{variable.rules}</code>
                                 </p>
                             </div>
@@ -250,7 +254,7 @@ const ServerStartupForm = ({
 
                     {(selectedEgg?.variables ?? []).length === 0 && (
                         <div className={cardClass}>
-                            <p className='text-sm text-cream-400/50'>{t('admin.servers.no_variables')}</p>
+                            <p className='text-sm text-cream-400/50'>{t('ui.admin.servers.no_variables')}</p>
                         </div>
                     )}
                 </div>

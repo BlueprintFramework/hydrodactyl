@@ -57,7 +57,7 @@ const ChmodFileModal = ({ files, ...props }: OwnProps) => {
             {({ isSubmitting }) => (
                 <Modal
                     {...props}
-                    title={t('server.files.configure_permissions')}
+                    title={t('ui.server.files.configure_permissions')}
                     dismissable={!isSubmitting}
                     showSpinnerOverlay={isSubmitting}
                 >
@@ -68,14 +68,14 @@ const ChmodFileModal = ({ files, ...props }: OwnProps) => {
                                     type={'string'}
                                     id={'file_mode'}
                                     name={'mode'}
-                                    label={t('server.files.file_mode_label')}
-                                    description={t('server.files.file_mode_description')}
+                                    label={t('ui.server.files.file_mode_label')}
+                                    description={t('ui.server.files.file_mode_description')}
                                     autoFocus
                                 />
                             </div>
                             <div className={`flex justify-end w-full my-6`}>
                                 <Button variant='attention' type='submit'>
-                                    {t('common.update')}
+                                    {t('ui.common.update')}
                                 </Button>
                             </div>
                         </div>

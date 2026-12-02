@@ -29,12 +29,12 @@ import { sourceLabel } from './sources';
 import VersionPicker from './VersionPicker';
 
 const TABS: { key: MarketplaceType; label: TranslationKey; hint: TranslationKey }[] = [
-    { key: 'plugin', label: 'server.installer.plugins', hint: 'server.installer.tab_plugins_hint' },
-    { key: 'mod', label: 'server.installer.mods', hint: 'server.installer.tab_mods_hint' },
+    { key: 'plugin', label: 'ui.server.installer.plugins', hint: 'ui.server.installer.tab_plugins_hint' },
+    { key: 'mod', label: 'ui.server.installer.mods', hint: 'ui.server.installer.tab_mods_hint' },
 ];
 
 const versionTypeLabel = (t: Translate, type: string) => {
-    const key = `server.installer.version_type_${type}`;
+    const key = `ui.server.installer.version_type_${type}`;
     const translated = t(key as TranslationKey);
 
     return translated === key ? type.charAt(0).toUpperCase() + type.slice(1) : translated;
@@ -103,7 +103,7 @@ const VersionDropdown = ({
                     type='button'
                     className='inline-flex items-center gap-2 rounded-xl border border-mocha-300/50 bg-mocha-400/50 px-3 py-3 text-sm text-cream-400 focus:border-brand-400/60 focus:outline-none'
                 >
-                    {value ?? t('server.installer.any')}
+                    {value ?? t('ui.server.installer.any')}
                     <ChevronDown width={14} height={14} fill='currentColor' className='text-cream-400/40' />
                 </button>
             </DropdownMenuTrigger>
@@ -111,7 +111,7 @@ const VersionDropdown = ({
                 <div className='shrink-0 border-b border-mocha-400 p-2'>
                     <input
                         type='text'
-                        placeholder={t('server.installer.filter_versions_placeholder')}
+                        placeholder={t('ui.server.installer.filter_versions_placeholder')}
                         className='w-full rounded-lg border border-mocha-400 bg-mocha-500 px-2 py-1 text-xs text-cream-400 placeholder:text-cream-400/40 focus:outline-none'
                         value={filter}
                         onChange={(e) => setFilter(e.target.value)}
@@ -340,7 +340,7 @@ const InstallerContainer = () => {
                 })
                 .catch((err) => {
                     if (id !== requestId.current) return;
-                    setError(httpErrorToHuman(err) || t('server.installer.error_search'));
+                    setError(httpErrorToHuman(err) || t('ui.server.installer.error_search'));
                     setResults([]);
                     setHasMore(false);
                 })
@@ -372,7 +372,7 @@ const InstallerContainer = () => {
                 setResults((prev) => [...prev, ...fresh]);
                 setHasMore(fresh.length >= PAGE_SIZE);
             })
-            .catch((err) => toast.error(httpErrorToHuman(err) || t('server.installer.error_load_more')))
+            .catch((err) => toast.error(httpErrorToHuman(err) || t('ui.server.installer.error_load_more')))
             .finally(() => setLoadingMore(false));
     }, [uuid, loadingMore, hasMore, results, tab, source, query, loader, gameVersion, t]);
 
@@ -386,7 +386,7 @@ const InstallerContainer = () => {
 
     const onInstalled = useCallback(
         (filename: string) => {
-            toast.success(t('server.installer.install_success_restart', { filename }));
+            toast.success(t('ui.server.installer.install_success_restart', { filename }));
             refreshInstalled();
         },
         [refreshInstalled, t],
@@ -401,10 +401,10 @@ const InstallerContainer = () => {
                 const dir = destinationFolder(item.type);
                 await deleteFiles(uuid, dir, [item.entry.filename]);
                 await removeInstall(uuid, dir, item.source, item.projectId);
-                toast.success(t('server.installer.remove_success', { filename: item.entry.filename }));
+                toast.success(t('ui.server.installer.remove_success', { filename: item.entry.filename }));
                 refreshInstalled();
             } catch (err) {
-                toast.error(httpErrorToHuman(err) || t('server.installer.error_remove'));
+                toast.error(httpErrorToHuman(err) || t('ui.server.installer.error_remove'));
             } finally {
                 setRemovingKey(null);
             }
@@ -423,11 +423,11 @@ const InstallerContainer = () => {
     }
 
     return (
-        <ServerContentBlock title={t('server.installer.title')}>
+        <ServerContentBlock title={t('ui.server.installer.title')}>
             <ServerHeader />
             <div className='space-y-6'>
-                <MainPageHeader direction='column' title={t('server.installer.title_plugins_mods')}>
-                    <p className='text-cream-400/60'>{t('server.installer.description')}</p>
+                <MainPageHeader direction='column' title={t('ui.server.installer.title_plugins_mods')}>
+                    <p className='text-cream-400/60'>{t('ui.server.installer.description')}</p>
                 </MainPageHeader>
 
                 <div className='inline-flex mr-3 rounded-xl border border-mocha-300/50 bg-mocha-400/50 p-1'>
@@ -444,8 +444,8 @@ const InstallerContainer = () => {
                             )}
                         >
                             {v === 'installed'
-                                ? t('server.installer.installed_count', { count: installedItems.length })
-                                : t('server.installer.browse')}
+                                ? t('ui.server.installer.installed_count', { count: installedItems.length })
+                                : t('ui.server.installer.browse')}
                         </button>
                     ))}
                 </div>
@@ -485,8 +485,8 @@ const InstallerContainer = () => {
                                     onChange={(e) => setQuery(e.target.value)}
                                     placeholder={
                                         tab === 'plugin'
-                                            ? t('server.installer.search_plugins_placeholder')
-                                            : t('server.installer.search_mods_placeholder')
+                                            ? t('ui.server.installer.search_plugins_placeholder')
+                                            : t('ui.server.installer.search_mods_placeholder')
                                     }
                                     className='w-full rounded-xl border border-mocha-300/50 bg-mocha-400/50 py-3 pl-11 pr-4 text-sm text-cream-400 placeholder:text-cream-400/40 focus:border-brand-400/60 focus:outline-none'
                                 />
@@ -497,7 +497,7 @@ const InstallerContainer = () => {
                                 onChange={setSource}
                                 triggerClassName='w-auto rounded-xl border border-mocha-300/50 bg-mocha-400/50 px-3 py-3 hover:bg-mocha-400/50'
                                 options={[
-                                    { value: ALL_PROVIDERS, label: t('server.installer.all_providers') },
+                                    { value: ALL_PROVIDERS, label: t('ui.server.installer.all_providers') },
                                     ...sources.map((s) => ({ value: s.key, label: sourceLabel(s.key) })),
                                 ]}
                             />
@@ -554,13 +554,13 @@ const InstallerContainer = () => {
                         {loading && results.length === 0 ? (
                             <div className='flex items-center justify-center gap-2 py-20 text-cream-400/60'>
                                 <Spinner size='small' />
-                                <span className='text-sm'>{t('server.installer.loading')}</span>
+                                <span className='text-sm'>{t('ui.server.installer.loading')}</span>
                             </div>
                         ) : results.length === 0 && !error ? (
                             <div className='rounded-2xl border border-mocha-300/50 bg-mocha-400/50 py-20 text-center text-cream-400/60'>
                                 {query.trim()
-                                    ? t('server.installer.no_results')
-                                    : t('server.installer.nothing_to_show')}
+                                    ? t('ui.server.installer.no_results')
+                                    : t('ui.server.installer.nothing_to_show')}
                             </div>
                         ) : (
                             <>
@@ -585,8 +585,8 @@ const InstallerContainer = () => {
                                         >
                                             {loadingMore && <Spinner size='small' />}
                                             {loadingMore
-                                                ? t('server.installer.loading')
-                                                : t('server.installer.load_more')}
+                                                ? t('ui.server.installer.loading')
+                                                : t('ui.server.installer.load_more')}
                                         </Button>
                                     </div>
                                 )}
@@ -599,7 +599,7 @@ const InstallerContainer = () => {
                     <div className='space-y-3'>
                         {installedItems.length === 0 ? (
                             <div className='rounded-2xl border border-mocha-300/50 bg-mocha-400/50 py-16 text-center text-cream-400/60'>
-                                {t('server.installer.empty_installed')}
+                                {t('ui.server.installer.empty_installed')}
                             </div>
                         ) : (
                             installedItems.map((item) => {
@@ -624,8 +624,8 @@ const InstallerContainer = () => {
                                                     )}
                                                 >
                                                     {item.type === 'mod'
-                                                        ? t('server.installer.mods')
-                                                        : t('server.installer.plugins')}
+                                                        ? t('ui.server.installer.mods')
+                                                        : t('ui.server.installer.plugins')}
                                                 </span>
                                                 <span className='rounded bg-mocha-300/60 px-1.5 py-0.5 text-[10px] uppercase text-cream-400/70'>
                                                     {sourceLabel(item.source)}
@@ -661,7 +661,7 @@ const InstallerContainer = () => {
                                                     )
                                                 }
                                             >
-                                                {t('server.installer.manage')}
+                                                {t('ui.server.installer.manage')}
                                             </Button>
                                             <Button
                                                 size='sm'

@@ -22,7 +22,7 @@ const TitleSection = ({ title, subtitle }: { title?: string; subtitle?: string }
 const ReturnToLogin = () => {
     const { t } = useTranslation();
 
-    return <SecondaryLink to='/auth/login'>{t('auth.return_to_login')}</SecondaryLink>;
+    return <SecondaryLink to='/auth/login'>{t('ui.auth.return_to_login')}</SecondaryLink>;
 };
 
 const LoginFormContainer = forwardRef<HTMLFormElement, PropsWithChildren<Props>>(

@@ -40,7 +40,7 @@ const PaginationFooter = ({ pagination, className, onPageSelect }: Props) => {
     return (
         <div className={clsx('flex items-center justify-between my-2', className)}>
             <p className={'text-sm text-zinc-500'}>
-                {t('common.pagination_showing')
+                {t('ui.common.pagination_showing')
                     .split(/(\{\{\w+\}\})/)
                     .map((part, index) => {
                         const match = /^\{\{(\w+)\}\}$/.exec(part);

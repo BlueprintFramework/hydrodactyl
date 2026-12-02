@@ -59,14 +59,14 @@ const LogoSection = memo(({ admin }: { admin?: boolean }) => {
 
     if (admin) {
         return (
-            <a href='/' className={className} aria-label={t('panel.home_page', { name: siteName })}>
+            <a href='/' className={className} aria-label={t('ui.panel.home_page', { name: siteName })}>
                 {content}
             </a>
         );
     }
 
     return (
-        <NavLink to={'/'} className={className} aria-label={t('panel.home_page', { name: siteName })}>
+        <NavLink to={'/'} className={className} aria-label={t('ui.panel.home_page', { name: siteName })}>
             {content}
         </NavLink>
     );
@@ -82,7 +82,7 @@ const ToggleButton = memo(() => {
             variant={'secondary'}
             size={'sm'}
             className='sidebar-toggle-button p-1 gap-1 rounded-full size-8'
-            aria-label={t('panel.toggle_sidebar')}
+            aria-label={t('ui.panel.toggle_sidebar')}
             onClick={toggleMinimized}
         >
             <LayoutSideContent width={16} height={16} />

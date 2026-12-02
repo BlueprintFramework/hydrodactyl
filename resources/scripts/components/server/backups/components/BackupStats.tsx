@@ -33,11 +33,11 @@ const StorageBreakdown = ({ storage }: { storage: BackupStorageInfo }) => {
     return (
         <p className='text-xs text-zinc-400'>
             {storage.repository_usage_mb > 0
-                ? `${formatBackupStorage(storage.repository_usage_mb, 1, locale)} ${t('server.backups.deduplicated')}`
+                ? `${formatBackupStorage(storage.repository_usage_mb, 1, locale)} ${t('ui.server.backups.deduplicated')}`
                 : ''}
             {hasBothUsages && ' + '}
             {storage.legacy_usage_mb > 0
-                ? `${formatBackupStorage(storage.legacy_usage_mb, 1, locale)} ${t('server.backups.legacy')}`
+                ? `${formatBackupStorage(storage.legacy_usage_mb, 1, locale)} ${t('ui.server.backups.legacy')}`
                 : ''}
         </p>
     );
@@ -54,9 +54,9 @@ const StorageTooltip = (
     const available = formatBackupStorage(storage.available_mb, 2, locale);
 
     if (backupStorageLimit === null) {
-        return t('server.backups.storage_total', { used, repository: repo, legacy });
+        return t('ui.server.backups.storage_total', { used, repository: repo, legacy });
     }
-    return t('server.backups.storage_usage', {
+    return t('ui.server.backups.storage_usage', {
         used,
         limit: formatBackupStorage(backupStorageLimit, 2, locale),
         repository: repo,
@@ -71,14 +71,14 @@ const BackupStats = ({ backupCount, backupLimit, storage, backupStorageLimit = n
     return (
         <div>
             {backupLimit === null && (
-                <p className='text-sm text-zinc-300'>{t('server.backups.backups_count', { count: backupCount })}</p>
+                <p className='text-sm text-zinc-300'>{t('ui.server.backups.backups_count', { count: backupCount })}</p>
             )}
             {backupLimit !== null && backupLimit > 0 && (
                 <p className='text-sm text-zinc-300'>
-                    {t('server.backups.backups_of_limit', { count: backupCount, limit: backupLimit })}
+                    {t('ui.server.backups.backups_of_limit', { count: backupCount, limit: backupLimit })}
                 </p>
             )}
-            {backupLimit === 0 && <p className='text-sm text-red-400'>{t('server.backups.disabled')}</p>}
+            {backupLimit === 0 && <p className='text-sm text-red-400'>{t('ui.server.backups.disabled')}</p>}
 
             {storage && (
                 <div className='flex flex-col gap-0.5'>
@@ -88,10 +88,10 @@ const BackupStats = ({ backupCount, backupLimit, storage, backupStorageLimit = n
                     >
                         <span className='font-medium'>{formatBackupStorage(storage.used_mb, 1, locale)}</span>{' '}
                         {backupStorageLimit === null ? (
-                            t('server.backups.storage_used')
+                            t('ui.server.backups.storage_used')
                         ) : (
                             <span className='font-medium'>
-                                {t('server.backups.of_used', {
+                                {t('ui.server.backups.of_used', {
                                     size: formatBackupStorage(backupStorageLimit, 1, locale),
                                 })}
                             </span>

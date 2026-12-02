@@ -28,7 +28,7 @@ const ActivePill = ({ active }: { active: boolean }) => {
 
     return (
         <span className='flex items-center rounded-full px-2 py-px text-xs ml-4 uppercase bg-neutral-600 text-primary'>
-            {active ? t('common.active') : t('common.inactive')}
+            {active ? t('ui.common.active') : t('ui.common.inactive')}
         </span>
     );
 };
@@ -89,7 +89,7 @@ const ScheduleEditContainer = () => {
     }, [schedule, id, clearFlashes, clearAndAddHttpError, appendSchedule]);
 
     return (
-        <PageContentBlock title={t('navigation.schedules')}>
+        <PageContentBlock title={t('ui.navigation.schedules')}>
             <ServerHeader />
             <FlashMessageRender byKey={'schedules'} />
             {!schedule || isLoading ? (
@@ -106,52 +106,52 @@ const ScheduleEditContainer = () => {
                                     <span
                                         className={`flex items-center rounded-full px-2 py-px text-xs ml-4 uppercase bg-neutral-600 text-primary`}
                                     >
-                                        {t('server.schedules.processing')}
+                                        {t('ui.server.schedules.processing')}
                                     </span>
                                 ) : (
                                     <ActivePill active={schedule.isActive} />
                                 )}
                             </h3>
                             <p className={`mt-1 text-sm`}>
-                                <strong>{t('server.schedules.last_run_at')}&nbsp;</strong>
+                                <strong>{t('ui.server.schedules.last_run_at')}&nbsp;</strong>
                                 {schedule.lastRunAt ? (
                                     formatDateTime(schedule.lastRunAt, locale, 'long')
                                 ) : (
-                                    <span>{t('common.not_available')}</span>
+                                    <span>{t('ui.common.not_available')}</span>
                                 )}
 
                                 <span className={`ml-4 pl-4 border-l-4 border-neutral-600 py-px hidden sm:inline`} />
                                 <br className={`sm:hidden`} />
 
-                                <strong>{t('server.schedules.next_run_at')}&nbsp;</strong>
+                                <strong>{t('ui.server.schedules.next_run_at')}&nbsp;</strong>
                                 {schedule.nextRunAt ? (
                                     formatDateTime(schedule.nextRunAt, locale, 'long')
                                 ) : (
-                                    <span>{t('common.not_available')}</span>
+                                    <span>{t('ui.common.not_available')}</span>
                                 )}
                             </p>
                         </div>
                         <div className={`flex gap-2 flex-col md:flex-row md:min-w-0 min-w-full`}>
                             <Can action={'schedule.update'}>
                                 <Button variant='secondary' onClick={toggleEditModal} className={'flex-1 min-w-max'}>
-                                    {t('common.edit')}
+                                    {t('ui.common.edit')}
                                 </Button>
                                 <Button
                                     variant='secondary'
                                     onClick={() => setShowTaskModal(true)}
                                     className={'flex-1 min-w-max'}
                                 >
-                                    {t('server.schedules.new_task')}
+                                    {t('ui.server.schedules.new_task')}
                                 </Button>
                             </Can>
                         </div>
                     </div>
                     <div className={`grid grid-cols-3 sm:grid-cols-5 gap-4`}>
-                        <CronBox title={t('server.schedules.cron.minute')} value={schedule.cron.minute} />
-                        <CronBox title={t('server.schedules.cron.hour')} value={schedule.cron.hour} />
-                        <CronBox title={t('server.schedules.cron.day_of_month')} value={schedule.cron.dayOfMonth} />
-                        <CronBox title={t('server.schedules.cron.month')} value={schedule.cron.month} />
-                        <CronBox title={t('server.schedules.cron.day_of_week')} value={schedule.cron.dayOfWeek} />
+                        <CronBox title={t('ui.server.schedules.cron.minute')} value={schedule.cron.minute} />
+                        <CronBox title={t('ui.server.schedules.cron.hour')} value={schedule.cron.hour} />
+                        <CronBox title={t('ui.server.schedules.cron.day_of_month')} value={schedule.cron.dayOfMonth} />
+                        <CronBox title={t('ui.server.schedules.cron.month')} value={schedule.cron.month} />
+                        <CronBox title={t('ui.server.schedules.cron.day_of_week')} value={schedule.cron.dayOfWeek} />
                     </div>
                     <div>
                         {schedule.tasks.length > 0
@@ -178,7 +178,7 @@ const ScheduleEditContainer = () => {
                                     disabled={schedule.isProcessing}
                                     onClick={onTriggerExecute}
                                 >
-                                    {t('server.schedules.run_now')}
+                                    {t('ui.server.schedules.run_now')}
                                 </Button>
                             </Can>
                         )}

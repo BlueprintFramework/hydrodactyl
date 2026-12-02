@@ -54,21 +54,21 @@ const CreateLocationDialog = ({
 
         try {
             const location = await createLocation({ short, long });
-            toast.success(t('admin.locations.created'));
+            toast.success(t('ui.admin.locations.created'));
             setShort('');
             setLong('');
             onCreated(location);
             onClose();
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.locations.create_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.locations.create_failed')));
         } finally {
             setSubmitting(false);
         }
     };
 
     return (
-        <Dialog open={open} title={t('admin.locations.create')} onClose={close} preventExternalClose={submitting}>
+        <Dialog open={open} title={t('ui.admin.locations.create')} onClose={close} preventExternalClose={submitting}>
             <div className='mt-4'>
                 <form
                     id='create-location-form'
@@ -79,25 +79,25 @@ const CreateLocationDialog = ({
                     className='flex flex-col gap-4'
                 >
                     <Field
-                        label={t('admin.locations.short_code')}
+                        label={t('ui.admin.locations.short_code')}
                         error={errors.short}
-                        hint={t('admin.locations.short_code_hint')}
+                        hint={t('ui.admin.locations.short_code_hint')}
                     >
                         <Input.Text value={short} onChange={(event) => setShort(event.target.value)} />
                     </Field>
                     <Field
-                        label={t('admin.common.description')}
+                        label={t('ui.admin.common.description')}
                         error={errors.long}
-                        hint={t('admin.locations.long_hint')}
+                        hint={t('ui.admin.locations.long_hint')}
                     >
                         <Input.Text value={long} onChange={(event) => setLong(event.target.value)} />
                     </Field>
                     <Dialog.Footer>
                         <Button type='button' variant='secondary' onClick={close} disabled={submitting}>
-                            {t('common.cancel')}
+                            {t('ui.common.cancel')}
                         </Button>
                         <Button type='submit' form='create-location-form' disabled={submitting}>
-                            {t('common.create')}
+                            {t('ui.common.create')}
                         </Button>
                     </Dialog.Footer>
                 </form>
@@ -121,26 +121,26 @@ const LocationsContainer = () => {
     }
 
     return (
-        <PageContentBlock title={t('admin.nav.locations')}>
-            <MainPageHeader direction='column' title={t('admin.nav.locations')}>
-                <p className='text-sm text-neutral-400'>{t('admin.locations.description')}</p>
+        <PageContentBlock title={t('ui.admin.nav.locations')}>
+            <MainPageHeader direction='column' title={t('ui.admin.nav.locations')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.locations.description')}</p>
             </MainPageHeader>
 
             <div className='mb-4 flex justify-end'>
-                <Button onClick={() => setCreateOpen(true)}>{t('admin.locations.create')}</Button>
+                <Button onClick={() => setCreateOpen(true)}>{t('ui.admin.locations.create')}</Button>
             </div>
 
             <div className='overflow-x-auto rounded-xl border border-mocha-400'>
                 <table className='w-full text-sm'>
                     <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                         <tr className='border-b border-mocha-400'>
-                            <th className='px-4 py-3'>{t('admin.common.id')}</th>
-                            <th className='px-4 py-3'>{t('admin.locations.short_code')}</th>
-                            <th className='px-4 py-3'>{t('admin.common.description')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.locations.memory_alloc')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.locations.disk_alloc')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.common.nodes')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.common.servers')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.id')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.locations.short_code')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.description')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.locations.memory_alloc')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.locations.disk_alloc')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.common.nodes')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.common.servers')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -159,7 +159,7 @@ const LocationsContainer = () => {
                                 <td className='px-4 py-3 text-center'>
                                     <span
                                         className={cn(percentColor(location.memory_percent))}
-                                        title={t('admin.locations.allocated_total', {
+                                        title={t('ui.admin.locations.allocated_total', {
                                             allocated: formatMib(location.allocated_memory),
                                             total: formatMib(location.total_memory),
                                         })}
@@ -170,7 +170,7 @@ const LocationsContainer = () => {
                                 <td className='px-4 py-3 text-center'>
                                     <span
                                         className={cn(percentColor(location.disk_percent))}
-                                        title={t('admin.locations.allocated_total', {
+                                        title={t('ui.admin.locations.allocated_total', {
                                             allocated: formatMib(location.allocated_disk),
                                             total: formatMib(location.total_disk),
                                         })}
@@ -185,7 +185,7 @@ const LocationsContainer = () => {
                         {data.length === 0 && (
                             <tr>
                                 <td colSpan={7} className='px-4 py-8 text-center text-cream-400/50'>
-                                    {t('admin.locations.empty')}
+                                    {t('ui.admin.locations.empty')}
                                 </td>
                             </tr>
                         )}

@@ -42,20 +42,20 @@ interface Values {
 const createSchema = (t: Translate) =>
     object().shape({
         action: string()
-            .required(t('server.schedules.task.action_required'))
-            .oneOf(['command', 'power', 'backup'], t('server.schedules.task.action_invalid')),
+            .required(t('ui.server.schedules.task.action_required'))
+            .oneOf(['command', 'power', 'backup'], t('ui.server.schedules.task.action_invalid')),
         payload: string().when('action', {
             is: (v) => v !== 'backup',
             // biome-ignore lint/suspicious/noThenProperty: yup's when() API uses `then` as property name
-            then: () => string().required(t('server.schedules.task.payload_required')),
+            then: () => string().required(t('ui.server.schedules.task.payload_required')),
             otherwise: () => string(),
         }),
         continueOnFailure: boolean(),
         timeOffset: number()
-            .typeError(t('server.schedules.task.time_offset_invalid'))
-            .required(t('server.schedules.task.time_offset_required'))
-            .min(0, t('server.schedules.task.time_offset_min'))
-            .max(900, t('server.schedules.task.time_offset_max')),
+            .typeError(t('ui.server.schedules.task.time_offset_invalid'))
+            .required(t('ui.server.schedules.task.time_offset_required'))
+            .min(0, t('ui.server.schedules.task.time_offset_min'))
+            .max(900, t('ui.server.schedules.task.time_offset_max')),
     });
 
 const ActionListener = () => {
@@ -110,7 +110,7 @@ const TaskDetailsModal = ({ schedule, task, visible, onDismissed, ...props }: Pr
         if (backupLimit === 0 && values.action === 'backup') {
             setSubmitting(false);
             addError({
-                message: t('server.schedules.task.backup_limit_error'),
+                message: t('ui.server.schedules.task.backup_limit_error'),
                 key: 'schedule:task',
             });
         } else {
@@ -143,22 +143,22 @@ const TaskDetailsModal = ({ schedule, task, visible, onDismissed, ...props }: Pr
                     onDismissed={onDismissed}
                     {...props}
                     showSpinnerOverlay={isSubmitting}
-                    title={task ? t('server.schedules.task.edit_title') : t('server.schedules.task.create_title')}
+                    title={task ? t('ui.server.schedules.task.edit_title') : t('ui.server.schedules.task.create_title')}
                 >
                     <Form>
                         <FlashMessageRender byKey={'schedule:task'} />
                         <div className={`flex flex-col gap-3`}>
                             <div>
-                                <Label>{t('server.schedules.task.action_label')}</Label>
+                                <Label>{t('ui.server.schedules.task.action_label')}</Label>
                                 <ActionListener />
                                 <FormikFieldWrapper name={'action'}>
                                     <Dropdown
                                         value={values.action}
                                         onChange={(value) => setFieldValue('action', value)}
                                         options={[
-                                            { value: 'command', label: t('server.schedules.task.action_command') },
-                                            { value: 'power', label: t('server.schedules.task.action_power') },
-                                            { value: 'backup', label: t('server.schedules.task.action_backup') },
+                                            { value: 'command', label: t('ui.server.schedules.task.action_command') },
+                                            { value: 'power', label: t('ui.server.schedules.task.action_power') },
+                                            { value: 'backup', label: t('ui.server.schedules.task.action_backup') },
                                         ]}
                                     />
                                 </FormikFieldWrapper>
@@ -166,15 +166,15 @@ const TaskDetailsModal = ({ schedule, task, visible, onDismissed, ...props }: Pr
                             <div>
                                 <Field
                                     name={'timeOffset'}
-                                    label={t('server.schedules.task.time_offset_label')}
-                                    description={t('server.schedules.task.time_offset_description')}
+                                    label={t('ui.server.schedules.task.time_offset_label')}
+                                    description={t('ui.server.schedules.task.time_offset_description')}
                                 />
                             </div>
                         </div>
                         <div className={`my-6`}>
                             {values.action === 'command' ? (
                                 <div>
-                                    <Label>{t('server.schedules.task.payload_label')}</Label>
+                                    <Label>{t('ui.server.schedules.task.payload_label')}</Label>
                                     <FormikFieldWrapper name={'payload'}>
                                         <FormikField
                                             className='w-full rounded-xl p-2 bg-[#ffffff11]'
@@ -186,26 +186,29 @@ const TaskDetailsModal = ({ schedule, task, visible, onDismissed, ...props }: Pr
                                 </div>
                             ) : values.action === 'power' ? (
                                 <div>
-                                    <Label>{t('server.schedules.task.payload_label')}</Label>
+                                    <Label>{t('ui.server.schedules.task.payload_label')}</Label>
                                     <FormikFieldWrapper name={'payload'}>
                                         <Dropdown
                                             value={values.payload}
                                             onChange={(value) => setFieldValue('payload', value)}
                                             options={[
-                                                { value: 'start', label: t('server.schedules.task.power_start') },
-                                                { value: 'restart', label: t('server.schedules.task.power_restart') },
-                                                { value: 'stop', label: t('server.schedules.task.power_stop') },
-                                                { value: 'kill', label: t('server.schedules.task.power_kill') },
+                                                { value: 'start', label: t('ui.server.schedules.task.power_start') },
+                                                {
+                                                    value: 'restart',
+                                                    label: t('ui.server.schedules.task.power_restart'),
+                                                },
+                                                { value: 'stop', label: t('ui.server.schedules.task.power_stop') },
+                                                { value: 'kill', label: t('ui.server.schedules.task.power_kill') },
                                             ]}
                                         />
                                     </FormikFieldWrapper>
                                 </div>
                             ) : (
                                 <div>
-                                    <Label>{t('server.schedules.task.ignored_files_label')}</Label>
+                                    <Label>{t('ui.server.schedules.task.ignored_files_label')}</Label>
                                     <FormikFieldWrapper
                                         name={'payload'}
-                                        description={t('server.schedules.task.ignored_files_description')}
+                                        description={t('ui.server.schedules.task.ignored_files_description')}
                                     >
                                         <FormikField
                                             className='w-full rounded-2xl bg-[#ffffff11]'
@@ -219,12 +222,14 @@ const TaskDetailsModal = ({ schedule, task, visible, onDismissed, ...props }: Pr
                         </div>
                         <FormikSwitchV2
                             name={'continueOnFailure'}
-                            description={t('server.schedules.task.continue_on_failure_description')}
-                            label={t('server.schedules.task.continue_on_failure_label')}
+                            description={t('ui.server.schedules.task.continue_on_failure_description')}
+                            label={t('ui.server.schedules.task.continue_on_failure_label')}
                         />
                         <div className={`flex justify-end my-6`}>
                             <Button variant='attention' type={'submit'} disabled={isSubmitting}>
-                                {task ? t('server.schedules.save_changes') : t('server.schedules.task.create_title')}
+                                {task
+                                    ? t('ui.server.schedules.save_changes')
+                                    : t('ui.server.schedules.task.create_title')}
                             </Button>
                         </div>
                     </Form>

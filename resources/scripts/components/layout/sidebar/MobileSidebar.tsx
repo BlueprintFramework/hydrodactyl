@@ -63,7 +63,7 @@ const MobileSidebarPanel = memo<{ navItems: NavItemData[]; bottomNavItems: NavIt
                     type='button'
                     className='absolute inset-0 bg-black/60 backdrop-blur-sm cursor-default transition-opacity duration-300'
                     onClick={() => setMobileOpen(false)}
-                    aria-label={t('panel.close_menu')}
+                    aria-label={t('ui.panel.close_menu')}
                     aria-hidden='true'
                     tabIndex={-1}
                 />
@@ -83,7 +83,7 @@ const MobileSidebarPanel = memo<{ navItems: NavItemData[]; bottomNavItems: NavIt
                             <a
                                 href='/'
                                 className='flex h-8 w-fit shrink-0 items-center hydrodactyl-logo'
-                                aria-label={t('panel.home_page', { name: 'Hydrodactyl' })}
+                                aria-label={t('ui.panel.home_page', { name: 'Hydrodactyl' })}
                             >
                                 <Logo className='h-8 w-8 shrink-0 object-contain' />
                             </a>
@@ -91,7 +91,7 @@ const MobileSidebarPanel = memo<{ navItems: NavItemData[]; bottomNavItems: NavIt
                             <NavLink
                                 to='/'
                                 className='flex h-8 w-fit shrink-0 items-center hydrodactyl-logo'
-                                aria-label={t('panel.home_page', { name: 'Hydrodactyl' })}
+                                aria-label={t('ui.panel.home_page', { name: 'Hydrodactyl' })}
                             >
                                 <Logo className='h-8 w-8 shrink-0 object-contain' />
                             </NavLink>
@@ -151,7 +151,7 @@ const MobileSidebarToggle = memo(() => {
             type='button'
             onClick={toggleMobile}
             className='lg:hidden p-1 rounded-full hover:bg-mocha-400 transition shrink-0'
-            aria-label={t('panel.open_menu')}
+            aria-label={t('ui.panel.open_menu')}
         >
             <HugeiconsIcon size={20} strokeWidth={2} icon={Menu02Icon} />
         </button>

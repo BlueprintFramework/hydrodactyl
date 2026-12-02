@@ -200,16 +200,16 @@ class SpaceshipProvider implements DnsProviderInterface
         return [
             'api_key' => [
                 'type' => 'string',
-                'label' => __('admin/domains.schema.spaceship.api_key_label'),
+                'label' => __('admin.domains.schema.spaceship.api_key_label'),
                 'required' => true,
-                'description' => __('admin/domains.schema.spaceship.api_key'),
+                'description' => __('admin.domains.schema.spaceship.api_key'),
                 'sensitive' => true,
             ],
             'api_secret' => [
                 'type' => 'string',
-                'label' => __('admin/domains.schema.spaceship.api_secret_label'),
+                'label' => __('admin.domains.schema.spaceship.api_secret_label'),
                 'required' => true,
-                'description' => __('admin/domains.schema.spaceship.api_secret'),
+                'description' => __('admin.domains.schema.spaceship.api_secret'),
                 'sensitive' => true,
             ],
         ];

@@ -67,7 +67,7 @@ const validateEnvironmentVariables = (
         const isNullable = ruleArray.includes('nullable') || !isRequired;
 
         if (isRequired && (!value || value.trim() === '')) {
-            errors.push(t('server.software.validation.required', { name: variable.name }));
+            errors.push(t('ui.server.software.validation.required', { name: variable.name }));
             return;
         }
 
@@ -81,21 +81,21 @@ const validateEnvironmentVariables = (
             switch (ruleName) {
                 case 'string':
                     if (typeof value !== 'string') {
-                        errors.push(t('server.software.validation.string', { name: variable.name }));
+                        errors.push(t('ui.server.software.validation.string', { name: variable.name }));
                     }
                     break;
 
                 case 'integer':
                 case 'numeric':
                     if (value && Number.isNaN(Number(value))) {
-                        errors.push(t('server.software.validation.number', { name: variable.name }));
+                        errors.push(t('ui.server.software.validation.number', { name: variable.name }));
                     }
                     break;
 
                 case 'boolean': {
                     const boolValues = ['true', 'false', '1', '0', 'yes', 'no', 'on', 'off'];
                     if (value && !boolValues.includes(value.toLowerCase())) {
-                        errors.push(t('server.software.validation.boolean', { name: variable.name }));
+                        errors.push(t('ui.server.software.validation.boolean', { name: variable.name }));
                     }
                     break;
                 }
@@ -104,7 +104,7 @@ const validateEnvironmentVariables = (
                     if (ruleValue && value) {
                         const minValue = parseInt(ruleValue, 10);
                         if (value.length < minValue) {
-                            errors.push(t('server.software.validation.min', { name: variable.name, min: minValue }));
+                            errors.push(t('ui.server.software.validation.min', { name: variable.name, min: minValue }));
                         }
                     }
                     break;
@@ -114,7 +114,7 @@ const validateEnvironmentVariables = (
                     if (ruleValue && value) {
                         const maxValue = parseInt(ruleValue, 10);
                         if (value.length > maxValue) {
-                            errors.push(t('server.software.validation.max', { name: variable.name, max: maxValue }));
+                            errors.push(t('ui.server.software.validation.max', { name: variable.name, max: maxValue }));
                         }
                     }
                     break;
@@ -125,7 +125,7 @@ const validateEnvironmentVariables = (
                         const [min, max] = ruleValue.split(',').map((v) => parseInt(v.trim(), 10));
                         if (value.length < min || value.length > max) {
                             errors.push(
-                                t('server.software.validation.between', {
+                                t('ui.server.software.validation.between', {
                                     name: variable.name,
                                     min: min ?? 0,
                                     max: max ?? 0,
@@ -141,7 +141,7 @@ const validateEnvironmentVariables = (
                         const allowedValues = ruleValue.split(',').map((v) => v.trim());
                         if (!allowedValues.includes(value)) {
                             errors.push(
-                                t('server.software.validation.one_of', {
+                                t('ui.server.software.validation.one_of', {
                                     name: variable.name,
                                     values: allowedValues.join(', '),
                                 }),
@@ -159,7 +159,7 @@ const validateEnvironmentVariables = (
                                 const regex = new RegExp(regexMatch[1], regexMatch[2]);
                                 if (!regex.test(value)) {
                                     errors.push(
-                                        t('server.software.validation.format_invalid', { name: variable.name }),
+                                        t('ui.server.software.validation.format_invalid', { name: variable.name }),
                                     );
                                 }
                             }
@@ -172,19 +172,19 @@ const validateEnvironmentVariables = (
 
                 case 'alpha':
                     if (value && !/^[a-zA-Z]+$/.test(value)) {
-                        errors.push(t('server.software.validation.only_alpha', { name: variable.name }));
+                        errors.push(t('ui.server.software.validation.only_alpha', { name: variable.name }));
                     }
                     break;
 
                 case 'alpha_num':
                     if (value && !/^[a-zA-Z0-9]+$/.test(value)) {
-                        errors.push(t('server.software.validation.only_alpha_num', { name: variable.name }));
+                        errors.push(t('ui.server.software.validation.only_alpha_num', { name: variable.name }));
                     }
                     break;
 
                 case 'alpha_dash':
                     if (value && !/^[a-zA-Z0-9_-]+$/.test(value)) {
-                        errors.push(t('server.software.validation.only_alpha_dash', { name: variable.name }));
+                        errors.push(t('ui.server.software.validation.only_alpha_dash', { name: variable.name }));
                     }
                     break;
 
@@ -193,14 +193,14 @@ const validateEnvironmentVariables = (
                         try {
                             new URL(value);
                         } catch {
-                            errors.push(t('server.software.validation.url', { name: variable.name }));
+                            errors.push(t('ui.server.software.validation.url', { name: variable.name }));
                         }
                     }
                     break;
 
                 case 'email':
                     if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-                        errors.push(t('server.software.validation.email', { name: variable.name }));
+                        errors.push(t('ui.server.software.validation.email', { name: variable.name }));
                     }
                     break;
 
@@ -209,7 +209,7 @@ const validateEnvironmentVariables = (
                         const ipRegex =
                             /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
                         if (!ipRegex.test(value)) {
-                            errors.push(t('server.software.validation.ip', { name: variable.name }));
+                            errors.push(t('ui.server.software.validation.ip', { name: variable.name }));
                         }
                     }
                     break;

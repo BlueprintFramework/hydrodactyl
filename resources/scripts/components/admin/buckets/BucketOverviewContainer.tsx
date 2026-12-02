@@ -28,7 +28,7 @@ const Badge = ({ enabled }: { enabled: boolean }) => {
                 enabled ? 'bg-hydro-500/20 text-hydro-400' : 'bg-mocha-300 text-cream-400'
             }`}
         >
-            {enabled ? t('common.enabled') : t('common.disabled')}
+            {enabled ? t('ui.common.enabled') : t('ui.common.disabled')}
         </span>
     );
 };
@@ -51,34 +51,34 @@ const BucketOverviewContainer = () => {
             <div className='overflow-hidden rounded-xl border border-mocha-400 lg:col-span-2'>
                 <table className='w-full text-sm'>
                     <tbody>
-                        <Row label={t('admin.common.id')}>
+                        <Row label={t('ui.admin.common.id')}>
                             <code>{bucket.id}</code>
                         </Row>
-                        <Row label={t('admin.common.name')}>{bucket.name}</Row>
-                        <Row label={t('admin.common.description')}>{bucket.description || '—'}</Row>
-                        <Row label={t('admin.buckets.bucket_name')}>
+                        <Row label={t('ui.admin.common.name')}>{bucket.name}</Row>
+                        <Row label={t('ui.admin.common.description')}>{bucket.description || '—'}</Row>
+                        <Row label={t('ui.admin.buckets.bucket_name')}>
                             <code>{bucket.bucket_name}</code>
                         </Row>
-                        <Row label={t('admin.buckets.endpoint')}>
+                        <Row label={t('ui.admin.buckets.endpoint')}>
                             {bucket.endpoint ? (
                                 <code>{bucket.endpoint}</code>
                             ) : (
-                                <span className='text-cream-400/50'>{t('admin.buckets.default_aws')}</span>
+                                <span className='text-cream-400/50'>{t('ui.admin.buckets.default_aws')}</span>
                             )}
                         </Row>
-                        <Row label={t('admin.buckets.region')}>
+                        <Row label={t('ui.admin.buckets.region')}>
                             <code>{bucket.region || 'us-east-1'}</code>
                         </Row>
-                        <Row label={t('admin.buckets.path_style_endpoints')}>
+                        <Row label={t('ui.admin.buckets.path_style_endpoints')}>
                             <Badge enabled={bucket.use_path_style_endpoint} />
                         </Row>
-                        <Row label={t('admin.common.status')}>
+                        <Row label={t('ui.admin.common.status')}>
                             <Badge enabled={bucket.enabled} />
                         </Row>
-                        <Row label={t('admin.api.created_at')}>
+                        <Row label={t('ui.admin.api.created_at')}>
                             {bucket.created_at ? new Date(bucket.created_at).toLocaleString() : '—'}
                         </Row>
-                        <Row label={t('admin.buckets.updated_at')}>
+                        <Row label={t('ui.admin.buckets.updated_at')}>
                             {bucket.updated_at ? new Date(bucket.updated_at).toLocaleString() : '—'}
                         </Row>
                     </tbody>
@@ -88,17 +88,17 @@ const BucketOverviewContainer = () => {
             <div className='flex flex-col gap-4'>
                 <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
                     <p className='text-2xl font-semibold text-cream-50'>{bucket.servers_count}</p>
-                    <p className='text-xs text-cream-400/60'>{t('admin.buckets.attached_servers')}</p>
+                    <p className='text-xs text-cream-400/60'>{t('ui.admin.buckets.attached_servers')}</p>
                     <Link
                         to={`/buckets/${bucket.id}/servers`}
                         className='mt-3 inline-block text-sm text-hydro-400 hover:text-hydro-300'
                     >
-                        {t('admin.buckets.view_servers')}
+                        {t('ui.admin.buckets.view_servers')}
                     </Link>
                 </div>
                 <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
                     <p className='text-2xl font-semibold text-cream-50'>{formatBytes(bucket.storage_used)}</p>
-                    <p className='text-xs text-cream-400/60'>{t('admin.buckets.storage_usage')}</p>
+                    <p className='text-xs text-cream-400/60'>{t('ui.admin.buckets.storage_usage')}</p>
                 </div>
             </div>
         </div>

@@ -29,10 +29,10 @@ const OwnerSelect = ({
     return (
         <div className='flex flex-col gap-2'>
             <div className='rounded-lg bg-[#ffffff11] px-4 py-2 text-sm text-cream-100'>
-                {label || t('admin.servers.no_owner')}
+                {label || t('ui.admin.servers.no_owner')}
             </div>
             <Input.Text
-                placeholder={t('admin.servers.owner_search_placeholder')}
+                placeholder={t('ui.admin.servers.owner_search_placeholder')}
                 value={term}
                 onChange={(event) => setTerm(event.target.value)}
             />
@@ -58,7 +58,7 @@ const OwnerSelect = ({
                         </button>
                     ))}
                     {!isValidating && results.length === 0 && (
-                        <div className='px-3 py-2 text-sm text-cream-400/50'>{t('admin.users.empty')}</div>
+                        <div className='px-3 py-2 text-sm text-cream-400/50'>{t('ui.admin.users.empty')}</div>
                     )}
                 </div>
             )}

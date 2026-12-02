@@ -71,7 +71,7 @@ const SearchSection = memo(({ className, onSearch }: SearchSectionProps) => {
                     id='header-search'
                     ref={inputRef}
                     type='text'
-                    placeholder={t('dashboard.search_placeholder')}
+                    placeholder={t('ui.dashboard.search_placeholder')}
                     value={searchValue}
                     onChange={handleChange}
                     className='pl-10 pr-16 mx-auto w-full min-w-0 group-focus-within:w-full transition-all duration-200 ease-out '

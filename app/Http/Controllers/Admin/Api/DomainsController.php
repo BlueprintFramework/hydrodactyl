@@ -159,7 +159,7 @@ class DomainsController extends Controller
     private function providerClass(string $provider): string
     {
         if (!in_array($provider, self::ALLOWED_PROVIDERS, true)) {
-            throw new DnsProviderException(__('admin/domains.unsupported_provider', ['provider' => $provider]));
+            throw new DnsProviderException(__('admin.domains.unsupported_provider', ['provider' => $provider]));
         }
 
         return Providers::getClass($provider);

@@ -29,10 +29,10 @@ const CustomNavigationForm = ({ settings, onSaved }: { settings: CustomNavValues
         try {
             await updateSettings('custom-navigation', { 'app:custom_nav_items': items });
             await onSaved();
-            toast.success(t('admin.settings.saved'));
+            toast.success(t('ui.admin.settings.saved'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.settings.save_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.save_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -47,36 +47,36 @@ const CustomNavigationForm = ({ settings, onSaved }: { settings: CustomNavValues
             className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'
         >
             <div>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.nav_items_title')}</h2>
-                <p className='mt-1 text-xs text-cream-400/50'>{t('admin.settings.nav_items_description')}</p>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.nav_items_title')}</h2>
+                <p className='mt-1 text-xs text-cream-400/50'>{t('ui.admin.settings.nav_items_description')}</p>
             </div>
 
             {items.map((item, index) => (
                 <div key={index} className='grid grid-cols-1 md:grid-cols-3 gap-4'>
                     <Field
-                        label={t('admin.settings.item_label', { index: index + 1 })}
+                        label={t('ui.admin.settings.item_label', { index: index + 1 })}
                         error={errors[`app:custom_nav_items.${index}.label`]}
                     >
                         <Input.Text
                             maxLength={32}
-                            placeholder={t('admin.settings.item_label_placeholder')}
+                            placeholder={t('ui.admin.settings.item_label_placeholder')}
                             value={item.label}
                             onChange={(e) => update(index, { label: e.target.value })}
                         />
                     </Field>
                     <Field
-                        label={t('admin.settings.item_link', { index: index + 1 })}
+                        label={t('ui.admin.settings.item_link', { index: index + 1 })}
                         error={errors[`app:custom_nav_items.${index}.url`]}
                     >
                         <Input.Text
                             maxLength={2048}
-                            placeholder={t('admin.settings.item_link_placeholder')}
+                            placeholder={t('ui.admin.settings.item_link_placeholder')}
                             value={item.url}
                             onChange={(e) => update(index, { url: e.target.value })}
                         />
                     </Field>
                     <Field
-                        label={t('admin.settings.item_icon', { index: index + 1 })}
+                        label={t('ui.admin.settings.item_icon', { index: index + 1 })}
                         error={errors[`app:custom_nav_items.${index}.icon`]}
                     >
                         <Dropdown
@@ -84,7 +84,7 @@ const CustomNavigationForm = ({ settings, onSaved }: { settings: CustomNavValues
                             onChange={(value) => update(index, { icon: value })}
                             options={ICONS.map((icon) => ({
                                 value: icon,
-                                label: t(`admin.settings.nav_icons.${icon}` as TranslationKey),
+                                label: t(`ui.admin.settings.nav_icons.${icon}` as TranslationKey),
                             }))}
                         />
                     </Field>
@@ -93,7 +93,7 @@ const CustomNavigationForm = ({ settings, onSaved }: { settings: CustomNavValues
 
             <div className='flex justify-end'>
                 <Button type='submit' disabled={submitting}>
-                    {t('common.save')}
+                    {t('ui.common.save')}
                 </Button>
             </div>
         </form>

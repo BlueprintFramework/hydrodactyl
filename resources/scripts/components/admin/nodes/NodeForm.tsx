@@ -88,26 +88,26 @@ const NodeForm = ({
         >
             <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
                 <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.nodes.general')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.nodes.general')}</h2>
 
-                    <Field label={t('admin.common.name')} error={errors.name}>
+                    <Field label={t('ui.admin.common.name')} error={errors.name}>
                         <Input.Text value={values.name} onChange={(e) => set('name', e.target.value)} />
                     </Field>
 
                     <Field
-                        label={t('admin.common.description')}
+                        label={t('ui.admin.common.description')}
                         error={errors.description}
-                        hint={t('admin.nodes.description_hint')}
+                        hint={t('ui.admin.nodes.description_hint')}
                     >
                         <Input.Text value={values.description} onChange={(e) => set('description', e.target.value)} />
                     </Field>
 
                     <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-                        <Field label={t('admin.nodes.location')} error={errors.location_id}>
+                        <Field label={t('ui.admin.nodes.location')} error={errors.location_id}>
                             <Dropdown
                                 value={values.location_id}
                                 onChange={(value) => set('location_id', value)}
-                                placeholder={t('admin.nodes.select_location')}
+                                placeholder={t('ui.admin.nodes.select_location')}
                                 options={options.locations.map((location) => ({
                                     value: String(location.id),
                                     label: location.short,
@@ -116,14 +116,14 @@ const NodeForm = ({
                             />
                         </Field>
                         <Field
-                            label={t('admin.nodes.daemon')}
+                            label={t('ui.admin.nodes.daemon')}
                             error={errors.daemonType}
-                            hint={t('admin.nodes.daemon_hint')}
+                            hint={t('ui.admin.nodes.daemon_hint')}
                         >
                             <Dropdown
                                 value={values.daemonType}
                                 onChange={changeDaemon}
-                                placeholder={t('admin.nodes.select_daemon')}
+                                placeholder={t('ui.admin.nodes.select_daemon')}
                                 options={options.daemonTypes.map((value) => ({
                                     value,
                                     label: value.charAt(0).toUpperCase() + value.slice(1),
@@ -133,27 +133,27 @@ const NodeForm = ({
                     </div>
 
                     <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-                        <Field label={t('admin.nodes.public')} error={errors.public}>
+                        <Field label={t('ui.admin.nodes.public')} error={errors.public}>
                             <Dropdown
                                 value={String(values.public)}
                                 onChange={(value) => set('public', value === 'true')}
-                                options={boolOptions(t('common.yes'), t('common.no'))}
+                                options={boolOptions(t('ui.common.yes'), t('ui.common.no'))}
                             />
                         </Field>
                         <Field
-                            label={t('admin.nodes.trust_alias')}
+                            label={t('ui.admin.nodes.trust_alias')}
                             error={errors.trust_alias}
-                            hint={t('admin.nodes.trust_alias_hint')}
+                            hint={t('ui.admin.nodes.trust_alias_hint')}
                         >
                             <Dropdown
                                 value={String(values.trust_alias)}
                                 onChange={(value) => set('trust_alias', value === 'true')}
-                                options={boolOptions(t('common.yes'), t('common.no'))}
+                                options={boolOptions(t('ui.common.yes'), t('ui.common.no'))}
                             />
                         </Field>
                     </div>
 
-                    <Field label={t('admin.common.fqdn')} error={errors.fqdn} hint={t('admin.nodes.fqdn_hint')}>
+                    <Field label={t('ui.admin.common.fqdn')} error={errors.fqdn} hint={t('ui.admin.nodes.fqdn_hint')}>
                         <Input.Text
                             value={values.fqdn}
                             placeholder='node.example.com'
@@ -162,19 +162,19 @@ const NodeForm = ({
                     </Field>
 
                     <Field
-                        label={t('admin.nodes.internal_fqdn')}
+                        label={t('ui.admin.nodes.internal_fqdn')}
                         error={errors.internal_fqdn}
-                        hint={t('admin.nodes.internal_fqdn_hint')}
+                        hint={t('ui.admin.nodes.internal_fqdn_hint')}
                     >
                         <Input.Text
                             value={values.internal_fqdn}
-                            placeholder={t('admin.nodes.internal_fqdn_placeholder')}
+                            placeholder={t('ui.admin.nodes.internal_fqdn_placeholder')}
                             onChange={(e) => set('internal_fqdn', e.target.value)}
                         />
                     </Field>
 
                     <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
-                        <Field label={t('admin.nodes.scheme')} error={errors.scheme}>
+                        <Field label={t('ui.admin.nodes.scheme')} error={errors.scheme}>
                             <Dropdown
                                 value={values.scheme}
                                 onChange={(value) => set('scheme', value)}
@@ -184,31 +184,31 @@ const NodeForm = ({
                                 ]}
                             />
                         </Field>
-                        <Field label={t('admin.nodes.behind_proxy')} error={errors.behind_proxy}>
+                        <Field label={t('ui.admin.nodes.behind_proxy')} error={errors.behind_proxy}>
                             <Dropdown
                                 value={String(values.behind_proxy)}
                                 onChange={(value) => set('behind_proxy', value === 'true')}
-                                options={boolOptions(t('common.yes'), t('common.no'))}
+                                options={boolOptions(t('ui.common.yes'), t('ui.common.no'))}
                             />
                         </Field>
-                        <Field label={t('admin.nodes.maintenance_mode')} error={errors.maintenance_mode}>
+                        <Field label={t('ui.admin.nodes.maintenance_mode')} error={errors.maintenance_mode}>
                             <Dropdown
                                 value={String(values.maintenance_mode)}
                                 onChange={(value) => set('maintenance_mode', value === 'true')}
-                                options={boolOptions(t('common.enabled'), t('common.disabled'))}
+                                options={boolOptions(t('ui.common.enabled'), t('ui.common.disabled'))}
                             />
                         </Field>
                     </div>
                 </div>
 
                 <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.nodes.resources')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.nodes.resources')}</h2>
 
                     <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
                         <Field
-                            label={t('admin.common.memory')}
+                            label={t('ui.admin.common.memory')}
                             error={errors.memory}
-                            hint={t('admin.nodes.memory_hint')}
+                            hint={t('ui.admin.nodes.memory_hint')}
                         >
                             <Input.Text
                                 type='number'
@@ -217,9 +217,9 @@ const NodeForm = ({
                             />
                         </Field>
                         <Field
-                            label={t('admin.nodes.memory_overallocate')}
+                            label={t('ui.admin.nodes.memory_overallocate')}
                             error={errors.memory_overallocate}
-                            hint={t('admin.nodes.percentage_hint')}
+                            hint={t('ui.admin.nodes.percentage_hint')}
                         >
                             <Input.Text
                                 type='number'
@@ -230,7 +230,11 @@ const NodeForm = ({
                     </div>
 
                     <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-                        <Field label={t('admin.common.disk')} error={errors.disk} hint={t('admin.nodes.disk_hint')}>
+                        <Field
+                            label={t('ui.admin.common.disk')}
+                            error={errors.disk}
+                            hint={t('ui.admin.nodes.disk_hint')}
+                        >
                             <Input.Text
                                 type='number'
                                 value={values.disk}
@@ -238,9 +242,9 @@ const NodeForm = ({
                             />
                         </Field>
                         <Field
-                            label={t('admin.nodes.disk_overallocate')}
+                            label={t('ui.admin.nodes.disk_overallocate')}
                             error={errors.disk_overallocate}
-                            hint={t('admin.nodes.percentage_hint')}
+                            hint={t('ui.admin.nodes.percentage_hint')}
                         >
                             <Input.Text
                                 type='number'
@@ -252,9 +256,9 @@ const NodeForm = ({
 
                     <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
                         <Field
-                            label={t('admin.nodes.upload_size')}
+                            label={t('ui.admin.nodes.upload_size')}
                             error={errors.upload_size}
-                            hint={t('admin.nodes.megabytes_hint')}
+                            hint={t('ui.admin.nodes.megabytes_hint')}
                         >
                             <Input.Text
                                 type='number'
@@ -262,14 +266,14 @@ const NodeForm = ({
                                 onChange={(e) => set('upload_size', e.target.value)}
                             />
                         </Field>
-                        <Field label={t('admin.nodes.daemon_port')} error={errors.daemonListen}>
+                        <Field label={t('ui.admin.nodes.daemon_port')} error={errors.daemonListen}>
                             <Input.Text
                                 type='number'
                                 value={values.daemonListen}
                                 onChange={(e) => set('daemonListen', e.target.value)}
                             />
                         </Field>
-                        <Field label={t('admin.nodes.sftp_port')} error={errors.daemonSFTP}>
+                        <Field label={t('ui.admin.nodes.sftp_port')} error={errors.daemonSFTP}>
                             <Input.Text
                                 type='number'
                                 value={values.daemonSFTP}
@@ -278,7 +282,7 @@ const NodeForm = ({
                         </Field>
                     </div>
 
-                    <Field label={t('admin.nodes.backup_storage')} error={errors.backupDisk}>
+                    <Field label={t('ui.admin.nodes.backup_storage')} error={errors.backupDisk}>
                         <Dropdown
                             value={values.backupDisk}
                             onChange={(value) => set('backupDisk', value)}
@@ -287,11 +291,11 @@ const NodeForm = ({
                     </Field>
 
                     {needsBucket && (
-                        <Field label={t('admin.nodes.s3_bucket')} error={errors.bucket}>
+                        <Field label={t('ui.admin.nodes.s3_bucket')} error={errors.bucket}>
                             <Dropdown
                                 value={values.bucket}
                                 onChange={(value) => set('bucket', value)}
-                                placeholder={t('admin.nodes.select_bucket')}
+                                placeholder={t('ui.admin.nodes.select_bucket')}
                                 options={options.s3Buckets.map((bucket) => ({
                                     value: String(bucket.id),
                                     label: bucket.name,
@@ -306,16 +310,16 @@ const NodeForm = ({
             {showResetSecret && (
                 <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-4 md:w-1/2'>
                     <Field
-                        label={t('admin.nodes.reset_token')}
+                        label={t('ui.admin.nodes.reset_token')}
                         error={errors.reset_secret}
-                        hint={t('admin.nodes.reset_token_hint')}
+                        hint={t('ui.admin.nodes.reset_token_hint')}
                     >
                         <Dropdown
                             value={String(resetSecret ?? false)}
                             onChange={(value) => onResetSecretChange?.(value === 'true')}
                             options={[
-                                { value: 'false', label: t('common.no') },
-                                { value: 'true', label: t('common.yes') },
+                                { value: 'false', label: t('ui.common.no') },
+                                { value: 'true', label: t('ui.common.yes') },
                             ]}
                         />
                     </Field>
@@ -324,7 +328,7 @@ const NodeForm = ({
 
             <div className='flex justify-end gap-2'>
                 <Button type='button' variant='secondary' onClick={onCancel} disabled={submitting}>
-                    {t('common.cancel')}
+                    {t('ui.common.cancel')}
                 </Button>
                 <Button type='submit' disabled={submitting}>
                     {submitLabel}

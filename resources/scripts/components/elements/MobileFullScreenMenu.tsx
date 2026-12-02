@@ -30,7 +30,7 @@ const MobileFullScreenMenu = ({ isVisible, onClose, children }: MobileFullScreen
                 type='button'
                 onClick={onClose}
                 className='absolute top-4 right-4 p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200'
-                aria-label={t('panel.close_menu')}
+                aria-label={t('ui.panel.close_menu')}
             >
                 <Xmark width={22} height={22} fill='currentColor' />
             </button>
@@ -85,16 +85,16 @@ export const DashboardMobileMenu = ({ isVisible, onClose }: DashboardMobileMenuP
     return (
         <MobileFullScreenMenu isVisible={isVisible} onClose={onClose}>
             <NavigationItem to='/' icon={House} end onClick={onClose}>
-                {t('navigation.servers')}
+                {t('ui.navigation.servers')}
             </NavigationItem>
             <NavigationItem to='/account/api' icon={AbbrApi} end onClick={onClose}>
-                {t('navigation.api_keys')}
+                {t('ui.navigation.api_keys')}
             </NavigationItem>
             <NavigationItem to='/account/ssh' icon={Key} end onClick={onClose}>
-                {t('navigation.ssh_keys')}
+                {t('ui.navigation.ssh_keys')}
             </NavigationItem>
             <NavigationItem to='/account' icon={Gear} end onClick={onClose}>
-                {t('navigation.settings')}
+                {t('ui.navigation.settings')}
             </NavigationItem>
         </MobileFullScreenMenu>
     );

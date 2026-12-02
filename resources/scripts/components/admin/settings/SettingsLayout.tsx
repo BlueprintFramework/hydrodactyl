@@ -10,19 +10,19 @@ const SettingsLayout = () => {
     const { t } = useTranslation();
 
     const tabs = [
-        { label: t('admin.settings.tab_general'), to: '/settings', end: true },
-        { label: t('admin.settings.tab_mail'), to: '/settings/mail' },
-        { label: t('admin.settings.tab_captcha'), to: '/settings/captcha' },
-        { label: t('admin.settings.tab_domains'), to: '/settings/domains' },
-        { label: t('admin.settings.tab_custom_nav'), to: '/settings/custom-navigation' },
-        { label: t('admin.settings.tab_branding'), to: '/settings/logo' },
-        { label: t('admin.settings.tab_advanced'), to: '/settings/advanced' },
+        { label: t('ui.admin.settings.tab_general'), to: '/settings', end: true },
+        { label: t('ui.admin.settings.tab_mail'), to: '/settings/mail' },
+        { label: t('ui.admin.settings.tab_captcha'), to: '/settings/captcha' },
+        { label: t('ui.admin.settings.tab_domains'), to: '/settings/domains' },
+        { label: t('ui.admin.settings.tab_custom_nav'), to: '/settings/custom-navigation' },
+        { label: t('ui.admin.settings.tab_branding'), to: '/settings/logo' },
+        { label: t('ui.admin.settings.tab_advanced'), to: '/settings/advanced' },
     ];
 
     return (
-        <PageContentBlock title={t('admin.nav.settings')}>
-            <MainPageHeader direction='column' title={t('admin.nav.settings')}>
-                <p className='text-sm text-neutral-400'>{t('admin.settings.description')}</p>
+        <PageContentBlock title={t('ui.admin.nav.settings')}>
+            <MainPageHeader direction='column' title={t('ui.admin.nav.settings')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.settings.description')}</p>
             </MainPageHeader>
 
             <div className='mb-6 flex flex-wrap gap-1 rounded-xl border border-mocha-400 bg-mocha-500 p-1'>

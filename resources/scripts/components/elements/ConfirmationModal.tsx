@@ -22,7 +22,7 @@ const ConfirmationModal: React.FC<Props> = ({ children, buttonText, onConfirmed,
             <div className={`text-zinc-300`}>{children}</div>
             <div className={`flex gap-4 items-center justify-end my-6`}>
                 <Button variant='secondary' onClick={() => dismiss()}>
-                    {t('common.cancel')}
+                    {t('ui.common.cancel')}
                 </Button>
                 <Button variant='attention' onClick={() => onConfirmed()} disabled={disabled}>
                     {buttonText}

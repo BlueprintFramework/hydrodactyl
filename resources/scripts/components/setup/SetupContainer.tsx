@@ -30,7 +30,7 @@ const INITIAL: Values = {
     password_confirmation: '',
 };
 
-const STEP_LABELS = ['setup.steps.welcome', 'setup.steps.admin_account', 'setup.steps.review'] as const;
+const STEP_LABELS = ['ui.setup.steps.welcome', 'ui.setup.steps.admin_account', 'ui.setup.steps.review'] as const;
 
 // Fields that must be valid before leaving each step. The welcome and review
 // steps have nothing to validate — they advance unconditionally.
@@ -46,27 +46,27 @@ const USERNAME_RE = /^[a-z0-9]([\w.-]+)[a-z0-9]$/;
 const createSchema = (t: Translate) =>
     object().shape({
         email: string()
-            .required(t('setup.email_required'))
-            .email(t('setup.email_invalid'))
-            .max(191, t('common.max_length', { max: 191 })),
+            .required(t('ui.setup.email_required'))
+            .email(t('ui.setup.email_invalid'))
+            .max(191, t('ui.common.max_length', { max: 191 })),
         username: string()
-            .required(t('setup.username_required'))
-            .max(191, t('common.max_length', { max: 191 }))
+            .required(t('ui.setup.username_required'))
+            .max(191, t('ui.common.max_length', { max: 191 }))
             .test(
                 'username-format',
-                t('setup.username_format'),
+                t('ui.setup.username_format'),
                 (v) => !v || (v.length >= 3 && USERNAME_RE.test(v.toLowerCase())),
             ),
         name_first: string()
-            .required(t('setup.first_name_required'))
-            .max(191, t('common.max_length', { max: 191 })),
+            .required(t('ui.setup.first_name_required'))
+            .max(191, t('ui.common.max_length', { max: 191 })),
         name_last: string()
-            .max(191, t('common.max_length', { max: 191 }))
+            .max(191, t('ui.common.max_length', { max: 191 }))
             .nullable(),
-        password: string().required(t('setup.password_required')).min(8, t('setup.password_min')),
+        password: string().required(t('ui.setup.password_required')).min(8, t('ui.setup.password_min')),
         password_confirmation: string()
-            .required(t('setup.password_confirmation_required'))
-            .test('password-match', t('setup.password_mismatch'), function (v) {
+            .required(t('ui.setup.password_confirmation_required'))
+            .test('password-match', t('ui.setup.password_mismatch'), function (v) {
                 // Let .required() own the empty case so only one message shows.
                 if (!v) return true;
                 return v === this.parent.password;
@@ -87,11 +87,11 @@ function scorePassword(pw: string): number {
 }
 
 const STRENGTH = [
-    { label: 'setup.password_strength.too_short', className: 'bg-[#d36666]' },
-    { label: 'setup.password_strength.weak', className: 'bg-[#d36666]' },
-    { label: 'setup.password_strength.fair', className: 'bg-mocha-50' },
-    { label: 'setup.password_strength.good', className: 'bg-brand-400' },
-    { label: 'setup.password_strength.strong', className: 'bg-brand-500' },
+    { label: 'ui.setup.password_strength.too_short', className: 'bg-[#d36666]' },
+    { label: 'ui.setup.password_strength.weak', className: 'bg-[#d36666]' },
+    { label: 'ui.setup.password_strength.fair', className: 'bg-mocha-50' },
+    { label: 'ui.setup.password_strength.good', className: 'bg-brand-400' },
+    { label: 'ui.setup.password_strength.strong', className: 'bg-brand-500' },
 ] as const;
 
 const PasswordStrength = ({ value }: { value: string }) => {
@@ -175,7 +175,7 @@ const SuccessPanel = ({ email }: { email: string }) => {
                 viewBox='0 0 44 44'
                 fill='none'
                 xmlns='http://www.w3.org/2000/svg'
-                aria-label={t('setup.success.checkmark_label')}
+                aria-label={t('ui.setup.success.checkmark_label')}
                 role='img'
             >
                 <circle cx='22' cy='22' r='21' stroke='#fa4e49' strokeWidth='2' opacity='0.35' />
@@ -191,8 +191,8 @@ const SuccessPanel = ({ email }: { email: string }) => {
                 />
             </svg>
             <div className='space-y-1.5'>
-                <h2 className='text-2xl font-semibold text-cream-200'>{t('setup.success.title')}</h2>
-                <p className='text-sm text-secondary'>{t('setup.success.signed_in', { email })}</p>
+                <h2 className='text-2xl font-semibold text-cream-200'>{t('ui.setup.success.title')}</h2>
+                <p className='text-sm text-secondary'>{t('ui.setup.success.signed_in', { email })}</p>
             </div>
             {/* Fallback in case the auto-redirect below is interrupted (e.g. the tab
                 is refreshed during the brief delay). The session is already valid. */}
@@ -200,7 +200,7 @@ const SuccessPanel = ({ email }: { email: string }) => {
                 href='/'
                 className='text-sm text-secondary underline decoration-white/20 underline-offset-4 hover:text-cream-200 transition-colors'
             >
-                {t('setup.success.open_dashboard')}
+                {t('ui.setup.success.open_dashboard')}
             </a>
         </motion.div>
     );
@@ -300,36 +300,36 @@ const SetupContainer = () => {
                                 <motion.div key='welcome' {...stepMotion} className='space-y-5'>
                                     <div className='space-y-3'>
                                         <h2 className='text-3xl font-semibold text-cream-200 tracking-tight'>
-                                            {t('setup.welcome.title')}
+                                            {t('ui.setup.welcome.title')}
                                         </h2>
                                         <p className='text-sm text-secondary leading-relaxed'>
-                                            {t('setup.welcome.description')}
+                                            {t('ui.setup.welcome.description')}
                                         </p>
                                     </div>
                                     <p className='text-xs text-secondary leading-relaxed border-t border-white/10 pt-4'>
-                                        {t('setup.welcome.notice')}
+                                        {t('ui.setup.welcome.notice')}
                                     </p>
                                 </motion.div>
                             ) : step === 1 ? (
                                 <motion.div key='account' {...stepMotion} className='space-y-5'>
                                     <div className='space-y-1'>
                                         <h2 className='text-2xl font-semibold text-cream-200 tracking-tight'>
-                                            {t('setup.account.title')}
+                                            {t('ui.setup.account.title')}
                                         </h2>
-                                        <p className='text-sm text-secondary'>{t('setup.account.description')}</p>
+                                        <p className='text-sm text-secondary'>{t('ui.setup.account.description')}</p>
                                     </div>
                                     <Field
                                         id='email'
                                         name='email'
                                         type='email'
-                                        label={t('setup.account.email_label')}
+                                        label={t('ui.setup.account.email_label')}
                                         disabled={isSubmitting}
                                     />
                                     <Field
                                         id='username'
                                         name='username'
                                         type='text'
-                                        label={t('setup.account.username_label')}
+                                        label={t('ui.setup.account.username_label')}
                                         disabled={isSubmitting}
                                     />
                                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
@@ -337,14 +337,14 @@ const SetupContainer = () => {
                                             id='name_first'
                                             name='name_first'
                                             type='text'
-                                            label={t('setup.account.first_name_label')}
+                                            label={t('ui.setup.account.first_name_label')}
                                             disabled={isSubmitting}
                                         />
                                         <Field
                                             id='name_last'
                                             name='name_last'
                                             type='text'
-                                            label={t('setup.account.last_name_label')}
+                                            label={t('ui.setup.account.last_name_label')}
                                             disabled={isSubmitting}
                                         />
                                     </div>
@@ -353,7 +353,7 @@ const SetupContainer = () => {
                                             id='password'
                                             name='password'
                                             type='password'
-                                            label={t('setup.account.password_label')}
+                                            label={t('ui.setup.account.password_label')}
                                             disabled={isSubmitting}
                                         />
                                         <PasswordStrength value={values.password} />
@@ -362,7 +362,7 @@ const SetupContainer = () => {
                                         id='password_confirmation'
                                         name='password_confirmation'
                                         type='password'
-                                        label={t('setup.account.confirm_password_label')}
+                                        label={t('ui.setup.account.confirm_password_label')}
                                         disabled={isSubmitting}
                                     />
                                 </motion.div>
@@ -370,23 +370,28 @@ const SetupContainer = () => {
                                 <motion.div key='review' {...stepMotion} className='space-y-5'>
                                     <div className='space-y-1'>
                                         <h2 className='text-2xl font-semibold text-cream-200 tracking-tight'>
-                                            {t('setup.review.title')}
+                                            {t('ui.setup.review.title')}
                                         </h2>
-                                        <p className='text-sm text-secondary'>{t('setup.review.description')}</p>
+                                        <p className='text-sm text-secondary'>{t('ui.setup.review.description')}</p>
                                     </div>
                                     <dl className='divide-y divide-white/10'>
-                                        <ReviewRow label={t('setup.review.email_label')} value={values.email} />
-                                        <ReviewRow label={t('setup.review.username_label')} value={values.username} />
+                                        <ReviewRow label={t('ui.setup.review.email_label')} value={values.email} />
                                         <ReviewRow
-                                            label={t('setup.review.name_label')}
+                                            label={t('ui.setup.review.username_label')}
+                                            value={values.username}
+                                        />
+                                        <ReviewRow
+                                            label={t('ui.setup.review.name_label')}
                                             value={[values.name_first, values.name_last].filter(Boolean).join(' ')}
                                         />
                                         <ReviewRow
-                                            label={t('setup.review.role_label')}
-                                            value={t('setup.review.role_value')}
+                                            label={t('ui.setup.review.role_label')}
+                                            value={t('ui.setup.review.role_value')}
                                         />
                                     </dl>
-                                    <p className='text-xs text-secondary leading-relaxed'>{t('setup.review.notice')}</p>
+                                    <p className='text-xs text-secondary leading-relaxed'>
+                                        {t('ui.setup.review.notice')}
+                                    </p>
                                 </motion.div>
                             )}
                         </AnimatePresence>
@@ -401,7 +406,7 @@ const SetupContainer = () => {
                                         disabled={isSubmitting}
                                         className='text-secondary hover:text-cream-200 rounded-lg px-4 py-2.5 text-sm transition-colors disabled:opacity-40'
                                     >
-                                        {t('common.back')}
+                                        {t('ui.common.back')}
                                     </Button>
                                 ) : (
                                     <span />
@@ -414,7 +419,9 @@ const SetupContainer = () => {
                                         onClick={advance}
                                         disabled={isSubmitting}
                                     >
-                                        {step === 0 ? t('setup.actions.get_started') : t('setup.actions.continue')}
+                                        {step === 0
+                                            ? t('ui.setup.actions.get_started')
+                                            : t('ui.setup.actions.continue')}
                                     </Button>
                                 ) : (
                                     <Button
@@ -425,7 +432,7 @@ const SetupContainer = () => {
                                         isLoading={isSubmitting}
                                         disabled={isSubmitting}
                                     >
-                                        {t('setup.actions.create_admin')}
+                                        {t('ui.setup.actions.create_admin')}
                                     </Button>
                                 )}
                             </div>

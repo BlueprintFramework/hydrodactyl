@@ -35,9 +35,9 @@ const DomainsContainer = () => {
         try {
             await deleteDomain(pendingDelete.id);
             await mutate();
-            toast.success(t('admin.settings.domain_deleted'));
+            toast.success(t('ui.admin.settings.domain_deleted'));
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.settings.domain_delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.domain_delete_failed')));
         } finally {
             setDeleting(false);
             setPendingDelete(null);
@@ -49,27 +49,27 @@ const DomainsContainer = () => {
     return (
         <div className='space-y-4'>
             <div className='flex items-center justify-between'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.configured_domains')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.configured_domains')}</h2>
                 <Button asChild>
-                    <Link to='/settings/domains/new'>{t('admin.settings.create_domain')}</Link>
+                    <Link to='/settings/domains/new'>{t('ui.admin.settings.create_domain')}</Link>
                 </Button>
             </div>
 
             {domains.length === 0 ? (
                 <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-10 text-center text-sm text-cream-400/60'>
-                    {t('admin.settings.no_domains')}
+                    {t('ui.admin.settings.no_domains')}
                 </div>
             ) : (
                 <div className='overflow-x-auto rounded-xl border border-mocha-400'>
                     <table className='w-full text-sm'>
                         <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                             <tr className='border-b border-mocha-400'>
-                                <th className='px-4 py-3'>{t('admin.settings.domain')}</th>
-                                <th className='px-4 py-3'>{t('admin.settings.provider')}</th>
-                                <th className='px-4 py-3'>{t('admin.common.status')}</th>
-                                <th className='px-4 py-3 text-center'>{t('admin.settings.default_label')}</th>
-                                <th className='px-4 py-3 text-center'>{t('admin.settings.subdomains')}</th>
-                                <th className='px-4 py-3 text-right'>{t('common.actions')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.settings.domain')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.settings.provider')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.common.status')}</th>
+                                <th className='px-4 py-3 text-center'>{t('ui.admin.settings.default_label')}</th>
+                                <th className='px-4 py-3 text-center'>{t('ui.admin.settings.subdomains')}</th>
+                                <th className='px-4 py-3 text-right'>{t('ui.common.actions')}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -88,17 +88,17 @@ const DomainsContainer = () => {
                                         <span
                                             className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${statusBadge(domain.is_active)}`}
                                         >
-                                            {domain.is_active ? t('common.active') : t('common.inactive')}
+                                            {domain.is_active ? t('ui.common.active') : t('ui.common.inactive')}
                                         </span>
                                     </td>
                                     <td className='px-4 py-3 text-center text-cream-400/70'>
-                                        {domain.is_default ? t('common.yes') : '—'}
+                                        {domain.is_default ? t('ui.common.yes') : '—'}
                                     </td>
                                     <td className='px-4 py-3 text-center text-cream-100'>{domain.subdomains_count}</td>
                                     <td className='px-4 py-3'>
                                         <div className='flex justify-end gap-2'>
                                             <Button asChild variant='secondary' size='sm'>
-                                                <Link to={`/settings/domains/${domain.id}`}>{t('common.edit')}</Link>
+                                                <Link to={`/settings/domains/${domain.id}`}>{t('ui.common.edit')}</Link>
                                             </Button>
                                             {domain.subdomains_count === 0 && (
                                                 <Button
@@ -106,7 +106,7 @@ const DomainsContainer = () => {
                                                     size='sm'
                                                     onClick={() => setPendingDelete(domain)}
                                                 >
-                                                    {t('common.delete')}
+                                                    {t('ui.common.delete')}
                                                 </Button>
                                             )}
                                         </div>
@@ -120,13 +120,13 @@ const DomainsContainer = () => {
 
             <Dialog.Confirm
                 open={pendingDelete !== null}
-                title={t('admin.settings.delete_domain')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.settings.delete_domain')}
+                confirm={t('ui.common.delete')}
                 onClose={() => setPendingDelete(null)}
                 onConfirmed={confirmDelete}
                 loading={deleting}
             >
-                {t('admin.settings.delete_domain_confirm')}
+                {t('ui.admin.settings.delete_domain_confirm')}
             </Dialog.Confirm>
         </div>
     );

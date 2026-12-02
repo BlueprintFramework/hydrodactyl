@@ -33,15 +33,15 @@ const GroupDropdown = ({ groups, activeGroupId, onGroupChange }: GroupDropdownPr
                     variant='secondary'
                     aria-label={
                         activeLabel
-                            ? t('dashboard.group_filter.aria_filtered', { group: activeLabel })
-                            : t('dashboard.group_filter.aria')
+                            ? t('ui.dashboard.group_filter.aria_filtered', { group: activeLabel })
+                            : t('ui.dashboard.group_filter.aria')
                     }
                     className='h-11 sm:h-8 px-2 sm:px-3 gap-1 rounded-full hover:cursor-pointer'
                 >
                     <div className='flex flex-row items-center gap-1.5'>
                         <Folder width={16} height={16} />
                         <span className='hidden sm:inline max-w-[140px] truncate'>
-                            {activeLabel || t('dashboard.groups.title')}
+                            {activeLabel || t('ui.dashboard.groups.title')}
                         </span>
                     </div>
                 </Button>
@@ -52,7 +52,7 @@ const GroupDropdown = ({ groups, activeGroupId, onGroupChange }: GroupDropdownPr
             >
                 {groups.length === 0 ? (
                     <DropdownMenuItem disabled className='opacity-50'>
-                        {t('dashboard.group_filter.no_groups')}
+                        {t('ui.dashboard.group_filter.no_groups')}
                     </DropdownMenuItem>
                 ) : (
                     groups.map((group) => (
@@ -72,7 +72,7 @@ const GroupDropdown = ({ groups, activeGroupId, onGroupChange }: GroupDropdownPr
                     <>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem onSelect={() => onGroupChange(undefined)} className='text-red-400'>
-                            {t('dashboard.group_filter.clear')}
+                            {t('ui.dashboard.group_filter.clear')}
                         </DropdownMenuItem>
                     </>
                 )}

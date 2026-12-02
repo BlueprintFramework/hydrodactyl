@@ -35,7 +35,7 @@ const BottomNav = memo(({ items }: BottomNavProps) => {
 
     return (
         <nav
-            aria-label={t('panel.primary_navigation')}
+            aria-label={t('ui.panel.primary_navigation')}
             className='lg:hidden fixed inset-x-0 bottom-0 z-[9996] border-t border-mocha-400 bg-bg-lowered pb-[env(safe-area-inset-bottom)]'
         >
             <ul className='flex h-14 items-stretch gap-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>

@@ -66,7 +66,7 @@ const RenameFileModal = ({ files, useMoveTerminology, ...props }: OwnProps) => {
                     {...props}
                     dismissable={!isSubmitting}
                     showSpinnerOverlay={isSubmitting}
-                    title={useMoveTerminology ? t('server.files.moving_title') : t('server.files.renaming_title')}
+                    title={useMoveTerminology ? t('ui.server.files.moving_title') : t('ui.server.files.renaming_title')}
                 >
                     <Form className={`w-full`}>
                         <div className='w-full'>
@@ -74,13 +74,13 @@ const RenameFileModal = ({ files, useMoveTerminology, ...props }: OwnProps) => {
                                 type={'string'}
                                 id={'file_name'}
                                 name={'name'}
-                                label={t('server.files.file_name_label')}
+                                label={t('ui.server.files.file_name_label')}
                                 autoFocus
                             />
                             {useMoveTerminology && (
                                 <p className={`mt-2 text-xs! break-all`}>
                                     <strong className={`text-sm text-zinc-200`}>
-                                        {t('server.files.new_location')}{' '}
+                                        {t('ui.server.files.new_location')}{' '}
                                     </strong>
                                     <Code>
                                         /root/
@@ -92,7 +92,7 @@ const RenameFileModal = ({ files, useMoveTerminology, ...props }: OwnProps) => {
                             )}
                             <div className={`flex justify-end w-full my-6`}>
                                 <Button variant='attention' type='submit'>
-                                    {useMoveTerminology ? t('server.files.move') : t('server.files.rename')}
+                                    {useMoveTerminology ? t('ui.server.files.move') : t('ui.server.files.rename')}
                                 </Button>
                             </div>
                         </div>

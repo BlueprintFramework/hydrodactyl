@@ -23,9 +23,9 @@ const BucketLayout = () => {
 
     if (error || !bucket) {
         return (
-            <PageContentBlock title={t('admin.buckets.title_singular')}>
+            <PageContentBlock title={t('ui.admin.buckets.title_singular')}>
                 <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-8 text-center text-sm text-cream-400/60'>
-                    {t('admin.buckets.not_found')}
+                    {t('ui.admin.buckets.not_found')}
                 </div>
             </PageContentBlock>
         );
@@ -33,17 +33,17 @@ const BucketLayout = () => {
 
     const base = `/buckets/${bucket.id}`;
     const tabs = [
-        { label: t('admin.buckets.tab_about'), to: base, end: true },
-        { label: t('admin.buckets.tab_details'), to: `${base}/details`, end: false },
-        { label: t('admin.buckets.tab_servers'), to: `${base}/servers`, end: false },
-        { label: t('admin.buckets.tab_delete'), to: `${base}/delete`, end: false },
+        { label: t('ui.admin.buckets.tab_about'), to: base, end: true },
+        { label: t('ui.admin.buckets.tab_details'), to: `${base}/details`, end: false },
+        { label: t('ui.admin.buckets.tab_servers'), to: `${base}/servers`, end: false },
+        { label: t('ui.admin.buckets.tab_delete'), to: `${base}/delete`, end: false },
     ];
 
     return (
         <PageContentBlock title={bucket.name}>
             <MainPageHeader direction='column' title={bucket.name}>
                 <p className='text-sm text-neutral-400'>
-                    {bucket.description || t('admin.buckets.fallback_description')}
+                    {bucket.description || t('ui.admin.buckets.fallback_description')}
                 </p>
             </MainPageHeader>
 

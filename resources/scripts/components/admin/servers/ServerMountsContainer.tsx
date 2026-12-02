@@ -29,15 +29,15 @@ const ServerMountsContainer = () => {
         try {
             if (mount.is_mounted) {
                 await removeServerMount(Number(id), mount.id);
-                toast.success(t('admin.servers.mount_removed'));
+                toast.success(t('ui.admin.servers.mount_removed'));
             } else {
                 await addServerMount(Number(id), mount.id);
-                toast.success(t('admin.servers.mount_added'));
+                toast.success(t('ui.admin.servers.mount_added'));
             }
 
             await mutate();
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.servers.mount_update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.servers.mount_update_failed')));
         } finally {
             setBusy(undefined);
         }
@@ -48,11 +48,11 @@ const ServerMountsContainer = () => {
             <table className='w-full text-sm'>
                 <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                     <tr className='border-b border-mocha-400'>
-                        <th className='px-4 py-3'>{t('admin.common.id')}</th>
-                        <th className='px-4 py-3'>{t('admin.common.name')}</th>
-                        <th className='px-4 py-3'>{t('admin.mounts.source')}</th>
-                        <th className='px-4 py-3'>{t('admin.mounts.target')}</th>
-                        <th className='px-4 py-3'>{t('admin.common.status')}</th>
+                        <th className='px-4 py-3'>{t('ui.admin.common.id')}</th>
+                        <th className='px-4 py-3'>{t('ui.admin.common.name')}</th>
+                        <th className='px-4 py-3'>{t('ui.admin.mounts.source')}</th>
+                        <th className='px-4 py-3'>{t('ui.admin.mounts.target')}</th>
+                        <th className='px-4 py-3'>{t('ui.admin.common.status')}</th>
                         <th className='px-4 py-3' />
                     </tr>
                 </thead>
@@ -82,7 +82,7 @@ const ServerMountsContainer = () => {
                                             : 'bg-mocha-300 text-cream-400',
                                     )}
                                 >
-                                    {mount.is_mounted ? t('admin.servers.mounted') : t('admin.servers.unmounted')}
+                                    {mount.is_mounted ? t('ui.admin.servers.mounted') : t('ui.admin.servers.unmounted')}
                                 </span>
                             </td>
                             <td className='px-4 py-3'>
@@ -94,8 +94,8 @@ const ServerMountsContainer = () => {
                                         onClick={() => void toggle(mount)}
                                     >
                                         {mount.is_mounted
-                                            ? t('admin.servers.unmount_button')
-                                            : t('admin.servers.mount_button')}
+                                            ? t('ui.admin.servers.unmount_button')
+                                            : t('ui.admin.servers.mount_button')}
                                     </Button>
                                 </div>
                             </td>
@@ -104,7 +104,7 @@ const ServerMountsContainer = () => {
                     {data.length === 0 && (
                         <tr>
                             <td colSpan={6} className='px-4 py-6 text-center text-cream-400/50'>
-                                {t('admin.servers.no_mounts')}
+                                {t('ui.admin.servers.no_mounts')}
                             </td>
                         </tr>
                     )}

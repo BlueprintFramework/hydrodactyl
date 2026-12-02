@@ -16,7 +16,7 @@ class UpgradeCommand extends Command
 
     public function handle()
     {
-        $this->error(__('command/messages.upgrade.disabled'));
+        $this->error(__('command.messages.upgrade.disabled'));
         return;
     }
 }

@@ -73,23 +73,23 @@ const GSLTokenModalFeature = () => {
                 onDismissed={() => setVisible(false)}
                 closeOnBackground={false}
                 showSpinnerOverlay={loading}
-                title={t('server.features.gsl_token.title')}
+                title={t('ui.server.features.gsl_token.title')}
             >
                 <FlashMessageRender key={'feature:gslToken'} />
                 <Form>
-                    <p>{t('server.features.gsl_token.description')}</p>
-                    <p className={`mt-3`}>{t('server.features.gsl_token.instructions')}</p>
+                    <p>{t('ui.server.features.gsl_token.description')}</p>
+                    <p className={`mt-3`}>{t('ui.server.features.gsl_token.instructions')}</p>
                     <div className={`sm:flex items-center mt-6`}>
                         <Field
                             name={'gslToken'}
-                            label={t('server.features.gsl_token.token_label')}
-                            description={t('server.features.gsl_token.token_description')}
+                            label={t('ui.server.features.gsl_token.token_label')}
+                            description={t('ui.server.features.gsl_token.token_description')}
                             autoFocus
                         />
                     </div>
                     <div className={`my-6 sm:flex items-center justify-end`}>
                         <Button variant='attention' type={'submit'}>
-                            {t('server.features.gsl_token.update')}
+                            {t('ui.server.features.gsl_token.update')}
                         </Button>
                     </div>
                 </Form>

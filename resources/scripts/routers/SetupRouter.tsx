@@ -44,10 +44,10 @@ const SetupRouter = () => {
 
                     <div className='absolute inset-0 flex flex-col justify-end p-(--page-padding) gap-3'>
                         <h1 className='text-4xl font-semibold text-cream-200 text-wrap-pretty max-w-sm leading-tight'>
-                            {t('setup.shell.title')}
+                            {t('ui.setup.shell.title')}
                         </h1>
                         <p className='text-sm text-secondary max-w-sm leading-relaxed'>
-                            {t('setup.shell.description')}
+                            {t('ui.setup.shell.description')}
                         </p>
                     </div>
 

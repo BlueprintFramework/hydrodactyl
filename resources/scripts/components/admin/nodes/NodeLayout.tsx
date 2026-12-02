@@ -23,9 +23,9 @@ const NodeLayout = () => {
 
     if (error || !node) {
         return (
-            <PageContentBlock title={t('admin.nodes.title_singular')}>
+            <PageContentBlock title={t('ui.admin.nodes.title_singular')}>
                 <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-8 text-center text-sm text-cream-400/60'>
-                    {t('admin.nodes.not_found')}
+                    {t('ui.admin.nodes.not_found')}
                 </div>
             </PageContentBlock>
         );
@@ -33,11 +33,11 @@ const NodeLayout = () => {
 
     const base = `/nodes/${node.id}`;
     const tabs = [
-        { label: t('admin.nodes.tab_about'), to: base, end: true },
-        { label: t('admin.nodes.tab_settings'), to: `${base}/settings`, end: false },
-        { label: t('admin.nodes.tab_configuration'), to: `${base}/configuration`, end: false },
-        { label: t('admin.nodes.tab_allocation'), to: `${base}/allocation`, end: false },
-        { label: t('admin.nodes.tab_servers'), to: `${base}/servers`, end: false },
+        { label: t('ui.admin.nodes.tab_about'), to: base, end: true },
+        { label: t('ui.admin.nodes.tab_settings'), to: `${base}/settings`, end: false },
+        { label: t('ui.admin.nodes.tab_configuration'), to: `${base}/configuration`, end: false },
+        { label: t('ui.admin.nodes.tab_allocation'), to: `${base}/allocation`, end: false },
+        { label: t('ui.admin.nodes.tab_servers'), to: `${base}/servers`, end: false },
     ];
 
     return (

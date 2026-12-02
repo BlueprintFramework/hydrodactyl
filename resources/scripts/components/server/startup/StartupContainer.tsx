@@ -197,27 +197,27 @@ const StartupContainer = () => {
             <div className='flex items-center justify-center py-24'>
                 <div className='flex flex-col items-center gap-3'>
                     <div className='h-6 w-6 animate-spin rounded-full border-b-2 border-brand' />
-                    <p className='text-sm text-neutral-400'>{t('server.startup.loading')}</p>
+                    <p className='text-sm text-neutral-400'>{t('ui.server.startup.loading')}</p>
                 </div>
             </div>
         ) : (
-            <ServerError title={t('server.startup.error_title')} message={httpErrorToHuman(error)} />
+            <ServerError title={t('ui.server.startup.error_title')} message={httpErrorToHuman(error)} />
         )
     ) : (
-        <ServerContentBlock title={t('server.startup.title')} showFlashKey={'startup:image'} className='p-0!'>
+        <ServerContentBlock title={t('ui.server.startup.title')} showFlashKey={'startup:image'} className='p-0!'>
             <ServerHeader />
             <Dialog.Confirm
                 open={revertModalVisible}
-                title={t('server.startup.revert.title')}
-                confirm={t('server.startup.revert.confirm')}
+                title={t('ui.server.startup.revert.title')}
+                confirm={t('ui.server.startup.revert.confirm')}
                 onClose={() => setRevertModalVisible(false)}
                 onConfirmed={revertToEggDefault}
                 loading={loading}
             >
                 <div className='space-y-3'>
-                    <p>{t('server.startup.revert.description')}</p>
-                    <p className='text-sm text-amber-200'>{t('server.startup.revert.warning')}</p>
-                    <p className='text-sm text-neutral-400'>{t('server.startup.revert.confirm_question')}</p>
+                    <p>{t('ui.server.startup.revert.description')}</p>
+                    <p className='text-sm text-amber-200'>{t('ui.server.startup.revert.warning')}</p>
+                    <p className='text-sm text-neutral-400'>{t('ui.server.startup.revert.confirm_question')}</p>
                 </div>
             </Dialog.Confirm>
 
@@ -225,12 +225,14 @@ const StartupContainer = () => {
                 <section className='flex flex-col gap-4'>
                     <div className='flex items-start justify-between gap-4'>
                         <div>
-                            <h2 className='text-sm font-medium text-zinc-100'>{t('server.startup.command.title')}</h2>
-                            <p className='mt-1 text-sm text-zinc-400'>{t('server.startup.command.description')}</p>
+                            <h2 className='text-sm font-medium text-zinc-100'>
+                                {t('ui.server.startup.command.title')}
+                            </h2>
+                            <p className='mt-1 text-sm text-zinc-400'>{t('ui.server.startup.command.description')}</p>
                         </div>
                         {!editingCommand && (
                             <Button variant='secondary' className='shrink-0' onClick={startEditingCommand}>
-                                {t('server.startup.command.edit')}
+                                {t('ui.server.startup.command.edit')}
                             </Button>
                         )}
                     </div>
@@ -240,7 +242,7 @@ const StartupContainer = () => {
                             <div className='grid grid-cols-1 gap-4 xl:grid-cols-2'>
                                 <div>
                                     <label htmlFor='raw_command' className='mb-1.5 block text-xs text-zinc-500'>
-                                        {t('server.startup.command.raw_label')}
+                                        {t('ui.server.startup.command.raw_label')}
                                     </label>
                                     <textarea
                                         id='raw_command'
@@ -252,11 +254,11 @@ const StartupContainer = () => {
                                 </div>
                                 <div>
                                     <span className='mb-1.5 block text-xs text-zinc-500'>
-                                        {t('server.startup.command.preview_label')}
+                                        {t('ui.server.startup.command.preview_label')}
                                     </span>
                                     <CopyOnClick text={liveProcessedCommand}>
                                         <div className={`${commandClass} min-h-40 cursor-pointer text-zinc-300`}>
-                                            {liveProcessedCommand || t('server.startup.command.preview_empty')}
+                                            {liveProcessedCommand || t('ui.server.startup.command.preview_empty')}
                                         </div>
                                     </CopyOnClick>
                                 </div>
@@ -269,14 +271,14 @@ const StartupContainer = () => {
                                         disabled={commandLoading || !commandValue.trim()}
                                     >
                                         {commandLoading && <Spinner size='small' />}
-                                        {commandLoading ? t('common.saving') : t('common.save')}
+                                        {commandLoading ? t('ui.common.saving') : t('ui.common.save')}
                                     </Button>
                                 </InputSpinner>
                                 <Button variant='outline' onClick={loadDefaultCommand} disabled={commandLoading}>
-                                    {t('server.startup.command.load_default')}
+                                    {t('ui.server.startup.command.load_default')}
                                 </Button>
                                 <Button variant='ghost' onClick={cancelEditingCommand} disabled={commandLoading}>
-                                    {t('common.cancel')}
+                                    {t('ui.common.cancel')}
                                 </Button>
                             </div>
                         </div>
@@ -285,7 +287,7 @@ const StartupContainer = () => {
                             {data.rawStartupCommand && (
                                 <div>
                                     <span className='mb-1.5 block text-xs text-zinc-500'>
-                                        {t('server.startup.command.raw_label')}
+                                        {t('ui.server.startup.command.raw_label')}
                                     </span>
                                     <CopyOnClick text={data.rawStartupCommand}>
                                         <div className={`${commandClass} cursor-pointer hover:border-[#ffffff20]`}>
@@ -296,7 +298,7 @@ const StartupContainer = () => {
                             )}
                             <div>
                                 <span className='mb-1.5 block text-xs text-zinc-500'>
-                                    {t('server.startup.command.processed_label')}
+                                    {t('ui.server.startup.command.processed_label')}
                                 </span>
                                 <CopyOnClick text={data.invocation}>
                                     <div
@@ -312,8 +314,10 @@ const StartupContainer = () => {
 
                 <section className='flex flex-col gap-3'>
                     <div>
-                        <h2 className='text-sm font-medium text-zinc-100'>{t('server.startup.docker_image.title')}</h2>
-                        <p className='mt-1 text-sm text-zinc-400'>{t('server.startup.docker_image.description')}</p>
+                        <h2 className='text-sm font-medium text-zinc-100'>
+                            {t('ui.server.startup.docker_image.title')}
+                        </h2>
+                        <p className='mt-1 text-sm text-zinc-400'>{t('ui.server.startup.docker_image.description')}</p>
                     </div>
                     {Object.keys(data.dockerImages).length > 1 && !isCustomImage ? (
                         <InputSpinner visible={loading}>
@@ -336,7 +340,9 @@ const StartupContainer = () => {
                             </CopyOnClick>
                             {isCustomImage && (
                                 <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'>
-                                    <p className='text-sm text-amber-200'>{t('server.startup.docker_image.notice')}</p>
+                                    <p className='text-sm text-amber-200'>
+                                        {t('ui.server.startup.docker_image.notice')}
+                                    </p>
                                     {canEditDockerImage && (
                                         <Button
                                             variant='outline'
@@ -345,7 +351,7 @@ const StartupContainer = () => {
                                             disabled={loading}
                                         >
                                             {loading && <Spinner size='small' />}
-                                            {t('server.startup.docker_image.revert')}
+                                            {t('ui.server.startup.docker_image.revert')}
                                         </Button>
                                     )}
                                 </div>
@@ -355,8 +361,10 @@ const StartupContainer = () => {
                 </section>
 
                 <section className='flex flex-col gap-2'>
-                    <h2 className='text-sm font-medium text-zinc-100'>{t('server.startup.variables.builtin_title')}</h2>
-                    <p className='text-sm text-zinc-400'>{t('server.startup.variables.builtin_description')}</p>
+                    <h2 className='text-sm font-medium text-zinc-100'>
+                        {t('ui.server.startup.variables.builtin_title')}
+                    </h2>
+                    <p className='text-sm text-zinc-400'>{t('ui.server.startup.variables.builtin_description')}</p>
                     <div className='mt-2 grid grid-cols-1 gap-x-10 sm:grid-cols-2 xl:grid-cols-3'>
                         {builtinVariables.map((variable) => (
                             <div
@@ -377,8 +385,10 @@ const StartupContainer = () => {
                 {data.variables.length > 0 && (
                     <section className='flex flex-col'>
                         <div className='mb-2'>
-                            <h2 className='text-sm font-medium text-zinc-100'>{t('server.startup.variables.title')}</h2>
-                            <p className='mt-1 text-sm text-zinc-400'>{t('server.startup.variables.description')}</p>
+                            <h2 className='text-sm font-medium text-zinc-100'>
+                                {t('ui.server.startup.variables.title')}
+                            </h2>
+                            <p className='mt-1 text-sm text-zinc-400'>{t('ui.server.startup.variables.description')}</p>
                         </div>
                         <div className='divide-y divide-[#ffffff10]'>
                             {data.variables.map((variable) => (

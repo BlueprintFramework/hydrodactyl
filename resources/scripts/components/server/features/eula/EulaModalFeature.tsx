@@ -64,12 +64,12 @@ const EulaModalFeature = () => {
             onDismissed={() => setVisible(false)}
             closeOnBackground={false}
             showSpinnerOverlay={loading}
-            title={t('server.features.eula.title')}
+            title={t('ui.server.features.eula.title')}
         >
             <div className='flex flex-col'>
                 <FlashMessageRender key={'feature:eula'} />
                 <p className={`text-zinc-200`}>
-                    {t('server.features.eula.description_prefix')}{' '}
+                    {t('ui.server.features.eula.description_prefix')}{' '}
                     <a
                         target={'_blank'}
                         className={`text-zinc-300 underline transition-colors duration-150 hover:text-zinc-400`}
@@ -82,10 +82,10 @@ const EulaModalFeature = () => {
                 </p>
                 <div className={`my-6 gap-3 flex items-center justify-end`}>
                     <Button variant='secondary' onClick={() => setVisible(false)}>
-                        {t('server.features.eula.decline')}
+                        {t('ui.server.features.eula.decline')}
                     </Button>
                     <Button variant='attention' onClick={onAcceptEULA}>
-                        {t('server.features.eula.accept')}
+                        {t('ui.server.features.eula.accept')}
                     </Button>
                 </div>
             </div>

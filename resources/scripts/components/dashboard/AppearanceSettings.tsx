@@ -15,22 +15,22 @@ export default function AppearanceSettings() {
     const { preferences, theme, persistent, updateAppearance } = useAppearance();
 
     return (
-        <ContentBox title={t('appearance.title')}>
+        <ContentBox title={t('ui.appearance.title')}>
             <p id='appearance-description' className='mb-4 text-sm text-secondary'>
-                {t('appearance.description')}
+                {t('ui.appearance.description')}
             </p>
             <div className='space-y-6'>
                 <fieldset aria-describedby='appearance-mode-description'>
-                    <legend className='text-sm font-medium'>{t('appearance.theme')}</legend>
+                    <legend className='text-sm font-medium'>{t('ui.appearance.theme')}</legend>
                     <p id='appearance-mode-description' className='mb-2 text-xs text-secondary'>
-                        {t('appearance.theme_description')}
+                        {t('ui.appearance.theme_description')}
                     </p>
                     <div className='flex flex-wrap gap-2'>
                         {(
                             [
-                                ['light', t('appearance.light')],
-                                ['dark', t('appearance.dark')],
-                                ['system', t('appearance.system')],
+                                ['light', t('ui.appearance.light')],
+                                ['dark', t('ui.appearance.dark')],
+                                ['system', t('ui.appearance.system')],
                             ] as const
                         ).map(([value, label]) => (
                             <label key={value} className={`${choiceClass} flex-1 sm:flex-none`}>
@@ -48,9 +48,9 @@ export default function AppearanceSettings() {
                     </div>
                 </fieldset>
                 <fieldset aria-describedby='appearance-palette-description'>
-                    <legend className='text-sm font-medium'>{t('appearance.palette')}</legend>
+                    <legend className='text-sm font-medium'>{t('ui.appearance.palette')}</legend>
                     <p id='appearance-palette-description' className='mb-2 text-xs text-secondary'>
-                        {t('appearance.palette_description')}
+                        {t('ui.appearance.palette_description')}
                     </p>
                     <div className='grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4'>
                         {Object.keys(appearancePalettes).map((value) => (
@@ -65,7 +65,7 @@ export default function AppearanceSettings() {
                                 />
                                 <span className='flex min-h-5 w-full min-w-0 items-center justify-between gap-2'>
                                     <span className='min-w-0 truncate font-medium'>
-                                        {t(`appearance.palettes.${value as Appearance['palette']}`)}
+                                        {t(`ui.appearance.palettes.${value as Appearance['palette']}`)}
                                     </span>
                                     {preferences.palette === value && (
                                         <span
@@ -92,9 +92,9 @@ export default function AppearanceSettings() {
                     </div>
                 </fieldset>
                 <fieldset aria-describedby='appearance-accent-description'>
-                    <legend className='text-sm font-medium'>{t('appearance.accent')}</legend>
+                    <legend className='text-sm font-medium'>{t('ui.appearance.accent')}</legend>
                     <p id='appearance-accent-description' className='mb-2 text-xs text-secondary'>
-                        {t('appearance.accent_description')}
+                        {t('ui.appearance.accent_description')}
                     </p>
                     <div className='flex flex-wrap gap-2'>
                         {Object.keys(appearanceAccents).map((value) => (
@@ -107,7 +107,7 @@ export default function AppearanceSettings() {
                                     checked={preferences.accent === value}
                                     onChange={() => updateAppearance({ accent: value as Appearance['accent'] })}
                                 />
-                                <span>{t(`appearance.accents.${value as Appearance['accent']}`)}</span>
+                                <span>{t(`ui.appearance.accents.${value as Appearance['accent']}`)}</span>
                                 <span
                                     aria-hidden='true'
                                     className='appearance-preview ml-2 h-5 w-5 shrink-0 rounded-full border border-current bg-[var(--panel-accent)]'
@@ -122,7 +122,7 @@ export default function AppearanceSettings() {
             </div>
             {!persistent && (
                 <p role='status' className='mt-4 text-sm text-secondary'>
-                    {t('appearance.storage_unavailable')}
+                    {t('ui.appearance.storage_unavailable')}
                 </p>
             )}
         </ContentBox>
