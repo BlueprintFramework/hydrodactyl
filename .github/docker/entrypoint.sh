@@ -134,6 +134,9 @@ php artisan route:cache
 php artisan view:cache
 php artisan event:cache
 
+## size the PHP-FPM pool for this machine's cores and RAM
+/bin/ash .github/docker/tune-php-fpm.sh /usr/local/etc/php-fpm.conf
+
 ## start cronjobs for the queue
 echo -e "Starting cron jobs."
 crond -L /var/log/crond -l 5
