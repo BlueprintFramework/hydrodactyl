@@ -52,6 +52,11 @@ class SettingsServiceProvider extends ServiceProvider
         'passkeys:max_per_user',
         'passkeys:relying_party_id',
         'passkeys:allowed_origins',
+        'hydrodactyl:translations:stored_api_key',
+        'hydrodactyl:translations:stored_api_url',
+        'hydrodactyl:translations:stored_project_id',
+        'hydrodactyl:translations:stored_cdn_url',
+        'hydrodactyl:translations:stored_timeout',
     ];
 
 
@@ -79,6 +84,7 @@ class SettingsServiceProvider extends ServiceProvider
         'pterodactyl:captcha:hcaptcha:secret_key',
         'pterodactyl:captcha:recaptcha:secret_key',
         'pterodactyl:captcha:cap:secret_key',
+        'hydrodactyl:translations:stored_api_key',
     ];
 
     /**

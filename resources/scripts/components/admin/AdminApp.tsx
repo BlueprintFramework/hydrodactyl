@@ -94,6 +94,7 @@ const AdvancedSettings = lazy(() => import('./settings/AdvancedSettings'));
 const MailSettings = lazy(() => import('./settings/MailSettings'));
 const CaptchaSettings = lazy(() => import('./settings/CaptchaSettings'));
 const PasskeySettings = lazy(() => import('./settings/PasskeySettings'));
+const TranslationSettings = lazy(() => import('./settings/TranslationSettings'));
 const CustomNavigationSettings = lazy(() => import('./settings/CustomNavigationSettings'));
 const DomainsContainer = lazy(() => import('./settings/domains/DomainsContainer'));
 const DomainFormContainer = lazy(() => import('./settings/domains/DomainFormContainer'));
@@ -302,6 +303,7 @@ const AdminShell = () => {
                                         <Route path='mail' element={<MailSettings />} />
                                         <Route path='captcha' element={<CaptchaSettings />} />
                                         <Route path='passkeys' element={<PasskeySettings />} />
+                                        <Route path='translations' element={<TranslationSettings />} />
                                         <Route path='custom-navigation' element={<CustomNavigationSettings />} />
                                         <Route path='domains' element={<DomainsContainer />} />
                                         <Route path='domains/new' element={<DomainFormContainer />} />

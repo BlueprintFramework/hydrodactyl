@@ -114,41 +114,53 @@ export function getCronstrueLocale(code: string): string {
 }
 
 /**
- * Load a locale dictionary merged over the canonical English dictionary, so
- * partially translated locales fall back per key instead of rendering blanks.
- *
- * Dictionaries are served straight from `resources/lang` by the panel (see
- * `LocaleDictionaryController`), so a translated folder dropped on the server
- * shows up on the next page load without rebuilding the frontend.
+ * Fetch a dictionary served from `resources/lang` (see `LocaleDictionaryController`)
+ * and merge its `ui` subtree over `base`. Returns `base` if the request fails.
  */
-export async function loadLocale(code: string): Promise<Translations> {
-    if (code === DEFAULT_LOCALE) {
-        return defaultDictionary;
-    }
-
-    const cached = cache.get(code);
-
-    if (cached) {
-        return cached;
-    }
-
+async function fetchDictionary(code: string, base: Translations): Promise<Translations> {
     try {
         const response = await fetch(`/locales/${encodeURIComponent(code)}/ui.json`, {
             headers: { Accept: 'application/json' },
         });
 
         if (!response.ok) {
-            return defaultDictionary;
+            return base;
         }
 
         // The file also holds the backend groups; only the `ui` subtree is used here.
         const { ui } = (await response.json()) as DeepPartial<Translations>;
-        const translations = deepmerge(defaultDictionary, { ui: ui ?? {} }) as Translations;
 
-        cache.set(code, translations);
-
-        return translations;
+        return deepmerge(base, { ui: ui ?? {} }) as Translations;
     } catch {
-        return defaultDictionary;
+        return base;
     }
+}
+
+/**
+ * Load a locale dictionary, falling back per key so partially translated
+ * locales never render blanks: locale, then the server's English, then the
+ * English bundled at build time.
+ *
+ * Dictionaries are served straight from `resources/lang`, so translations
+ * pulled from Tolgee in the admin panel (English included) show up on the next
+ * page load without rebuilding the frontend.
+ */
+export async function loadLocale(code: string): Promise<Translations> {
+    const cached = cache.get(code);
+
+    if (cached) {
+        return cached;
+    }
+
+    const english = cache.get(DEFAULT_LOCALE) ?? (await fetchDictionary(DEFAULT_LOCALE, defaultDictionary));
+    cache.set(DEFAULT_LOCALE, english);
+
+    if (code === DEFAULT_LOCALE) {
+        return english;
+    }
+
+    const translations = await fetchDictionary(code, english);
+    cache.set(code, translations);
+
+    return translations;
 }

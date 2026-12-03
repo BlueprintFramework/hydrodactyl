@@ -54,6 +54,22 @@ export interface PasskeySettings {
     'passkeys:allowed_origins': string;
 }
 
+export type TranslationField = 'api_url' | 'project_id' | 'cdn_url' | 'timeout';
+
+export interface TranslationFieldValue {
+    /** Saved in the panel; empty when not set. */
+    value: string;
+    /** Set in .env, which takes priority; null when not set. */
+    env: string | null;
+    default: string;
+}
+
+export interface TranslationSettings {
+    api_key_from_env: boolean;
+    api_key_saved: boolean;
+    fields: Record<TranslationField, TranslationFieldValue>;
+}
+
 export interface SettingsResponse {
     general: GeneralSettings;
     advanced: AdvancedSettings;
@@ -61,6 +77,7 @@ export interface SettingsResponse {
     captcha: CaptchaSettings;
     custom_navigation: CustomNavigationSettings;
     passkeys: PasskeySettings;
+    translations: TranslationSettings;
     languages: Record<string, string>;
 }
 
@@ -68,3 +85,27 @@ export const getSettings = (): Promise<SettingsResponse> => http.get('/admin/api
 
 export const updateSettings = (group: string, values: Record<string, unknown>): Promise<void> =>
     http.patch(`/admin/api/settings/${group}`, values).then(() => undefined);
+
+export interface TranslationPullResult {
+    locale: string;
+    status: 'updated' | 'unchanged' | 'not_published' | 'failed';
+    keys?: number;
+    error?: string;
+}
+
+export interface TranslationPullResponse {
+    results: TranslationPullResult[];
+    languages: Record<string, string>;
+}
+
+export const pullTranslations = (): Promise<TranslationPullResponse> =>
+    http.post('/admin/api/settings/translations/pull').then(({ data }) => data);
+
+/**
+ * Check a Tolgee API key without saving: the given key, or else the key in use,
+ * with any unsaved URL, project ID and timeout. Rejects with the reason on failure.
+ */
+export const testTranslationsKey = (
+    values: { api_key?: string } & Partial<Record<TranslationField, string>> = {},
+): Promise<{ languages: string[] }> =>
+    http.post('/admin/api/settings/translations/test', values).then(({ data }) => data);

@@ -121,8 +121,15 @@ const I18nProvider = ({ children }: I18nProviderProps) => {
         let cancelled = false;
 
         if (locale === DEFAULT_LOCALE) {
+            // Render straight away with the bundled English, then switch to the
+            // server's copy, which may hold strings pulled since the build.
             setDictionary(defaultDictionary);
             setReady(true);
+            loadLocale(locale).then((translations) => {
+                if (!cancelled) {
+                    setDictionary(translations);
+                }
+            });
         } else {
             setReady(false);
             loadLocale(locale).then((translations) => {

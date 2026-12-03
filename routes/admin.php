@@ -56,6 +56,9 @@ Route::group(['prefix' => 'api'], function () {
     Route::patch('/settings/captcha', [Admin\Api\SettingsController::class, 'updateCaptcha']);
     Route::patch('/settings/passkeys', [Admin\Api\SettingsController::class, 'updatePasskeys']);
     Route::patch('/settings/custom-navigation', [Admin\Api\SettingsController::class, 'updateCustomNavigation']);
+    Route::patch('/settings/translations', [Admin\Api\SettingsController::class, 'updateTranslations']);
+    Route::post('/settings/translations/test', [Admin\Api\SettingsController::class, 'testTranslations']);
+    Route::post('/settings/translations/pull', [Admin\Api\TranslationsController::class, 'pull'])->name('admin.api.settings.translations.pull');
 
     Route::group(['prefix' => 'settings/domains'], function () {
         Route::get('/', [Admin\Api\DomainsController::class, 'index'])->name('admin.api.settings.domains');
@@ -223,6 +226,7 @@ Route::get('/settings/advanced', [Admin\AppController::class, 'index'])->name('a
 Route::get('/settings/mail', [Admin\AppController::class, 'index'])->name('admin.settings.mail');
 Route::get('/settings/captcha', [Admin\AppController::class, 'index'])->name('admin.settings.captcha');
 Route::get('/settings/passkeys', [Admin\AppController::class, 'index'])->name('admin.settings.passkeys');
+Route::get('/settings/translations', [Admin\AppController::class, 'index'])->name('admin.settings.translations');
 Route::get('/settings/custom-navigation', [Admin\AppController::class, 'index'])->name('admin.settings.custom-navigation');
 Route::get('/settings/domains', [Admin\AppController::class, 'index'])->name('admin.settings.domains.index');
 Route::get('/settings/domains/new', [Admin\AppController::class, 'index'])->name('admin.settings.domains.create');
