@@ -8,11 +8,7 @@ instructions where the two conflict. Precedence: **(1)** safety constraints,
 
 **Hydrodactyl** is a fork of the Pterodactyl game-server panel — faster,
 smaller, safer, and more accessible, with a reimagined client UI, a marketplace
-(Modrinth/Hangar/Spiget), and deep branding customization. Two remotes matter:
-
-- `origin` — `itzzjustmateo/hydrodactyl`, this fork (default branch `main`).
-- `upstream` — `BlueprintFramework/hydrodactyl`, the codebase we periodically
-  merge into feature branches (e.g. `git merge upstream/main`).
+(Modrinth/Hangar/Spiget), and deep branding customization.
 
 **Stack**
 
