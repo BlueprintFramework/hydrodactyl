@@ -50,13 +50,13 @@ const DatabaseManager = ({
                 max_connections: maxConnections,
                 database_host_id: Number(hostId),
             });
-            toast.success(t('admin.servers.db_created'));
+            toast.success(t('ui.admin.servers.db_created'));
             setDatabase('');
             setMaxConnections('');
             await onSaved();
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.servers.db_create_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.servers.db_create_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -67,9 +67,9 @@ const DatabaseManager = ({
 
         try {
             await resetServerDatabasePassword(serverId, record.id);
-            toast.success(t('admin.servers.db_password_reset', { database: record.database }));
+            toast.success(t('ui.admin.servers.db_password_reset', { database: record.database }));
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.servers.db_password_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.servers.db_password_failed')));
         } finally {
             setBusy(undefined);
         }
@@ -84,11 +84,11 @@ const DatabaseManager = ({
 
         try {
             await deleteServerDatabase(serverId, confirm.id);
-            toast.success(t('admin.servers.db_deleted'));
+            toast.success(t('ui.admin.servers.db_deleted'));
             setConfirm(undefined);
             await onSaved();
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.servers.db_delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.servers.db_delete_failed')));
         } finally {
             setBusy(undefined);
         }
@@ -98,17 +98,17 @@ const DatabaseManager = ({
         <div className='grid grid-cols-1 gap-4 lg:grid-cols-12'>
             <div className='overflow-hidden rounded-xl border border-mocha-400 lg:col-span-7'>
                 <div className='border-b border-mocha-400 px-4 py-3'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.active_databases')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.servers.active_databases')}</h2>
                 </div>
                 <div className='overflow-x-auto'>
                     <table className='w-full text-sm'>
                         <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                             <tr className='border-b border-mocha-400'>
-                                <th className='px-4 py-3'>{t('admin.servers.database')}</th>
-                                <th className='px-4 py-3'>{t('admin.common.username')}</th>
-                                <th className='px-4 py-3'>{t('admin.databases.connections_from')}</th>
-                                <th className='px-4 py-3'>{t('admin.databases.host')}</th>
-                                <th className='px-4 py-3'>{t('admin.databases.max_connections')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.servers.database')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.common.username')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.databases.connections_from')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.databases.host')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.databases.max_connections')}</th>
                                 <th className='px-4 py-3' />
                             </tr>
                         </thead>
@@ -124,7 +124,7 @@ const DatabaseManager = ({
                                         </code>
                                     </td>
                                     <td className='px-4 py-3 text-cream-100'>
-                                        {record.max_connections ?? t('admin.common.unlimited')}
+                                        {record.max_connections ?? t('ui.admin.common.unlimited')}
                                     </td>
                                     <td className='px-4 py-3'>
                                         <div className='flex justify-end gap-2'>
@@ -134,7 +134,7 @@ const DatabaseManager = ({
                                                 disabled={busy === record.id}
                                                 onClick={() => void reset(record)}
                                             >
-                                                {t('admin.servers.reset_password')}
+                                                {t('ui.admin.servers.reset_password')}
                                             </Button>
                                             <Button
                                                 size='sm'
@@ -142,7 +142,7 @@ const DatabaseManager = ({
                                                 disabled={busy === record.id}
                                                 onClick={() => setConfirm(record)}
                                             >
-                                                {t('common.delete')}
+                                                {t('ui.common.delete')}
                                             </Button>
                                         </div>
                                     </td>
@@ -151,7 +151,7 @@ const DatabaseManager = ({
                             {data.data.length === 0 && (
                                 <tr>
                                     <td colSpan={6} className='px-4 py-6 text-center text-cream-400/50'>
-                                        {t('admin.servers.no_databases')}
+                                        {t('ui.admin.servers.no_databases')}
                                     </td>
                                 </tr>
                             )}
@@ -168,25 +168,25 @@ const DatabaseManager = ({
                     }}
                     className={cardClass}
                 >
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.create_database')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.servers.create_database')}</h2>
 
                     <Field
-                        label={t('admin.servers.database_host')}
+                        label={t('ui.admin.servers.database_host')}
                         error={errors.database_host_id}
-                        hint={t('admin.servers.database_host_hint')}
+                        hint={t('ui.admin.servers.database_host_hint')}
                     >
                         <Dropdown
                             value={hostId}
                             onChange={setHostId}
-                            placeholder={t('admin.servers.select_host')}
+                            placeholder={t('ui.admin.servers.select_host')}
                             options={data.hosts.map((host) => ({ value: String(host.id), label: host.name }))}
                         />
                     </Field>
 
                     <Field
-                        label={t('admin.databases.database_name')}
+                        label={t('ui.admin.databases.database_name')}
                         error={errors.database}
-                        hint={t('admin.servers.db_name_hint', { id: serverId })}
+                        hint={t('ui.admin.servers.db_name_hint', { id: serverId })}
                     >
                         <Input.Text
                             value={database}
@@ -196,17 +196,17 @@ const DatabaseManager = ({
                     </Field>
 
                     <Field
-                        label={t('admin.databases.connections_from')}
+                        label={t('ui.admin.databases.connections_from')}
                         error={errors.remote}
-                        hint={t('admin.servers.connections_hint')}
+                        hint={t('ui.admin.servers.connections_hint')}
                     >
                         <Input.Text value={remote} onChange={(event) => setRemote(event.target.value)} />
                     </Field>
 
                     <Field
-                        label={t('admin.servers.concurrent_connections')}
+                        label={t('ui.admin.servers.concurrent_connections')}
                         error={errors.max_connections}
-                        hint={t('admin.servers.concurrent_hint')}
+                        hint={t('ui.admin.servers.concurrent_hint')}
                     >
                         <Input.Text
                             type='number'
@@ -217,7 +217,7 @@ const DatabaseManager = ({
 
                     <div className='flex justify-end'>
                         <Button type='submit' disabled={submitting || !hostId}>
-                            {t('admin.servers.create_database')}
+                            {t('ui.admin.servers.create_database')}
                         </Button>
                     </div>
                 </form>
@@ -225,13 +225,13 @@ const DatabaseManager = ({
 
             <Dialog.Confirm
                 open={!!confirm}
-                title={t('admin.servers.delete_database')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.servers.delete_database')}
+                confirm={t('ui.common.delete')}
                 loading={!!busy}
                 onClose={() => setConfirm(undefined)}
                 onConfirmed={remove}
             >
-                {t('admin.servers.delete_database_confirm', { database: confirm?.database ?? '' })}
+                {t('ui.admin.servers.delete_database_confirm', { database: confirm?.database ?? '' })}
             </Dialog.Confirm>
         </div>
     );
@@ -254,11 +254,11 @@ const ServerDatabaseContainer = () => {
     return (
         <div className='flex flex-col gap-4'>
             <div className='rounded-xl border border-hydro-500/40 bg-hydro-500/10 px-4 py-3 text-sm text-hydro-300'>
-                {t('admin.servers.password_notice_prefix')}{' '}
+                {t('ui.admin.servers.password_notice_prefix')}{' '}
                 <a href={`/server/${server.uuid_short}/databases`} className='underline'>
-                    {t('admin.servers.password_notice_link')}
+                    {t('ui.admin.servers.password_notice_link')}
                 </a>{' '}
-                {t('admin.servers.password_notice_suffix')}
+                {t('ui.admin.servers.password_notice_suffix')}
             </div>
 
             <DatabaseManager key={String(id)} serverId={Number(id)} data={data} onSaved={mutate} />

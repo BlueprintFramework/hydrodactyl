@@ -37,6 +37,7 @@ class LocationController extends Controller
                     'id' => $location->id,
                     'short' => $location->short,
                     'long' => $location->long,
+                    'region' => $location->region(),
                     'nodes_count' => (int) $location->nodes_count,
                     'servers_count' => (int) $location->servers_count,
                     'memory_percent' => (int) round((float) $location->memory_percent),
@@ -62,6 +63,7 @@ class LocationController extends Controller
                 'id' => $location->id,
                 'short' => $location->short,
                 'long' => $location->long,
+                'region' => $location->region(),
                 'memory' => $this->usage($location->nodes, 'memory'),
                 'disk' => $this->usage($location->nodes, 'disk'),
                 'nodes' => $location->nodes
@@ -117,6 +119,7 @@ class LocationController extends Controller
             'id' => $location->id,
             'short' => $location->short,
             'long' => $location->long,
+            'region' => $location->region(),
         ];
     }
 

@@ -21,8 +21,8 @@ const RecoveryTokensDialog = ({ tokens, open, onClose }: RecoveryTokenDialogProp
         <Dialog
             open={open}
             onClose={onClose}
-            title={t('account.two_factor.recovery_title')}
-            description={t('account.two_factor.recovery_description')}
+            title={t('ui.account.two_factor.recovery_title')}
+            description={t('ui.account.two_factor.recovery_description')}
             hideCloseIcon
             preventExternalClose
         >
@@ -40,10 +40,10 @@ const RecoveryTokensDialog = ({ tokens, open, onClose }: RecoveryTokenDialogProp
                 </pre>
             </CopyOnClick>
             <Alert type={'danger'} className={'mt-3'}>
-                {t('account.two_factor.recovery_notice')}
+                {t('ui.account.two_factor.recovery_notice')}
             </Alert>
             <Dialog.Footer>
-                <Button onClick={onClose}>{t('common.done')}</Button>
+                <Button onClick={onClose}>{t('ui.common.done')}</Button>
             </Dialog.Footer>
         </Dialog>
     );

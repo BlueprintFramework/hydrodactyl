@@ -53,7 +53,7 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
 
     const save = async () => {
         if (!file && url.trim() === '') {
-            toast.error(t('admin.settings.choose_file_url'));
+            toast.error(t('ui.admin.settings.choose_file_url'));
             return;
         }
 
@@ -69,9 +69,9 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
             if (fileInput.current) {
                 fileInput.current.value = '';
             }
-            toast.success(t('admin.settings.logo_updated'));
+            toast.success(t('ui.admin.settings.logo_updated'));
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.settings.logo_update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.logo_update_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -83,9 +83,9 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
         try {
             await updateLogo({ remove: true });
             await onSaved();
-            toast.success(t('admin.settings.logo_removed'));
+            toast.success(t('ui.admin.settings.logo_removed'));
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.settings.logo_remove_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.logo_remove_failed')));
         } finally {
             setRemoving(false);
             setConfirmRemove(false);
@@ -96,9 +96,9 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
         try {
             await updateLogo({ rewind: index });
             await onSaved();
-            toast.success(t('admin.settings.logo_restored'));
+            toast.success(t('ui.admin.settings.logo_restored'));
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.settings.logo_restore_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.logo_restore_failed')));
         }
     };
 
@@ -114,9 +114,9 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
             applyBrandColorResponse(updated);
             setColorTouched(false);
             await onSaved();
-            toast.success(t('admin.settings.brand_color_updated'));
+            toast.success(t('ui.admin.settings.brand_color_updated'));
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.settings.brand_color_update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.brand_color_update_failed')));
         } finally {
             colorOperation.current = false;
             setSavingColor(false);
@@ -136,9 +136,9 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
             await onSaved();
             applyBrandColorResponse(updated);
             setColorTouched(false);
-            toast.success(t('admin.settings.brand_color_reset'));
+            toast.success(t('ui.admin.settings.brand_color_reset'));
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.settings.brand_color_reset_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.brand_color_reset_failed')));
         } finally {
             colorOperation.current = false;
             setResettingColor(false);
@@ -148,12 +148,12 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
     return (
         <div className='flex flex-col gap-4'>
             <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.current_logo')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.current_logo')}</h2>
                 <div className='mt-4 flex min-h-[120px] items-center justify-center'>
                     {logo.url ? (
                         <img
                             src={logo.url}
-                            alt={t('admin.settings.current_logo')}
+                            alt={t('ui.admin.settings.current_logo')}
                             className='max-h-[160px] max-w-full rounded-lg'
                         />
                     ) : (
@@ -163,11 +163,11 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
             </div>
 
             <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.upload_logo_title')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.upload_logo_title')}</h2>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                     <div>
                         <span className='mb-1 block text-xs font-medium text-cream-400/70'>
-                            {t('admin.settings.upload_logo')}
+                            {t('ui.admin.settings.upload_logo')}
                         </span>
                         <button
                             type='button'
@@ -193,10 +193,10 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
                             )}
                         >
                             <p className='text-sm text-cream-400/70'>
-                                <strong className='text-cream-100'>{t('admin.settings.click_to_choose')}</strong>{' '}
-                                {t('admin.settings.drag_and_drop')}
+                                <strong className='text-cream-100'>{t('ui.admin.settings.click_to_choose')}</strong>{' '}
+                                {t('ui.admin.settings.drag_and_drop')}
                             </p>
-                            <p className='mt-1 text-xs text-cream-400/50'>{t('admin.settings.file_types')}</p>
+                            <p className='mt-1 text-xs text-cream-400/50'>{t('ui.admin.settings.file_types')}</p>
                         </button>
                         <input
                             ref={fileInput}
@@ -214,7 +214,7 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
                             <div className='mt-3 text-center'>
                                 <img
                                     src={filePreview}
-                                    alt={t('admin.settings.preview')}
+                                    alt={t('ui.admin.settings.preview')}
                                     className='mx-auto max-h-[150px] rounded-lg border border-mocha-300 p-1'
                                 />
                             </div>
@@ -222,7 +222,7 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
                     </div>
                     <div>
                         <span className='mb-1 block text-xs font-medium text-cream-400/70'>
-                            {t('admin.settings.or_use_url')}
+                            {t('ui.admin.settings.or_use_url')}
                         </span>
                         <Input.Text
                             type='url'
@@ -234,12 +234,12 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
                             }}
                             onBlur={() => setUrlPreview(url.trim().startsWith('http') ? url.trim() : null)}
                         />
-                        <p className='mt-1 text-xs text-cream-400/50'>{t('admin.settings.url_hint')}</p>
+                        <p className='mt-1 text-xs text-cream-400/50'>{t('ui.admin.settings.url_hint')}</p>
                         {urlPreview && (
                             <div className='mt-3 text-center'>
                                 <img
                                     src={urlPreview}
-                                    alt={t('admin.settings.preview')}
+                                    alt={t('ui.admin.settings.preview')}
                                     className='mx-auto max-h-[150px] rounded-lg border border-mocha-300 p-1'
                                 />
                             </div>
@@ -253,18 +253,18 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
                             onClick={() => setConfirmRemove(true)}
                             disabled={submitting || removing}
                         >
-                            {t('admin.settings.remove_logo')}
+                            {t('ui.admin.settings.remove_logo')}
                         </Button>
                     )}
                     <Button onClick={save} disabled={submitting}>
-                        {t('admin.settings.save_logo')}
+                        {t('ui.admin.settings.save_logo')}
                     </Button>
                 </div>
             </div>
 
             {logo.history.length > 0 && (
                 <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.logo_history')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.logo_history')}</h2>
                     <div className='grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6'>
                         {logo.history.map((entry, index) => (
                             <button
@@ -272,7 +272,11 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
                                 type='button'
                                 onClick={() => !entry.current && rewind(index)}
                                 disabled={entry.current}
-                                title={entry.current ? t('admin.settings.current_logo') : t('admin.settings.use_logo')}
+                                title={
+                                    entry.current
+                                        ? t('ui.admin.settings.current_logo')
+                                        : t('ui.admin.settings.use_logo')
+                                }
                                 className={cn(
                                     'flex flex-col items-center gap-2 rounded-xl border p-2 transition-colors',
                                     entry.current
@@ -294,7 +298,7 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
                                         entry.current ? 'font-semibold text-hydro-400' : 'text-cream-400/50',
                                     )}
                                 >
-                                    {entry.current ? t('admin.settings.current') : `#${index + 1}`}
+                                    {entry.current ? t('ui.admin.settings.current') : `#${index + 1}`}
                                 </span>
                             </button>
                         ))}
@@ -303,18 +307,18 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
             )}
 
             <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.brand_color')}</h2>
-                <p className='text-xs text-cream-400/50'>{t('admin.settings.brand_color_description')}</p>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.brand_color')}</h2>
+                <p className='text-xs text-cream-400/50'>{t('ui.admin.settings.brand_color_description')}</p>
                 {lastValidBrandColor ? (
                     <div
                         className='h-8 w-8 rounded-md border border-mocha-300'
                         style={{ backgroundColor: lastValidBrandColor }}
                         role='img'
-                        aria-label={t('appearance.brand_current', { color: lastValidBrandColor })}
+                        aria-label={t('ui.appearance.brand_current', { color: lastValidBrandColor })}
                     />
                 ) : (
                     <p className='text-sm text-red-400' role='alert'>
-                        {t('appearance.brand_unavailable')}
+                        {t('ui.appearance.brand_unavailable')}
                     </p>
                 )}
                 <div className='flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end'>
@@ -330,12 +334,12 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
                                 setColorTouched(true);
                             }}
                             className='h-11 w-11 shrink-0 cursor-pointer rounded-lg border border-mocha-300 bg-transparent p-1'
-                            aria-label={t('appearance.brand_picker')}
+                            aria-label={t('ui.appearance.brand_picker')}
                         />
                     )}
                     <div className='min-w-0 flex-1'>
                         <label htmlFor='brand-color-hex' className='mb-1 block text-sm font-medium text-cream-100'>
-                            {t('admin.settings.brand_color_hex')}
+                            {t('ui.admin.settings.brand_color_hex')}
                         </label>
                         <Input.Text
                             id='brand-color-hex'
@@ -353,11 +357,11 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
                             aria-describedby={`brand-color-help${colorTouched && invalidBrandColor ? ' brand-color-error' : ''}`}
                         />
                         <p id='brand-color-help' className='mt-1 text-xs text-cream-400/70'>
-                            {t('appearance.brand_help')}
+                            {t('ui.appearance.brand_help')}
                         </p>
                         {colorTouched && invalidBrandColor && (
                             <p id='brand-color-error' className='mt-1 text-sm text-red-400' role='alert'>
-                                {t('appearance.brand_invalid')}
+                                {t('ui.appearance.brand_invalid')}
                             </p>
                         )}
                     </div>
@@ -375,10 +379,10 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
                             {savingColor ? (
                                 <span role='status' className='inline-flex items-center gap-2'>
                                     <Spinner size={Spinner.Size.SMALL} />
-                                    <span>{t('appearance.brand_saving')}</span>
+                                    <span>{t('ui.appearance.brand_saving')}</span>
                                 </span>
                             ) : (
-                                t('admin.settings.save_color')
+                                t('ui.admin.settings.save_color')
                             )}
                         </Button>
                         <Button
@@ -394,10 +398,10 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
                             {resettingColor ? (
                                 <span role='status' className='inline-flex items-center gap-2'>
                                     <Spinner size={Spinner.Size.SMALL} />
-                                    <span>{t('appearance.brand_resetting')}</span>
+                                    <span>{t('ui.appearance.brand_resetting')}</span>
                                 </span>
                             ) : (
-                                t('admin.settings.reset_to_default')
+                                t('ui.admin.settings.reset_to_default')
                             )}
                         </Button>
                     </div>
@@ -406,13 +410,13 @@ const BrandingForm = ({ logo, onSaved }: { logo: LogoResponse; onSaved: () => vo
 
             <Dialog.Confirm
                 open={confirmRemove}
-                title={t('admin.settings.remove_logo')}
-                confirm={t('common.remove')}
+                title={t('ui.admin.settings.remove_logo')}
+                confirm={t('ui.common.remove')}
                 onClose={() => setConfirmRemove(false)}
                 onConfirmed={remove}
                 loading={removing}
             >
-                {t('admin.settings.remove_confirm')}
+                {t('ui.admin.settings.remove_confirm')}
             </Dialog.Confirm>
         </div>
     );

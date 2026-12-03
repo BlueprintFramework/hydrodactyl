@@ -28,8 +28,8 @@ import type { Translate } from '@/i18n/types';
 const cardClass = 'flex flex-col gap-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4';
 
 const boolOptions = (t: Translate) => [
-    { value: 'false', label: t('admin.common.false') },
-    { value: 'true', label: t('admin.common.true') },
+    { value: 'false', label: t('ui.admin.common.false') },
+    { value: 'true', label: t('ui.admin.common.true') },
 ];
 
 interface AttachGroup {
@@ -68,7 +68,7 @@ const AttachDialog = ({
             setSelected([]);
             onClose();
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.mounts.attach_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.mounts.attach_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -113,17 +113,17 @@ const AttachDialog = ({
                         ))}
                         {filtered.length === 0 && (
                             <div className='px-3 py-2 text-sm text-cream-400/50'>
-                                {t('admin.mounts.nothing_to_attach')}
+                                {t('ui.admin.mounts.nothing_to_attach')}
                             </div>
                         )}
                     </div>
 
                     <Dialog.Footer>
                         <Button type='button' variant='secondary' onClick={onClose} disabled={submitting}>
-                            {t('common.cancel')}
+                            {t('ui.common.cancel')}
                         </Button>
                         <Button type='submit' form='attach-form' disabled={submitting || selected.length === 0}>
-                            {t('common.add')}
+                            {t('ui.common.add')}
                         </Button>
                     </Dialog.Footer>
                 </form>
@@ -158,10 +158,10 @@ const MountDetailsForm = ({ mount, onSaved }: { mount: AdminMountDetail; onSaved
         try {
             await updateMount(mount.id, values);
             await onSaved();
-            toast.success(t('admin.mounts.updated'));
+            toast.success(t('ui.admin.mounts.updated'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.mounts.update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.mounts.update_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -172,10 +172,10 @@ const MountDetailsForm = ({ mount, onSaved }: { mount: AdminMountDetail; onSaved
 
         try {
             await deleteMount(mount.id);
-            toast.success(t('admin.mounts.deleted'));
+            toast.success(t('ui.admin.mounts.deleted'));
             navigate('/mounts');
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.mounts.delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.mounts.delete_failed')));
             setDeleting(false);
             setConfirmDelete(false);
         }
@@ -189,34 +189,34 @@ const MountDetailsForm = ({ mount, onSaved }: { mount: AdminMountDetail; onSaved
             }}
             className={cardClass}
         >
-            <h2 className='text-sm font-semibold text-cream-50'>{t('admin.mounts.details')}</h2>
+            <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.mounts.details')}</h2>
 
-            <Field label={t('admin.mounts.unique_id')}>
+            <Field label={t('ui.admin.mounts.unique_id')}>
                 <Input.Text readOnly className='opacity-70' value={mount.uuid} />
             </Field>
-            <Field label={t('admin.common.name')} error={errors.name}>
+            <Field label={t('ui.admin.common.name')} error={errors.name}>
                 <Input.Text value={values.name} onChange={(event) => set('name', event.target.value)} />
             </Field>
-            <Field label={t('admin.common.description')} error={errors.description}>
+            <Field label={t('ui.admin.common.description')} error={errors.description}>
                 <Input.Text value={values.description} onChange={(event) => set('description', event.target.value)} />
             </Field>
             <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-                <Field label={t('admin.mounts.source')} error={errors.source}>
+                <Field label={t('ui.admin.mounts.source')} error={errors.source}>
                     <Input.Text value={values.source} onChange={(event) => set('source', event.target.value)} />
                 </Field>
-                <Field label={t('admin.mounts.target')} error={errors.target}>
+                <Field label={t('ui.admin.mounts.target')} error={errors.target}>
                     <Input.Text value={values.target} onChange={(event) => set('target', event.target.value)} />
                 </Field>
             </div>
             <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-                <Field label={t('admin.mounts.read_only')} error={errors.read_only}>
+                <Field label={t('ui.admin.mounts.read_only')} error={errors.read_only}>
                     <Dropdown
                         value={String(values.read_only)}
                         onChange={(value) => set('read_only', value === 'true')}
                         options={boolOptions(t)}
                     />
                 </Field>
-                <Field label={t('admin.mounts.user_mountable')} error={errors.user_mountable}>
+                <Field label={t('ui.admin.mounts.user_mountable')} error={errors.user_mountable}>
                     <Dropdown
                         value={String(values.user_mountable)}
                         onChange={(value) => set('user_mountable', value === 'true')}
@@ -227,22 +227,22 @@ const MountDetailsForm = ({ mount, onSaved }: { mount: AdminMountDetail; onSaved
 
             <div className='flex items-center justify-between'>
                 <Button type='button' variant='attention' onClick={() => setConfirmDelete(true)}>
-                    {t('admin.mounts.delete')}
+                    {t('ui.admin.mounts.delete')}
                 </Button>
                 <Button type='submit' disabled={submitting}>
-                    {t('common.save')}
+                    {t('ui.common.save')}
                 </Button>
             </div>
 
             <Dialog.Confirm
                 open={confirmDelete}
-                title={t('admin.mounts.delete')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.mounts.delete')}
+                confirm={t('ui.common.delete')}
                 loading={deleting}
                 onClose={() => setConfirmDelete(false)}
                 onConfirmed={remove}
             >
-                {t('admin.mounts.delete_confirm')}
+                {t('ui.admin.mounts.delete_confirm')}
             </Dialog.Confirm>
         </form>
     );
@@ -272,9 +272,9 @@ const MountViewContainer = () => {
         try {
             await deleteMountEgg(mount.id, eggId);
             await mutate();
-            toast.success(t('admin.mounts.egg_detached'));
+            toast.success(t('ui.admin.mounts.egg_detached'));
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.mounts.egg_detach_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.mounts.egg_detach_failed')));
         } finally {
             setBusy(undefined);
         }
@@ -286,9 +286,9 @@ const MountViewContainer = () => {
         try {
             await deleteMountNode(mount.id, nodeId);
             await mutate();
-            toast.success(t('admin.mounts.node_detached'));
+            toast.success(t('ui.admin.mounts.node_detached'));
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.mounts.node_detach_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.mounts.node_detach_failed')));
         } finally {
             setBusy(undefined);
         }
@@ -303,7 +303,9 @@ const MountViewContainer = () => {
     return (
         <PageContentBlock title={mount.name}>
             <MainPageHeader direction='column' title={mount.name}>
-                <p className='text-sm text-neutral-400'>{mount.description || t('admin.mounts.mount_configuration')}</p>
+                <p className='text-sm text-neutral-400'>
+                    {mount.description || t('ui.admin.mounts.mount_configuration')}
+                </p>
             </MainPageHeader>
 
             <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
@@ -312,16 +314,16 @@ const MountViewContainer = () => {
                 <div className='flex flex-col gap-4'>
                     <div className='overflow-hidden rounded-xl border border-mocha-400'>
                         <div className='flex items-center justify-between border-b border-mocha-400 px-4 py-3'>
-                            <h2 className='text-sm font-semibold text-cream-50'>{t('admin.mounts.eggs')}</h2>
+                            <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.mounts.eggs')}</h2>
                             <Button size='sm' variant='secondary' onClick={() => setEggDialog(true)}>
-                                {t('admin.mounts.add_eggs')}
+                                {t('ui.admin.mounts.add_eggs')}
                             </Button>
                         </div>
                         <table className='w-full text-sm'>
                             <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                                 <tr className='border-b border-mocha-400'>
-                                    <th className='px-4 py-3'>{t('admin.common.id')}</th>
-                                    <th className='px-4 py-3'>{t('admin.common.name')}</th>
+                                    <th className='px-4 py-3'>{t('ui.admin.common.id')}</th>
+                                    <th className='px-4 py-3'>{t('ui.admin.common.name')}</th>
                                     <th className='px-4 py-3' />
                                 </tr>
                             </thead>
@@ -341,7 +343,7 @@ const MountViewContainer = () => {
                                                 disabled={busy === egg.id}
                                                 onClick={() => void detachEgg(egg.id)}
                                             >
-                                                {t('admin.mounts.detach')}
+                                                {t('ui.admin.mounts.detach')}
                                             </Button>
                                         </td>
                                     </tr>
@@ -349,7 +351,7 @@ const MountViewContainer = () => {
                                 {mount.eggs.length === 0 && (
                                     <tr>
                                         <td colSpan={3} className='px-4 py-5 text-center text-cream-400/50'>
-                                            {t('admin.mounts.no_eggs')}
+                                            {t('ui.admin.mounts.no_eggs')}
                                         </td>
                                     </tr>
                                 )}
@@ -359,17 +361,17 @@ const MountViewContainer = () => {
 
                     <div className='overflow-hidden rounded-xl border border-mocha-400'>
                         <div className='flex items-center justify-between border-b border-mocha-400 px-4 py-3'>
-                            <h2 className='text-sm font-semibold text-cream-50'>{t('admin.common.nodes')}</h2>
+                            <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.common.nodes')}</h2>
                             <Button size='sm' variant='secondary' onClick={() => setNodeDialog(true)}>
-                                {t('admin.mounts.add_nodes')}
+                                {t('ui.admin.mounts.add_nodes')}
                             </Button>
                         </div>
                         <table className='w-full text-sm'>
                             <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                                 <tr className='border-b border-mocha-400'>
-                                    <th className='px-4 py-3'>{t('admin.common.id')}</th>
-                                    <th className='px-4 py-3'>{t('admin.common.name')}</th>
-                                    <th className='px-4 py-3'>{t('admin.common.fqdn')}</th>
+                                    <th className='px-4 py-3'>{t('ui.admin.common.id')}</th>
+                                    <th className='px-4 py-3'>{t('ui.admin.common.name')}</th>
+                                    <th className='px-4 py-3'>{t('ui.admin.common.fqdn')}</th>
                                     <th className='px-4 py-3' />
                                 </tr>
                             </thead>
@@ -395,7 +397,7 @@ const MountViewContainer = () => {
                                                 disabled={busy === node.id}
                                                 onClick={() => void detachNode(node.id)}
                                             >
-                                                {t('admin.mounts.detach')}
+                                                {t('ui.admin.mounts.detach')}
                                             </Button>
                                         </td>
                                     </tr>
@@ -403,7 +405,7 @@ const MountViewContainer = () => {
                                 {mount.nodes.length === 0 && (
                                     <tr>
                                         <td colSpan={4} className='px-4 py-5 text-center text-cream-400/50'>
-                                            {t('admin.mounts.no_nodes')}
+                                            {t('ui.admin.mounts.no_nodes')}
                                         </td>
                                     </tr>
                                 )}
@@ -415,27 +417,27 @@ const MountViewContainer = () => {
 
             <AttachDialog
                 open={eggDialog}
-                title={t('admin.mounts.add_eggs')}
+                title={t('ui.admin.mounts.add_eggs')}
                 groups={eggGroups}
                 excluded={mount.eggs.map((egg) => egg.id)}
                 onClose={() => setEggDialog(false)}
                 onSubmit={async (ids) => {
                     await addMountEggs(mount.id, ids);
                     await mutate();
-                    toast.success(t('admin.mounts.eggs_attached'));
+                    toast.success(t('ui.admin.mounts.eggs_attached'));
                 }}
             />
 
             <AttachDialog
                 open={nodeDialog}
-                title={t('admin.mounts.add_nodes')}
+                title={t('ui.admin.mounts.add_nodes')}
                 groups={nodeGroups}
                 excluded={mount.nodes.map((node) => node.id)}
                 onClose={() => setNodeDialog(false)}
                 onSubmit={async (ids) => {
                     await addMountNodes(mount.id, ids);
                     await mutate();
-                    toast.success(t('admin.mounts.nodes_attached'));
+                    toast.success(t('ui.admin.mounts.nodes_attached'));
                 }}
             />
         </PageContentBlock>

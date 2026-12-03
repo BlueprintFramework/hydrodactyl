@@ -30,7 +30,7 @@ const FileNameModal = ({ onFileNamed, onDismissed, ...props }: Props) => {
             onSubmit={submit}
             initialValues={{ fileName: '' }}
             validationSchema={object().shape({
-                fileName: string().required(t('server.files.file_name_required')),
+                fileName: string().required(t('ui.server.files.file_name_required')),
             })}
         >
             {({ resetForm }) => (
@@ -39,20 +39,20 @@ const FileNameModal = ({ onFileNamed, onDismissed, ...props }: Props) => {
                         resetForm();
                         onDismissed();
                     }}
-                    title={t('server.files.new_file_modal_title')}
+                    title={t('ui.server.files.new_file_modal_title')}
                     {...props}
                 >
                     <Form className='m-0 w-full flex flex-col gap-4'>
                         <Field
                             id={'fileName'}
                             name={'fileName'}
-                            label={t('server.files.file_name_label')}
-                            description={t('server.files.file_name_description')}
+                            label={t('ui.server.files.file_name_label')}
+                            description={t('ui.server.files.file_name_description')}
                             autoFocus
                         />
                         <div className={`flex justify-end w-full my-4`}>
                             <Button variant='attention' type='submit'>
-                                {t('server.files.create_file')}
+                                {t('ui.server.files.create_file')}
                             </Button>
                         </div>
                     </Form>

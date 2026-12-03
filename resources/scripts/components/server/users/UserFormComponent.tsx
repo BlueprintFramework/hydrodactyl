@@ -57,8 +57,8 @@ const PermissionGroup = ({
         return translated === path ? fallback : translated;
     };
 
-    const groupTitle = translateWithFallback(`server.users.permissions.${name}.title`, name);
-    const groupDescription = translateWithFallback(`server.users.permissions.${name}.description`, description);
+    const groupTitle = translateWithFallback(`ui.server.users.permissions.${name}.title`, name);
+    const groupDescription = translateWithFallback(`ui.server.users.permissions.${name}.description`, description);
     const permissions = keys.map((item) => `${name}.${item.key}`);
     const granted = permissions.filter((permission) => value.includes(permission));
     const editableHere = permissions.filter((permission) => editable.includes(permission));
@@ -101,7 +101,7 @@ const PermissionGroup = ({
                 <Switch
                     checked={allGranted || someGranted}
                     disabled={!canEdit || editableHere.length === 0}
-                    aria-label={t('server.users.grant_group_aria', { name: groupTitle })}
+                    aria-label={t('ui.server.users.grant_group_aria', { name: groupTitle })}
                     className={someGranted ? 'opacity-60' : undefined}
                     onCheckedChange={(checked) => setGroup(someGranted ? true : checked)}
                 />
@@ -143,7 +143,7 @@ const PermissionGroup = ({
                                         {item.description && (
                                             <span className='mt-0.5 block text-xs leading-relaxed text-zinc-500'>
                                                 {translateWithFallback(
-                                                    `server.users.permissions.${name}_${item.key}.description`,
+                                                    `ui.server.users.permissions.${name}_${item.key}.description`,
                                                     item.description,
                                                 )}
                                             </span>
@@ -248,8 +248,8 @@ const UserFormComponent = ({
                 }
                 validationSchema={object().shape({
                     email: string()
-                        .max(191, t('server.users.identifier_max'))
-                        .required(t('server.users.identifier_required')),
+                        .max(191, t('ui.server.users.identifier_max'))
+                        .required(t('ui.server.users.identifier_required')),
                     permissions: array().of(string()),
                 })}
             >
@@ -266,9 +266,9 @@ const UserFormComponent = ({
                                         <Field
                                             id='email'
                                             name='email'
-                                            label={t('server.users.identifier_label')}
-                                            placeholder={t('server.users.identifier_placeholder')}
-                                            description={t('server.users.identifier_description')}
+                                            label={t('ui.server.users.identifier_label')}
+                                            placeholder={t('ui.server.users.identifier_placeholder')}
+                                            description={t('ui.server.users.identifier_description')}
                                             onChange={(event) => onIdentifierChange?.(event.currentTarget.value)}
                                         />
                                     </div>
@@ -279,12 +279,12 @@ const UserFormComponent = ({
                                 <div className='mb-2 flex items-start justify-between gap-4'>
                                     <div>
                                         <h2 className='text-sm font-medium text-zinc-100'>
-                                            {t('server.users.detailed_permissions')}
+                                            {t('ui.server.users.detailed_permissions')}
                                         </h2>
                                         <p className='mt-1 max-w-xl text-sm text-zinc-400'>
-                                            {t('server.users.permissions_flip')}
+                                            {t('ui.server.users.permissions_flip')}
                                             {!isRootAdmin && loggedInPermissions[0] !== '*' && (
-                                                <> {t('server.users.permission_restriction_description')}</>
+                                                <> {t('ui.server.users.permission_restriction_description')}</>
                                             )}
                                         </p>
                                     </div>
@@ -301,7 +301,9 @@ const UserFormComponent = ({
                                                 )
                                             }
                                         >
-                                            {allSelected ? t('server.users.clear_all') : t('server.users.grant_all')}
+                                            {allSelected
+                                                ? t('ui.server.users.clear_all')
+                                                : t('ui.server.users.grant_all')}
                                         </Button>
                                     )}
                                 </div>
@@ -329,14 +331,14 @@ const UserFormComponent = ({
                             {canEditUser && (
                                 <div className='flex justify-end gap-3'>
                                     <Button variant='ghost' type='button' onClick={onCancel}>
-                                        {t('common.cancel')}
+                                        {t('ui.common.cancel')}
                                     </Button>
                                     <Button
                                         variant='secondary'
                                         type='submit'
                                         disabled={isSubmitting || !permissionsReady}
                                     >
-                                        {subuser ? t('common.save') : t('server.users.invite')}
+                                        {subuser ? t('ui.common.save') : t('ui.server.users.invite')}
                                     </Button>
                                 </div>
                             )}

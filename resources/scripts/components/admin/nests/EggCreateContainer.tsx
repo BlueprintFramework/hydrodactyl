@@ -74,11 +74,11 @@ const EggCreateForm = ({ nests }: { nests: AdminNest[] }) => {
 
         try {
             const egg = await createEgg(payload);
-            toast.success(t('admin.nests.egg_created'));
+            toast.success(t('ui.admin.nests.egg_created'));
             navigate(`/eggs/${egg.id}`);
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.nests.egg_create_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nests.egg_create_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -93,26 +93,26 @@ const EggCreateForm = ({ nests }: { nests: AdminNest[] }) => {
             className='flex flex-col gap-4'
         >
             <div className={cardClass}>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.nests.core_details')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.nests.core_details')}</h2>
                 <Field
-                    label={t('admin.nests.associated_nest')}
+                    label={t('ui.admin.nests.associated_nest')}
                     error={errors.nest_id}
-                    hint={t('admin.nests.associated_nest_hint')}
+                    hint={t('ui.admin.nests.associated_nest_hint')}
                 >
                     <Dropdown
                         value={nestId}
                         onChange={setNestId}
-                        placeholder={t('admin.nests.select_nest')}
+                        placeholder={t('ui.admin.nests.select_nest')}
                         options={nests.map((item) => ({
                             value: String(item.id),
                             label: `${item.name} <${item.author}>`,
                         }))}
                     />
                 </Field>
-                <Field label={t('admin.common.name')} error={errors.name}>
+                <Field label={t('ui.admin.common.name')} error={errors.name}>
                     <Input.Text value={name} onChange={(event) => setName(event.target.value)} />
                 </Field>
-                <Field label={t('admin.common.description')} error={errors.description}>
+                <Field label={t('ui.admin.common.description')} error={errors.description}>
                     <textarea
                         className={textareaClass}
                         rows={4}
@@ -120,24 +120,24 @@ const EggCreateForm = ({ nests }: { nests: AdminNest[] }) => {
                         onChange={(event) => setDescription(event.target.value)}
                     />
                 </Field>
-                <Field label={t('admin.nests.force_outgoing_ip')} error={errors.force_outgoing_ip}>
+                <Field label={t('ui.admin.nests.force_outgoing_ip')} error={errors.force_outgoing_ip}>
                     <Dropdown
                         value={forceOutgoingIp}
                         onChange={setForceOutgoingIp}
                         options={[
-                            { value: 'true', label: t('admin.common.true') },
-                            { value: 'false', label: t('admin.common.false') },
+                            { value: 'true', label: t('ui.admin.common.true') },
+                            { value: 'false', label: t('ui.admin.common.false') },
                         ]}
                     />
                 </Field>
             </div>
 
             <div className={cardClass}>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.nests.startup_docker')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.nests.startup_docker')}</h2>
                 <Field
-                    label={t('admin.nests.docker_images')}
+                    label={t('ui.admin.nests.docker_images')}
                     error={errors.docker_images}
-                    hint={t('admin.nests.docker_images_hint')}
+                    hint={t('ui.admin.nests.docker_images_hint')}
                 >
                     <textarea
                         className={textareaClass}
@@ -146,7 +146,7 @@ const EggCreateForm = ({ nests }: { nests: AdminNest[] }) => {
                         onChange={(event) => setDockerImages(event.target.value)}
                     />
                 </Field>
-                <Field label={t('admin.nests.startup_command')} error={errors.startup}>
+                <Field label={t('ui.admin.nests.startup_command')} error={errors.startup}>
                     <textarea
                         className={textareaClass}
                         rows={4}
@@ -154,20 +154,24 @@ const EggCreateForm = ({ nests }: { nests: AdminNest[] }) => {
                         onChange={(event) => setStartup(event.target.value)}
                     />
                 </Field>
-                <Field label={t('admin.nests.features')} error={errors.features} hint={t('admin.nests.features_hint')}>
+                <Field
+                    label={t('ui.admin.nests.features')}
+                    error={errors.features}
+                    hint={t('ui.admin.nests.features_hint')}
+                >
                     <Input.Text value={features} onChange={(event) => setFeatures(event.target.value)} />
                 </Field>
             </div>
 
             <div className={cardClass}>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.nests.process_management')}</h2>
-                <Field label={t('admin.nests.copy_settings')} error={errors.config_from}>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.nests.process_management')}</h2>
+                <Field label={t('ui.admin.nests.copy_settings')} error={errors.config_from}>
                     <Dropdown value={configFrom} onChange={setConfigFrom} options={configFromOptions} />
                 </Field>
-                <Field label={t('admin.nests.stop_command')} error={errors.config_stop}>
+                <Field label={t('ui.admin.nests.stop_command')} error={errors.config_stop}>
                     <Input.Text value={configStop} onChange={(event) => setConfigStop(event.target.value)} />
                 </Field>
-                <Field label={t('admin.nests.log_config')} error={errors.config_logs}>
+                <Field label={t('ui.admin.nests.log_config')} error={errors.config_logs}>
                     <textarea
                         className={textareaClass}
                         rows={6}
@@ -175,7 +179,7 @@ const EggCreateForm = ({ nests }: { nests: AdminNest[] }) => {
                         onChange={(event) => setConfigLogs(event.target.value)}
                     />
                 </Field>
-                <Field label={t('admin.nests.config_files')} error={errors.config_files}>
+                <Field label={t('ui.admin.nests.config_files')} error={errors.config_files}>
                     <textarea
                         className={textareaClass}
                         rows={6}
@@ -183,7 +187,7 @@ const EggCreateForm = ({ nests }: { nests: AdminNest[] }) => {
                         onChange={(event) => setConfigFiles(event.target.value)}
                     />
                 </Field>
-                <Field label={t('admin.nests.start_config')} error={errors.config_startup}>
+                <Field label={t('ui.admin.nests.start_config')} error={errors.config_startup}>
                     <textarea
                         className={textareaClass}
                         rows={6}
@@ -195,10 +199,10 @@ const EggCreateForm = ({ nests }: { nests: AdminNest[] }) => {
 
             <div className='flex flex-wrap items-center justify-end gap-4'>
                 <Button type='button' variant='secondary' onClick={() => navigate('/nests')}>
-                    {t('common.cancel')}
+                    {t('ui.common.cancel')}
                 </Button>
                 <Button type='submit' disabled={submitting}>
-                    {t('admin.nests.create_egg')}
+                    {t('ui.admin.nests.create_egg')}
                 </Button>
             </div>
         </form>
@@ -210,9 +214,9 @@ const EggCreateContainer = () => {
     const { data: nests } = useNests();
 
     return (
-        <PageContentBlock title={t('admin.nests.new_egg')}>
-            <MainPageHeader direction='column' title={t('admin.nests.new_egg')}>
-                <p className='text-sm text-neutral-400'>{t('admin.nests.new_egg_description')}</p>
+        <PageContentBlock title={t('ui.admin.nests.new_egg')}>
+            <MainPageHeader direction='column' title={t('ui.admin.nests.new_egg')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.nests.new_egg_description')}</p>
             </MainPageHeader>
 
             {nests ? (

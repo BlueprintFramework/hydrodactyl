@@ -1,34 +1,40 @@
 <p align="center">
   <a aria-label="Read the Hydrodactyl introduction blog post" href="https://blueprint.zip/blog/introducing-hydrodactyl">
-    <img alt="Hydrodactyl Banner" src=".github/banner_v6.jpg">
+    <img alt="Hydrodactyl Banner" src=".github/banner_v6.jpg" />
   </a>
 </p>
 
 <p align="center">
   <a href="https://discord.gg/sK686yHdaK">
-    <img src="https://shieldcn.dev/badge/Discord-Join%20the%20community-5865F2.svg?logo=discord" alt="Join the Discord">
+    <img
+      src="https://shieldcn.dev/badge/Discord-Join%20the%20community-5865F2.svg?logo=discord"
+      alt="Join the Discord"
+    />
   </a>
   <a href="https://blueprint.zip/blog/introducing-hydrodactyl">
-    <img src="https://shieldcn.dev/badge/Blog-Read%20the%20announcement-0ea5e9.svg?logo=readme" alt="Read the blog post">
+    <img
+      src="https://shieldcn.dev/badge/Blog-Read%20the%20announcement-0ea5e9.svg?logo=readme"
+      alt="Read the blog post"
+    />
   </a>
 </p>
 
-<br/>
+<br />
 
 <h1 align="center">Hydrodactyl</h1>
 
 <p align="center">
   <a href="https://github.com/BlueprintFramework/hydrodactyl/actions/workflows/dev-build.yaml">
-    <img src="https://shieldcn.dev/badge/Build-Passing-success.svg?logo=githubactions" alt="Build">
+    <img src="https://shieldcn.dev/badge/Build-Passing-success.svg?logo=githubactions" alt="Build" />
   </a>
   <a href="https://github.com/BlueprintFramework/hydrodactyl/releases">
-    <img src="https://shieldcn.dev/badge/Release-v6.3.0-181717.svg?logo=github" alt="Latest release: v6.3.0">
+    <img src="https://shieldcn.dev/badge/Release-v6.3.0-181717.svg?logo=github" alt="Latest release: v6.3.0" />
   </a>
-  <img src="https://shieldcn.dev/badge/Formatted%20with-Biome-93c5fd.svg?logo=biome" alt="Formatted with Biome">
-  <img src="https://shieldcn.dev/badge/Linted%20with-Biome-93c5fd.svg?logo=biome" alt="Linted with Biome">
+  <img src="https://shieldcn.dev/badge/Formatted%20with-Biome-93c5fd.svg?logo=biome" alt="Formatted with Biome" />
+  <img src="https://shieldcn.dev/badge/Linted%20with-Biome-93c5fd.svg?logo=biome" alt="Linted with Biome" />
 </p>
 
-<br/>
+<br />
 
 Hydrodactyl is a modern, performance-focused game server management panel forked from Pterodactyl. It delivers smaller bundles, faster builds, and an accessible, reimagined interface.
 

@@ -67,7 +67,7 @@ function ResetPasswordContainer() {
                     console.error('Captcha enabled but no response available');
                     console.log(captchaResponse);
                     clearAndAddHttpError({
-                        error: new Error(t('auth.captcha.verification_required')),
+                        error: new Error(t('ui.auth.captcha.verification_required')),
                     });
                     setSubmitting(false);
                     return;
@@ -102,11 +102,11 @@ function ResetPasswordContainer() {
                 }}
                 validationSchema={object().shape({
                     password: string()
-                        .required(t('auth.reset_password.password_required'))
-                        .min(8, t('auth.reset_password.password_min')),
+                        .required(t('ui.auth.reset_password.password_required'))
+                        .min(8, t('ui.auth.reset_password.password_min')),
                     password_confirmation: string()
-                        .required(t('auth.reset_password.password_mismatch'))
-                        .oneOf([ref('password')], t('auth.reset_password.password_mismatch')),
+                        .required(t('ui.auth.reset_password.password_mismatch'))
+                        .oneOf([ref('password')], t('ui.auth.reset_password.password_mismatch')),
                 })}
             >
                 {({ isSubmitting }) => (
@@ -123,15 +123,15 @@ function ResetPasswordContainer() {
                         </div>
                         <div className={`mt-6`}>
                             <Field
-                                label={t('auth.reset_password.new_password_label')}
+                                label={t('ui.auth.reset_password.new_password_label')}
                                 name={'password'}
                                 type={'password'}
-                                description={t('auth.reset_password.password_description')}
+                                description={t('ui.auth.reset_password.password_description')}
                             />
                         </div>
                         <div className={`mt-6`}>
                             <Field
-                                label={t('auth.reset_password.confirm_password_label')}
+                                label={t('ui.auth.reset_password.confirm_password_label')}
                                 name={'password_confirmation'}
                                 type={'password'}
                             />
@@ -141,7 +141,7 @@ function ResetPasswordContainer() {
                             onError={(error) => {
                                 console.error('Captcha error:', error);
                                 clearAndAddHttpError({
-                                    error: new Error(t('auth.captcha.verification_failed')),
+                                    error: new Error(t('ui.auth.captcha.verification_failed')),
                                 });
                             }}
                         />
@@ -154,7 +154,7 @@ function ResetPasswordContainer() {
                                 disabled={isSubmitting}
                                 isLoading={isSubmitting}
                             >
-                                {t('auth.reset_password.submit')}
+                                {t('ui.auth.reset_password.submit')}
                             </Button>
                         </div>
                         <div aria-hidden className='my-8 bg-[#ffffff33] min-h-[1px]'></div>
@@ -166,7 +166,7 @@ function ResetPasswordContainer() {
                                 to={'/auth/login'}
                                 className='text-sm text-primary tracking-wide uppercase no-underline hover:text-secondary border-overlay/20'
                             >
-                                {t('auth.reset_password.return_to_login')}
+                                {t('ui.auth.reset_password.return_to_login')}
                             </Link>
                         </div>
                     </LoginFormContainer>

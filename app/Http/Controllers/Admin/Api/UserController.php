@@ -157,7 +157,7 @@ class UserController extends Controller
     public function destroy(Request $request, User $user): JsonResponse
     {
         if ($request->user()->id === $user->id) {
-            throw new DisplayException($this->translator->get('admin/user.exceptions.user_has_servers'));
+            throw new DisplayException($this->translator->get('admin.user.exceptions.user_has_servers'));
         }
 
         $this->deletionService->handle($user);

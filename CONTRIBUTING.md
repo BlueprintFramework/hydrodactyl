@@ -1,6 +1,6 @@
 <h1 align="center">Contributing to Hydrodactyl</h1>
 
-<br/>
+<br />
 
 Thanks for your interest in contributing to Hydrodactyl! This document outlines how to get involved, report issues, and submit code. Please also review [SECURITY.md](./SECURITY.md) before reporting a vulnerability.
 

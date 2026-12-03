@@ -9,7 +9,7 @@ const NewFileButton = ({ id }: { id: string }) => {
     return (
         <NavLink to={`/server/${id}/files/new${window.location.hash}`}>
             <Button variant='secondary' className='border-l-cream-600 rounded-l-none'>
-                {t('server.files.new_file')}
+                {t('ui.server.files.new_file')}
             </Button>
         </NavLink>
     );

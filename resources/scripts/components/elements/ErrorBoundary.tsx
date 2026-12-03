@@ -17,19 +17,19 @@ const ErrorFallback = () => {
         <div className='w-full h-full flex gap-12 items-center p-8 max-w-3xl mx-auto'>
             <div className='flex flex-col gap-8 max-w-sm text-left'>
                 <h1 className='text-[32px] font-extrabold leading-[98%] tracking-[-0.11rem]'>
-                    {t('errors.boundary.title')}
+                    {t('ui.errors.boundary.title')}
                 </h1>
-                <p className=''>{t('errors.boundary.description')}</p>
+                <p className=''>{t('ui.errors.boundary.description')}</p>
                 <div className='flex flex-col gap-2'>
                     <a href='/' className='text-brand hover:underline'>
-                        {t('errors.boundary.your_servers')}
+                        {t('ui.errors.boundary.your_servers')}
                     </a>
                     <button
                         type='button'
                         onClick={() => window.location.reload()}
                         className='text-brand hover:underline text-left'
                     >
-                        {t('errors.boundary.refresh')}
+                        {t('ui.errors.boundary.refresh')}
                     </button>
                 </div>
             </div>

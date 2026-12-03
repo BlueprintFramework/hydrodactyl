@@ -26,10 +26,10 @@ const PasskeyPasswordModal = ({ open, loading, error, onClose, onConfirmed }: Pr
         <Dialog
             open={open}
             onClose={onClose}
-            title={t('account.passkeys.password_title')}
+            title={t('ui.account.passkeys.password_title')}
             preventExternalClose={loading}
         >
-            <p className='text-sm text-zinc-300'>{t('account.passkeys.password_description')}</p>
+            <p className='text-sm text-zinc-300'>{t('ui.account.passkeys.password_description')}</p>
 
             {error && (
                 <p role='alert' className='mt-3 text-sm text-red-400'>
@@ -39,7 +39,7 @@ const PasskeyPasswordModal = ({ open, loading, error, onClose, onConfirmed }: Pr
 
             <div className='mt-4'>
                 <label htmlFor='passkey-password' className='mb-1 block text-sm font-medium text-zinc-300'>
-                    {t('account.passkeys.password_label')}
+                    {t('ui.account.passkeys.password_label')}
                 </label>
                 <input
                     id='passkey-password'
@@ -47,7 +47,7 @@ const PasskeyPasswordModal = ({ open, loading, error, onClose, onConfirmed }: Pr
                     autoComplete='current-password'
                     autoFocus
                     className='w-full rounded-lg border border-zinc-700 bg-[#ffffff17] px-4 py-2 text-sm outline-hidden focus:border-brand'
-                    placeholder={t('account.passkeys.password_placeholder')}
+                    placeholder={t('ui.account.passkeys.password_placeholder')}
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     disabled={loading}
@@ -56,11 +56,11 @@ const PasskeyPasswordModal = ({ open, loading, error, onClose, onConfirmed }: Pr
 
             <Dialog.Footer>
                 <Button variant='secondary' onClick={onClose} disabled={loading}>
-                    {t('common.cancel')}
+                    {t('ui.common.cancel')}
                 </Button>
                 <Button variant='attention' onClick={() => onConfirmed(password)} disabled={loading || !password}>
                     {loading && <Spinner size='small' />}
-                    {t('common.confirm')}
+                    {t('ui.common.confirm')}
                 </Button>
             </Dialog.Footer>
         </Dialog>

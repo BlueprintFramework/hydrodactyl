@@ -84,10 +84,10 @@ const AccountApiContainer = () => {
     };
 
     return (
-        <PageContentBlock title={t('account.api_keys.title')}>
+        <PageContentBlock title={t('ui.account.api_keys.title')}>
             <FlashMessageRender byKey='account:api-keys' />
             <ApiKeyModal visible={apiKey.length > 0} onModalDismissed={() => setApiKey('')} apiKey={apiKey} />
-            <ServerHeader title={t('account.api_keys.heading')} />
+            <ServerHeader title={t('ui.account.api_keys.heading')} />
 
             <CreateApiKeyModal
                 open={showCreateModal}
@@ -107,14 +107,14 @@ const AccountApiContainer = () => {
                     <div className='rounded-xl p-4 sm:p-6 shadow-sm'>
                         <SpinnerOverlay visible={loading} />
                         <Dialog.Confirm
-                            title={t('account.api_keys.delete_title')}
-                            confirm={t('account.api_keys.delete_confirm')}
+                            title={t('ui.account.api_keys.delete_title')}
+                            confirm={t('ui.account.api_keys.delete_confirm')}
                             open={!!deleteIdentifier}
                             onClose={() => setDeleteIdentifier('')}
                             onConfirmed={() => doDeletion(deleteIdentifier)}
                         >
-                            {t('account.api_keys.delete_message_prefix')} <Code>{deleteIdentifier}</Code>{' '}
-                            {t('account.api_keys.delete_message_suffix')}
+                            {t('ui.account.api_keys.delete_message_prefix')} <Code>{deleteIdentifier}</Code>{' '}
+                            {t('ui.account.api_keys.delete_message_suffix')}
                         </Dialog.Confirm>
                         <div className='mb-4'>
                             <Button
@@ -123,7 +123,7 @@ const AccountApiContainer = () => {
                                 className='flex items-center gap-2'
                             >
                                 <Plus width={22} height={22} fill='currentColor' />
-                                {t('account.api_keys.create')}
+                                {t('ui.account.api_keys.create')}
                             </Button>
                         </div>
 
@@ -139,13 +139,13 @@ const AccountApiContainer = () => {
                                         </div>
                                         <div className='flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-large text-text/20'>
                                             <span>
-                                                {t('account.api_keys.last_used')}{' '}
+                                                {t('ui.account.api_keys.last_used')}{' '}
                                                 {key.lastUsedAt
                                                     ? formatDateTime(key.lastUsedAt, locale, 'medium')
-                                                    : t('common.never')}
+                                                    : t('ui.common.never')}
                                             </span>
                                             <div className='flex items-center gap-2 hover:cursor-pointer'>
-                                                <span>{t('account.api_keys.key_label')}</span>
+                                                <span>{t('ui.account.api_keys.key_label')}</span>
 
                                                 <code className='font-mono px-2 py-1 bg-mocha-400 border border-mocha-200 rounded text-zinc-300 flex'>
                                                     <span className='flex items-center gap-1'>
@@ -202,10 +202,10 @@ const AccountApiContainer = () => {
                                         <Key width={22} height={22} className='text-zinc-400' fill='currentColor' />
                                     </div>
                                     <h3 className='text-lg font-medium text-zinc-200 mb-2'>
-                                        {t('account.api_keys.empty_title')}
+                                        {t('ui.account.api_keys.empty_title')}
                                     </h3>
                                     <p className='text-sm text-zinc-400 max-w-sm mx-auto'>
-                                        {t('account.api_keys.empty_description')}
+                                        {t('ui.account.api_keys.empty_description')}
                                     </p>
                                 </div>
                             }

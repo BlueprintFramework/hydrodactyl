@@ -66,48 +66,48 @@ class AppSettingsCommand extends Command
             $this->variables['HASHIDS_SALT'] = str_random(20);
         }
 
-        $this->output->comment(__('command/messages.environment.app.author_comment'));
+        $this->output->comment(__('command.messages.environment.app.author_comment'));
         $this->variables['APP_SERVICE_AUTHOR'] = $this->option('author') ?? $this->ask(
-            __('command/messages.environment.app.ask_author_email'),
+            __('command.messages.environment.app.ask_author_email'),
             config('pterodactyl.service.author', 'unknown@unknown.com')
         );
 
         if (!filter_var($this->variables['APP_SERVICE_AUTHOR'], FILTER_VALIDATE_EMAIL)) {
-            $this->output->error(__('command/messages.environment.app.author_invalid'));
+            $this->output->error(__('command.messages.environment.app.author_invalid'));
 
             return 1;
         }
 
-        $this->output->comment(__('command/messages.environment.app.url_comment'));
+        $this->output->comment(__('command.messages.environment.app.url_comment'));
         $this->variables['APP_URL'] = $this->option('url') ?? $this->ask(
-            __('command/messages.environment.app.ask_url'),
+            __('command.messages.environment.app.ask_url'),
             config('app.url', 'https://example.com')
         );
 
-        $this->output->comment(__('command/messages.environment.app.timezone_comment'));
+        $this->output->comment(__('command.messages.environment.app.timezone_comment'));
         $this->variables['APP_TIMEZONE'] = $this->option('timezone') ?? $this->anticipate(
-            __('command/messages.environment.app.ask_timezone'),
+            __('command.messages.environment.app.ask_timezone'),
             \DateTimeZone::listIdentifiers(),
             config('app.timezone')
         );
 
         $selected = config('cache.default', 'redis');
         $this->variables['CACHE_DRIVER'] = $this->option('cache') ?? $this->choice(
-            __('command/messages.environment.app.ask_cache_driver'),
+            __('command.messages.environment.app.ask_cache_driver'),
             self::CACHE_DRIVERS,
             array_key_exists($selected, self::CACHE_DRIVERS) ? $selected : null
         );
 
         $selected = config('session.driver', 'redis');
         $this->variables['SESSION_DRIVER'] = $this->option('session') ?? $this->choice(
-            __('command/messages.environment.app.ask_session_driver'),
+            __('command.messages.environment.app.ask_session_driver'),
             self::SESSION_DRIVERS,
             array_key_exists($selected, self::SESSION_DRIVERS) ? $selected : null
         );
 
         $selected = config('queue.default', 'redis');
         $this->variables['QUEUE_CONNECTION'] = $this->option('queue') ?? $this->choice(
-            __('command/messages.environment.app.ask_queue_driver'),
+            __('command.messages.environment.app.ask_queue_driver'),
             self::QUEUE_DRIVERS,
             array_key_exists($selected, self::QUEUE_DRIVERS) ? $selected : null
         );
@@ -115,7 +115,7 @@ class AppSettingsCommand extends Command
         if (!is_null($this->option('settings-ui'))) {
             $this->variables['APP_ENVIRONMENT_ONLY'] = $this->option('settings-ui') == 'true' ? 'false' : 'true';
         } else {
-            $this->variables['APP_ENVIRONMENT_ONLY'] = $this->confirm(__('command/messages.environment.app.ask_settings_editor'), true) ? 'false' : 'true';
+            $this->variables['APP_ENVIRONMENT_ONLY'] = $this->confirm(__('command.messages.environment.app.ask_settings_editor'), true) ? 'false' : 'true';
         }
 
         // Make sure session cookies are set as "secure" when using HTTPS
@@ -145,22 +145,22 @@ class AppSettingsCommand extends Command
             return;
         }
 
-        $this->output->note(__('command/messages.environment.app.redis_note'));
+        $this->output->note(__('command.messages.environment.app.redis_note'));
         $this->variables['REDIS_HOST'] = $this->option('redis-host') ?? $this->ask(
-            __('command/messages.environment.app.ask_redis_host'),
+            __('command.messages.environment.app.ask_redis_host'),
             config('database.redis.default.host')
         );
 
         $askForRedisPassword = true;
         if (!empty(config('database.redis.default.password'))) {
             $this->variables['REDIS_PASSWORD'] = config('database.redis.default.password');
-            $askForRedisPassword = $this->confirm(__('command/messages.environment.app.ask_change_redis_password'));
+            $askForRedisPassword = $this->confirm(__('command.messages.environment.app.ask_change_redis_password'));
         }
 
         if ($askForRedisPassword) {
-            $this->output->comment(__('command/messages.environment.app.redis_password_comment'));
+            $this->output->comment(__('command.messages.environment.app.redis_password_comment'));
             $this->variables['REDIS_PASSWORD'] = $this->option('redis-pass') ?? $this->output->askHidden(
-                __('command/messages.environment.app.ask_redis_password')
+                __('command.messages.environment.app.ask_redis_password')
             );
         }
 
@@ -169,7 +169,7 @@ class AppSettingsCommand extends Command
         }
 
         $this->variables['REDIS_PORT'] = $this->option('redis-port') ?? $this->ask(
-            __('command/messages.environment.app.ask_redis_port'),
+            __('command.messages.environment.app.ask_redis_port'),
             config('database.redis.default.port')
         );
     }

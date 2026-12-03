@@ -72,7 +72,7 @@ const InstallerCard = ({ project, installedEntry, onInstall, installing }: Insta
                             className='truncate text-sm font-semibold'
                             title={
                                 project.url
-                                    ? t('server.installer.open_project_page', { title: project.title })
+                                    ? t('ui.server.installer.open_project_page', { title: project.title })
                                     : project.title
                             }
                         >
@@ -98,18 +98,18 @@ const InstallerCard = ({ project, installedEntry, onInstall, installing }: Insta
                                 className='flex items-center gap-1 rounded-md bg-brand-400/20 px-1.5 py-0.5 text-[10px] font-medium text-brand-400'
                             >
                                 <Check width={11} height={11} fill='currentColor' />
-                                {t('server.installer.installed')}
+                                {t('ui.server.installer.installed')}
                             </span>
                         )}
                     </div>
                     <p className='mt-0.5 truncate text-xs text-cream-400/60'>
-                        {t('server.installer.by_author', { author: project.author || t('common.unknown') })}
+                        {t('ui.server.installer.by_author', { author: project.author || t('ui.common.unknown') })}
                     </p>
                 </div>
             </div>
 
             <p className='mt-3 line-clamp-2 min-h-[2.5rem] text-xs leading-relaxed text-cream-400/70'>
-                {project.description || t('server.installer.no_description')}
+                {project.description || t('ui.server.installer.no_description')}
             </p>
 
             <div className='mt-3 flex flex-wrap gap-1.5'>
@@ -125,7 +125,7 @@ const InstallerCard = ({ project, installedEntry, onInstall, installing }: Insta
 
             <div className='mt-auto flex items-center justify-between pt-4'>
                 <span className='text-[11px] text-cream-400/50'>
-                    {t('server.installer.downloads', { count: formatCount(project.downloads, locale) })}
+                    {t('ui.server.installer.downloads', { count: formatCount(project.downloads, locale) })}
                 </span>
                 <Button
                     size='sm'
@@ -140,10 +140,10 @@ const InstallerCard = ({ project, installedEntry, onInstall, installing }: Insta
                         <ArrowDownToLine width={16} height={16} fill='currentColor' />
                     )}
                     {installing
-                        ? t('server.installer.installing_ellipsis')
+                        ? t('ui.server.installer.installing_ellipsis')
                         : isInstalled
-                          ? t('server.installer.manage')
-                          : t('server.installer.install')}
+                          ? t('ui.server.installer.manage')
+                          : t('ui.server.installer.install')}
                 </Button>
             </div>
         </div>

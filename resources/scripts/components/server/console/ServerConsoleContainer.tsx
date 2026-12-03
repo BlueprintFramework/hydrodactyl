@@ -23,7 +23,7 @@ const ServerConsoleContainer = () => {
     const isNodeUnderMaintenance = ServerContext.useStoreState((state) => state.server.data?.isNodeUnderMaintenance);
 
     return (
-        <ServerContentBlock title={t('server.console.title')} background={false}>
+        <ServerContentBlock title={t('ui.server.console.title')} background={false}>
             <div className='w-full flex flex-col gap-4 lg:h-full lg:flex-row'>
                 <div className='flex flex-col gap-4 lg:flex-1 lg:min-h-0'>
                     <ServerHeader powerButtons={true} />
@@ -31,10 +31,10 @@ const ServerConsoleContainer = () => {
                     {(isNodeUnderMaintenance || isInstalling || isTransferring) && (
                         <Alert type={'warning'} className={''}>
                             {isNodeUnderMaintenance
-                                ? t('server.console.node_maintenance')
+                                ? t('ui.server.console.node_maintenance')
                                 : isInstalling
-                                  ? t('server.console.installing')
-                                  : t('server.console.transferring')}
+                                  ? t('ui.server.console.installing')
+                                  : t('ui.server.console.transferring')}
                         </Alert>
                     )}
                     <div className='lg:h-full lg:flex-1 lg:min-h-0'>

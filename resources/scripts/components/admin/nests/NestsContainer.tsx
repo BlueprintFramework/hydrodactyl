@@ -37,7 +37,7 @@ const ImportEggDialog = ({ open, onClose, nests }: { open: boolean; onClose: () 
         setErrors({});
 
         if (!file) {
-            setErrors({ import_file: t('admin.nests.choose_file_import') });
+            setErrors({ import_file: t('ui.admin.nests.choose_file_import') });
             return;
         }
 
@@ -49,20 +49,20 @@ const ImportEggDialog = ({ open, onClose, nests }: { open: boolean; onClose: () 
             formData.append('import_to_nest', nestId);
 
             const egg = await importEgg(formData);
-            toast.success(t('admin.nests.egg_imported'));
+            toast.success(t('ui.admin.nests.egg_imported'));
             onClose();
             void mutate('admin:nests');
             navigate(`/eggs/${egg.id}`);
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.nests.egg_import_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nests.egg_import_failed')));
         } finally {
             setSubmitting(false);
         }
     };
 
     return (
-        <Dialog open={open} title={t('admin.nests.import_egg')} onClose={close} preventExternalClose={submitting}>
+        <Dialog open={open} title={t('ui.admin.nests.import_egg')} onClose={close} preventExternalClose={submitting}>
             <div className='mt-4'>
                 <form
                     id='import-egg-form'
@@ -73,9 +73,9 @@ const ImportEggDialog = ({ open, onClose, nests }: { open: boolean; onClose: () 
                     className='flex flex-col gap-4'
                 >
                     <Field
-                        label={t('admin.nests.egg_file')}
+                        label={t('ui.admin.nests.egg_file')}
                         error={errors.import_file}
-                        hint={t('admin.nests.egg_file_hint_short')}
+                        hint={t('ui.admin.nests.egg_file_hint_short')}
                     >
                         <input
                             type='file'
@@ -84,20 +84,20 @@ const ImportEggDialog = ({ open, onClose, nests }: { open: boolean; onClose: () 
                             className='w-full text-sm text-cream-100'
                         />
                     </Field>
-                    <Field label={t('admin.nests.associated_nest')} error={errors.import_to_nest}>
+                    <Field label={t('ui.admin.nests.associated_nest')} error={errors.import_to_nest}>
                         <Dropdown
                             value={nestId}
                             onChange={setNestId}
-                            placeholder={t('admin.nests.select_nest')}
+                            placeholder={t('ui.admin.nests.select_nest')}
                             options={nestOptions(nests)}
                         />
                     </Field>
                     <Dialog.Footer>
                         <Button type='button' variant='secondary' onClick={close} disabled={submitting}>
-                            {t('common.cancel')}
+                            {t('ui.common.cancel')}
                         </Button>
                         <Button type='submit' form='import-egg-form' disabled={submitting}>
-                            {t('admin.nests.import_button')}
+                            {t('ui.admin.nests.import_button')}
                         </Button>
                     </Dialog.Footer>
                 </form>
@@ -135,20 +135,25 @@ const ImportEggFromUrlDialog = ({
 
         try {
             const egg = await importEggFromUrl({ import_file_url: url, import_to_nest: Number(nestId) });
-            toast.success(t('admin.nests.egg_imported'));
+            toast.success(t('ui.admin.nests.egg_imported'));
             onClose();
             void mutate('admin:nests');
             navigate(`/eggs/${egg.id}`);
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.nests.egg_import_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nests.egg_import_failed')));
         } finally {
             setSubmitting(false);
         }
     };
 
     return (
-        <Dialog open={open} title={t('admin.nests.import_egg_url')} onClose={close} preventExternalClose={submitting}>
+        <Dialog
+            open={open}
+            title={t('ui.admin.nests.import_egg_url')}
+            onClose={close}
+            preventExternalClose={submitting}
+        >
             <div className='mt-4'>
                 <form
                     id='import-egg-url-form'
@@ -159,9 +164,9 @@ const ImportEggFromUrlDialog = ({
                     className='flex flex-col gap-4'
                 >
                     <Field
-                        label={t('admin.nests.egg_url')}
+                        label={t('ui.admin.nests.egg_url')}
                         error={errors.import_file_url}
-                        hint={t('admin.nests.egg_url_hint')}
+                        hint={t('ui.admin.nests.egg_url_hint')}
                     >
                         <Input.Text
                             value={url}
@@ -169,20 +174,20 @@ const ImportEggFromUrlDialog = ({
                             onChange={(event) => setUrl(event.target.value)}
                         />
                     </Field>
-                    <Field label={t('admin.nests.associated_nest')} error={errors.import_to_nest}>
+                    <Field label={t('ui.admin.nests.associated_nest')} error={errors.import_to_nest}>
                         <Dropdown
                             value={nestId}
                             onChange={setNestId}
-                            placeholder={t('admin.nests.select_nest')}
+                            placeholder={t('ui.admin.nests.select_nest')}
                             options={nestOptions(nests)}
                         />
                     </Field>
                     <Dialog.Footer>
                         <Button type='button' variant='secondary' onClick={close} disabled={submitting}>
-                            {t('common.cancel')}
+                            {t('ui.common.cancel')}
                         </Button>
                         <Button type='submit' form='import-egg-url-form' disabled={submitting}>
-                            {t('admin.nests.import_button')}
+                            {t('ui.admin.nests.import_button')}
                         </Button>
                     </Dialog.Footer>
                 </form>
@@ -206,20 +211,20 @@ const NestsContainer = () => {
     }
 
     return (
-        <PageContentBlock title={t('admin.nav.nests')}>
-            <MainPageHeader direction='column' title={t('admin.nav.nests')}>
-                <p className='text-sm text-neutral-400'>{t('admin.nests.description')}</p>
+        <PageContentBlock title={t('ui.admin.nav.nests')}>
+            <MainPageHeader direction='column' title={t('ui.admin.nav.nests')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.nests.description')}</p>
             </MainPageHeader>
 
             <div className='mb-4 flex flex-wrap justify-end gap-2'>
                 <Button variant='secondary' onClick={() => setImportOpen(true)}>
-                    {t('admin.nests.import_egg')}
+                    {t('ui.admin.nests.import_egg')}
                 </Button>
                 <Button variant='secondary' onClick={() => setImportUrlOpen(true)}>
-                    {t('admin.nests.import_egg_url')}
+                    {t('ui.admin.nests.import_egg_url')}
                 </Button>
                 <Button asChild>
-                    <Link to='/nests/new'>{t('admin.nests.create_new')}</Link>
+                    <Link to='/nests/new'>{t('ui.admin.nests.create_new')}</Link>
                 </Button>
             </div>
 
@@ -227,11 +232,11 @@ const NestsContainer = () => {
                 <table className='w-full text-sm'>
                     <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                         <tr className='border-b border-mocha-400'>
-                            <th className='px-4 py-3'>{t('admin.common.id')}</th>
-                            <th className='px-4 py-3'>{t('admin.common.name')}</th>
-                            <th className='px-4 py-3'>{t('admin.common.description')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.nests.eggs')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.common.servers')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.id')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.name')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.description')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.nests.eggs')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.common.servers')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -251,7 +256,7 @@ const NestsContainer = () => {
                         {data.length === 0 && (
                             <tr>
                                 <td colSpan={5} className='px-4 py-8 text-center text-cream-400/50'>
-                                    {t('admin.nests.empty')}
+                                    {t('ui.admin.nests.empty')}
                                 </td>
                             </tr>
                         )}

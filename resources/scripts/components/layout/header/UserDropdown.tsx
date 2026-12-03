@@ -71,7 +71,7 @@ export default function UserDropdown({ serverId, admin = false }: UserDropdownPr
     const defaultMenuItems: UserDropdownMenuItem[] = [
         {
             id: 'user-settings',
-            label: t('navigation.settings'),
+            label: t('ui.navigation.settings'),
             icon: () => <HugeiconsIcon size={16} strokeWidth={2} icon={Settings02Icon} />,
             link: {
                 href: '/account',
@@ -86,9 +86,9 @@ export default function UserDropdown({ serverId, admin = false }: UserDropdownPr
         },
         {
             id: 'admin-panel',
-            label: admin ? t('panel.client_panel') : t('panel.admin_panel'),
+            label: admin ? t('ui.panel.client_panel') : t('ui.panel.admin_panel'),
             icon: () => <HugeiconsIcon size={16} strokeWidth={2} icon={UserShield02Icon} />,
-            badge: t('panel.staff'),
+            badge: t('ui.panel.staff'),
             link: {
                 href: admin ? '/' : '/admin',
                 external: true,
@@ -98,7 +98,7 @@ export default function UserDropdown({ serverId, admin = false }: UserDropdownPr
         },
         {
             id: 'logout',
-            label: t('panel.log_out'),
+            label: t('ui.panel.log_out'),
             icon: () => <HugeiconsIcon size={16} strokeWidth={2} icon={Logout03Icon} />,
             onSelect: onTriggerLogout,
             type: 'item',
@@ -111,13 +111,13 @@ export default function UserDropdown({ serverId, admin = false }: UserDropdownPr
     if (serverId && rootAdmin) {
         const manageServerItem: UserDropdownMenuItem = {
             id: 'manage-server',
-            label: t('panel.manage_server'),
+            label: t('ui.panel.manage_server'),
             icon: () => <HugeiconsIcon size={16} strokeWidth={2} icon={ServerStack02Icon} />,
             link: {
                 href: `/admin/servers/${serverId}`,
                 external: true,
             },
-            badge: t('panel.staff'),
+            badge: t('ui.panel.staff'),
             type: 'item',
         };
 
@@ -137,14 +137,14 @@ export default function UserDropdown({ serverId, admin = false }: UserDropdownPr
                 <Button
                     variant={'secondary'}
                     size={'sm'}
-                    aria-label={t('panel.account_menu')}
+                    aria-label={t('ui.panel.account_menu')}
                     className='h-11 sm:h-8 px-2 sm:px-3 gap-1 rounded-full'
                 >
                     <div className='flex flex-row items-center gap-1.5'>
                         <div className='grid aspect-square size-5 place-content-center overflow-hidden rounded-full border border-mocha-400 bg-mocha-400'>
                             <img
                                 src={`https://www.gravatar.com/avatar/${emailHash}?d=identicon&s=32`}
-                                alt={t('panel.user_avatar')}
+                                alt={t('ui.panel.user_avatar')}
                                 className='w-full h-full object-cover'
                                 draggable={false}
                             />

@@ -307,8 +307,8 @@ class ServerController extends Controller
             'nests' => $nests->map(fn (Nest $nest) => $this->nestPayload($nest))->values(),
             'templates' => collect(config('server_templates.templates', []))
                 ->map(function (array $template) {
-                    $nameKey = "admin/server.templates.{$template['id']}.name";
-                    $descriptionKey = "admin/server.templates.{$template['id']}.description";
+                    $nameKey = "admin.server.templates.{$template['id']}.name";
+                    $descriptionKey = "admin.server.templates.{$template['id']}.description";
 
                     if (app('translator')->has($nameKey)) {
                         $template['name'] = __($nameKey);
@@ -431,7 +431,7 @@ class ServerController extends Controller
     public function toggleInstall(Server $server): JsonResponse
     {
         if ($server->status === Server::STATUS_INSTALL_FAILED) {
-            throw new DisplayException(trans('admin/server.exceptions.marked_as_failed'));
+            throw new DisplayException(trans('admin.server.exceptions.marked_as_failed'));
         }
 
         $this->repository->update($server->id, [
@@ -482,7 +482,7 @@ class ServerController extends Controller
 
         $node = $this->nodeRepository->getNodeWithResourceUsage($nodeId);
         if (!$node->isViable($server->memory, $server->disk)) {
-            throw new DisplayException(trans('admin/server.alerts.transfer_not_viable'));
+            throw new DisplayException(trans('admin.server.alerts.transfer_not_viable'));
         }
 
         $server->validateTransferState();

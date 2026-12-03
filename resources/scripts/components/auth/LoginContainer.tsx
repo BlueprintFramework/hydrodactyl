@@ -65,7 +65,7 @@ function LoginContainer() {
             }
 
             clearAndAddHttpError({
-                error: new Error(t('auth.login.passkey_failed')),
+                error: new Error(t('ui.auth.login.passkey_failed')),
             });
         },
         onError: (error) => {
@@ -98,7 +98,7 @@ function LoginContainer() {
                 } else {
                     console.error('Captcha enabled but no response available');
                     clearAndAddHttpError({
-                        error: new Error(t('auth.captcha.verification_required')),
+                        error: new Error(t('ui.auth.captcha.verification_required')),
                     });
                     setSubmitting(false);
                     return;
@@ -124,7 +124,7 @@ function LoginContainer() {
 
                 if (error.code === 'InvalidCredentials') {
                     clearAndAddHttpError({
-                        error: new Error(t('auth.login.invalid_credentials')),
+                        error: new Error(t('ui.auth.login.invalid_credentials')),
                     });
                 } else if (error.code === 'DisplayException') {
                     clearAndAddHttpError({
@@ -141,18 +141,18 @@ function LoginContainer() {
             onSubmit={onSubmit}
             initialValues={{ user: '', password: '' }}
             validationSchema={object().shape({
-                user: string().required(t('auth.login.username_required')),
-                password: string().required(t('auth.login.password_required')),
+                user: string().required(t('ui.auth.login.username_required')),
+                password: string().required(t('ui.auth.login.password_required')),
             })}
         >
             {({ isSubmitting }) => (
                 <LoginFormContainer className='mx-auto flex w-full max-w-md flex-col gap-6 rounded-2xl border border-cream-500/10 bg-bg-raised p-8 shadow-xl shadow-black/40'>
-                    <TitleSection title={t('auth.login.title')} />
+                    <TitleSection title={t('ui.auth.login.title')} />
                     <div className=''>
                         <Field
                             id='user'
                             type={'text'}
-                            label={t('auth.login.username_label')}
+                            label={t('ui.auth.login.username_label')}
                             name={'user'}
                             disabled={isSubmitting}
                         />
@@ -162,7 +162,7 @@ function LoginContainer() {
                         <Field
                             id='password'
                             type={'password'}
-                            label={t('auth.login.password_label')}
+                            label={t('ui.auth.login.password_label')}
                             name={'password'}
                             disabled={isSubmitting}
                         />
@@ -173,7 +173,7 @@ function LoginContainer() {
                         onError={(error) => {
                             console.error('Captcha error:', error);
                             clearAndAddHttpError({
-                                error: new Error(t('auth.captcha.verification_failed')),
+                                error: new Error(t('ui.auth.captcha.verification_failed')),
                             });
                         }}
                     />
@@ -186,10 +186,10 @@ function LoginContainer() {
                             isLoading={isSubmitting}
                             disabled={isSubmitting}
                         >
-                            {t('auth.login.sign_in')}
+                            {t('ui.auth.login.sign_in')}
                         </Button>
                         <SecondaryLink to='/auth/password' className='text-center sm:text-right'>
-                            {t('auth.login.forgot_password')}
+                            {t('ui.auth.login.forgot_password')}
                         </SecondaryLink>
                     </div>
                     {isSupported && passkeysEnabled && (
@@ -201,7 +201,7 @@ function LoginContainer() {
                             disabled={isPasskeyLoading || isSubmitting}
                             onClick={onPasskeyLogin}
                         >
-                            {t('auth.login.passkey')}
+                            {t('ui.auth.login.passkey')}
                         </Button>
                     )}
                 </LoginFormContainer>

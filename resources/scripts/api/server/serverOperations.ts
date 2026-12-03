@@ -176,8 +176,8 @@ export const useOperationPolling = () => {
         ) => {
             stopPolling(operationId);
             const cleanup = pollOperationStatus(uuid, operationId, onUpdate, onComplete, onError, {
-                timeout: t('server.operations.timeout'),
-                inactive: t('server.operations.inactive'),
+                timeout: t('ui.server.operations.timeout'),
+                inactive: t('ui.server.operations.inactive'),
             });
             activePollers.set(operationId, cleanup);
         },

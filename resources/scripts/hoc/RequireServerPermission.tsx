@@ -15,7 +15,10 @@ const RequireServerPermission: React.FC<RequireServerPermissionProps> = ({ child
         <Can
             action={permissions}
             renderOnError={
-                <ServerError title={t('errors.access_denied.title')} message={t('errors.access_denied.description')} />
+                <ServerError
+                    title={t('ui.errors.access_denied.title')}
+                    message={t('ui.errors.access_denied.description')}
+                />
             }
         >
             {children}

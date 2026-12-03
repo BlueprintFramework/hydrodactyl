@@ -79,7 +79,7 @@ const BackupContextMenu = ({ backup }: Props) => {
             addFlash({
                 key: 'backup:delete',
                 type: 'error',
-                message: t('server.backups.delete_password_required'),
+                message: t('ui.server.backups.delete_password_required'),
             });
             return;
         }
@@ -88,7 +88,7 @@ const BackupContextMenu = ({ backup }: Props) => {
             addFlash({
                 key: 'backup:delete',
                 type: 'error',
-                message: t('server.backups.totp_required'),
+                message: t('ui.server.backups.totp_required'),
             });
             return;
         }
@@ -122,7 +122,7 @@ const BackupContextMenu = ({ backup }: Props) => {
             addFlash({
                 key: 'backup:restore',
                 type: 'error',
-                message: t('server.backups.restore_password_required'),
+                message: t('ui.server.backups.restore_password_required'),
             });
             return;
         }
@@ -131,7 +131,7 @@ const BackupContextMenu = ({ backup }: Props) => {
             addFlash({
                 key: 'backup:restore',
                 type: 'error',
-                message: t('server.backups.totp_required'),
+                message: t('ui.server.backups.totp_required'),
             });
             return;
         }
@@ -215,11 +215,11 @@ const BackupContextMenu = ({ backup }: Props) => {
 
     return (
         <>
-            <Dialog open={modal === 'rename'} onClose={() => setModal('')} title={t('server.backups.rename_title')}>
+            <Dialog open={modal === 'rename'} onClose={() => setModal('')} title={t('ui.server.backups.rename_title')}>
                 <div className='space-y-4'>
                     <div>
                         <label htmlFor='elytra-backup-name' className='block text-sm font-medium text-zinc-200 mb-2'>
-                            {t('server.backups.rename_name_label')}
+                            {t('ui.server.backups.rename_name_label')}
                         </label>
                         <input
                             id='elytra-backup-name'
@@ -227,7 +227,7 @@ const BackupContextMenu = ({ backup }: Props) => {
                             value={newName}
                             onChange={(e) => setNewName(e.target.value)}
                             className='w-full px-3 py-2 bg-zinc-800 border border-zinc-600 rounded-lg text-zinc-100 placeholder-zinc-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500'
-                            placeholder={t('server.backups.backup_name_placeholder')}
+                            placeholder={t('ui.server.backups.backup_name_placeholder')}
                             maxLength={191}
                         />
                     </div>
@@ -235,24 +235,24 @@ const BackupContextMenu = ({ backup }: Props) => {
 
                 <Dialog.Footer>
                     <Button onClick={() => setModal('')} variant='secondary'>
-                        {t('common.cancel')}
+                        {t('ui.common.cancel')}
                     </Button>
                     <Button
                         onClick={doRename}
                         variant='secondary'
                         disabled={!newName.trim() || newName.trim() === backup.name}
                     >
-                        {t('server.backups.rename_confirm')}
+                        {t('ui.server.backups.rename_confirm')}
                     </Button>
                 </Dialog.Footer>
             </Dialog>
             <Dialog.Confirm
                 open={modal === 'unlock'}
                 onClose={() => setModal('')}
-                title={t('server.backups.unlock_title', { name: backup.name })}
+                title={t('ui.server.backups.unlock_title', { name: backup.name })}
                 onConfirmed={onLockToggle}
             >
-                {t('server.backups.unlock_description')}
+                {t('ui.server.backups.unlock_description')}
             </Dialog.Confirm>
             <Dialog
                 open={modal === 'restore'}
@@ -261,13 +261,13 @@ const BackupContextMenu = ({ backup }: Props) => {
                     setRestorePassword('');
                     setRestoreTotpCode('');
                 }}
-                title={t('server.backups.restore_title')}
+                title={t('ui.server.backups.restore_title')}
             >
                 <FlashMessageRender byKey={'backup:restore'} />
                 <div className='space-y-4'>
                     <div className='space-y-2'>
                         <p className='text-sm font-medium text-zinc-200'>&quot;{backup.name}&quot;</p>
-                        <p className='text-sm text-zinc-400'>{t('server.backups.restore_notice')}</p>
+                        <p className='text-sm text-zinc-400'>{t('ui.server.backups.restore_notice')}</p>
                     </div>
 
                     <div className='p-4 bg-red-500/10 border border-red-500/20 rounded-lg'>
@@ -280,10 +280,10 @@ const BackupContextMenu = ({ backup }: Props) => {
                             />
                             <div className='space-y-1'>
                                 <h4 className='text-sm text-red-200 font-medium'>
-                                    {t('server.backups.restore_destructive_title')}
+                                    {t('ui.server.backups.restore_destructive_title')}
                                 </h4>
                                 <p className='text-xs text-red-300'>
-                                    {t('server.backups.restore_destructive_description')}
+                                    {t('ui.server.backups.restore_destructive_description')}
                                 </p>
                             </div>
                         </div>
@@ -292,13 +292,13 @@ const BackupContextMenu = ({ backup }: Props) => {
                     <div className='space-y-3'>
                         <div>
                             <label htmlFor='restore-password' className='block text-sm font-medium text-zinc-300 mb-1'>
-                                {t('server.backups.password_label')}
+                                {t('ui.server.backups.password_label')}
                             </label>
                             <input
                                 id='restore-password'
                                 type='password'
                                 className='w-full px-4 py-2 rounded-lg outline-hidden bg-[#ffffff17] text-sm border border-zinc-700 focus:border-brand'
-                                placeholder={t('server.backups.password_placeholder')}
+                                placeholder={t('ui.server.backups.password_placeholder')}
                                 value={restorePassword}
                                 onChange={(e) => setRestorePassword(e.target.value)}
                                 disabled={loading}
@@ -308,13 +308,13 @@ const BackupContextMenu = ({ backup }: Props) => {
                         {hasTwoFactor && (
                             <div>
                                 <label htmlFor='restore-totp' className='block text-sm font-medium text-zinc-300 mb-1'>
-                                    {t('server.backups.totp_label')}
+                                    {t('ui.server.backups.totp_label')}
                                 </label>
                                 <input
                                     id='restore-totp'
                                     type='text'
                                     className='w-full px-4 py-2 rounded-lg outline-hidden bg-[#ffffff17] text-sm border border-zinc-700 focus:border-brand'
-                                    placeholder={t('server.backups.totp_placeholder')}
+                                    placeholder={t('ui.server.backups.totp_placeholder')}
                                     maxLength={6}
                                     value={restoreTotpCode}
                                     onChange={(e) => setRestoreTotpCode(e.target.value.replace(/[^0-9]/g, ''))}
@@ -335,7 +335,7 @@ const BackupContextMenu = ({ backup }: Props) => {
                         variant='secondary'
                         disabled={loading}
                     >
-                        {t('common.cancel')}
+                        {t('ui.common.cancel')}
                     </Button>
                     <Button
                         onClick={() => doRestorationAction()}
@@ -344,10 +344,10 @@ const BackupContextMenu = ({ backup }: Props) => {
                     >
                         {loading && <Spinner size='small' />}
                         {loading
-                            ? t('server.backups.restoring')
+                            ? t('ui.server.backups.restoring')
                             : countdown > 0
-                              ? t('server.backups.restore_confirm_countdown', { countdown })
-                              : t('server.backups.restore_confirm')}
+                              ? t('ui.server.backups.restore_confirm_countdown', { countdown })
+                              : t('ui.server.backups.restore_confirm')}
                     </Button>
                 </Dialog.Footer>
             </Dialog>
@@ -358,11 +358,11 @@ const BackupContextMenu = ({ backup }: Props) => {
                     setDeletePassword('');
                     setDeleteTotpCode('');
                 }}
-                title={t('server.backups.delete_title', { name: backup.name })}
+                title={t('ui.server.backups.delete_title', { name: backup.name })}
             >
                 <FlashMessageRender byKey={'backup:delete'} />
                 <div className='space-y-4'>
-                    <p className='text-sm text-zinc-300'>{t('server.backups.delete_description')}</p>
+                    <p className='text-sm text-zinc-300'>{t('ui.server.backups.delete_description')}</p>
 
                     <div className='p-4 bg-red-500/10 border border-red-500/20 rounded-lg'>
                         <div className='flex items-start gap-3'>
@@ -372,7 +372,7 @@ const BackupContextMenu = ({ backup }: Props) => {
                                 viewBox='0 0 24 24'
                                 stroke='currentColor'
                                 role='img'
-                                aria-label={t('common.warning')}
+                                aria-label={t('ui.common.warning')}
                             >
                                 <path
                                     strokeLinecap='round'
@@ -382,8 +382,8 @@ const BackupContextMenu = ({ backup }: Props) => {
                                 />
                             </svg>
                             <div className='text-sm'>
-                                <p className='font-medium text-red-300'>{t('common.warning')}</p>
-                                <p className='text-red-400 mt-1'>{t('server.backups.delete_warning')}</p>
+                                <p className='font-medium text-red-300'>{t('ui.common.warning')}</p>
+                                <p className='text-red-400 mt-1'>{t('ui.server.backups.delete_warning')}</p>
                             </div>
                         </div>
                     </div>
@@ -391,13 +391,13 @@ const BackupContextMenu = ({ backup }: Props) => {
                     <div className='space-y-3'>
                         <div>
                             <label htmlFor='delete-password' className='block text-sm font-medium text-zinc-300 mb-1'>
-                                {t('server.backups.password_label')}
+                                {t('ui.server.backups.password_label')}
                             </label>
                             <input
                                 id='delete-password'
                                 type='password'
                                 className='w-full px-4 py-2 rounded-lg outline-hidden bg-[#ffffff17] text-sm border border-zinc-700 focus:border-brand'
-                                placeholder={t('server.backups.password_placeholder')}
+                                placeholder={t('ui.server.backups.password_placeholder')}
                                 value={deletePassword}
                                 onChange={(e) => setDeletePassword(e.target.value)}
                                 disabled={loading}
@@ -407,13 +407,13 @@ const BackupContextMenu = ({ backup }: Props) => {
                         {hasTwoFactor && (
                             <div>
                                 <label htmlFor='delete-totp' className='block text-sm font-medium text-zinc-300 mb-1'>
-                                    {t('server.backups.totp_label')}
+                                    {t('ui.server.backups.totp_label')}
                                 </label>
                                 <input
                                     id='delete-totp'
                                     type='text'
                                     className='w-full px-4 py-2 rounded-lg outline-hidden bg-[#ffffff17] text-sm border border-zinc-700 focus:border-brand'
-                                    placeholder={t('server.backups.totp_placeholder')}
+                                    placeholder={t('ui.server.backups.totp_placeholder')}
                                     maxLength={6}
                                     value={deleteTotpCode}
                                     onChange={(e) => setDeleteTotpCode(e.target.value.replace(/[^0-9]/g, ''))}
@@ -434,11 +434,11 @@ const BackupContextMenu = ({ backup }: Props) => {
                         }}
                         disabled={loading}
                     >
-                        {t('common.cancel')}
+                        {t('ui.common.cancel')}
                     </Button>
                     <Button variant='attention' onClick={doDeletion} disabled={loading}>
                         {loading && <Spinner size='small' />}
-                        {loading ? t('server.backups.deleting') : t('server.backups.delete_confirm')}
+                        {loading ? t('ui.server.backups.deleting') : t('ui.server.backups.delete_confirm')}
                     </Button>
                 </Dialog.Footer>
             </Dialog>
@@ -461,31 +461,31 @@ const BackupContextMenu = ({ backup }: Props) => {
                         <Can action={'backup.download'}>
                             <DropdownMenuItem onClick={doDownload} className='cursor-pointer'>
                                 <ArrowDownToLine width={22} height={22} className='mr-2' fill='currentColor' />
-                                {t('common.download')}
+                                {t('ui.common.download')}
                             </DropdownMenuItem>
                         </Can>
                         <Can action={'backup.restore'}>
                             <DropdownMenuItem onClick={() => setModal('restore')} className='cursor-pointer'>
                                 <CloudArrowUpIn width={22} height={22} className=' mr-2' fill='currentColor' />
-                                {t('server.backups.restore')}
+                                {t('ui.server.backups.restore')}
                             </DropdownMenuItem>
                         </Can>
                         <Can action={'backup.delete'}>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={() => setModal('rename')} className='cursor-pointer'>
                                 <Pencil width={22} height={22} className=' mr-2' fill='currentColor' />
-                                {t('server.backups.rename')}
+                                {t('ui.server.backups.rename')}
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={onLockToggle} className='cursor-pointer'>
                                 <Shield width={22} height={22} className=' mr-2' fill='currentColor' />
-                                {backup.isLocked ? t('server.backups.unlock') : t('server.backups.lock')}
+                                {backup.isLocked ? t('ui.server.backups.unlock') : t('ui.server.backups.lock')}
                             </DropdownMenuItem>
                             {!backup.isLocked && (
                                 <>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem onClick={() => setModal('delete')} className='cursor-pointer '>
                                         <TrashBin width={22} height={22} className=' mr-2' fill='currentColor' />
-                                        {t('common.delete')}
+                                        {t('ui.common.delete')}
                                     </DropdownMenuItem>
                                 </>
                             )}
@@ -501,7 +501,7 @@ const BackupContextMenu = ({ backup }: Props) => {
                     className='flex items-center gap-2'
                 >
                     <TrashBin width={22} height={22} fill='currentColor' />
-                    <span className='hidden sm:inline'>{t('common.delete')}</span>
+                    <span className='hidden sm:inline'>{t('ui.common.delete')}</span>
                 </Button>
             )}
         </>

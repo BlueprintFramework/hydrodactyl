@@ -1,6 +1,6 @@
 <h1 align="center">Todolist</h1>
 
-<br/>
+<br />
 
 A living roadmap of the features and improvements planned for Hydrodactyl. Checked items reflect the current state of the `main` branch.
 

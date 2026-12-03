@@ -58,7 +58,7 @@ class NestSeeder extends Seeder
         if (is_null($nest)) {
             $this->creationService->handle([
                 'name' => 'Minecraft',
-                'description' => __('command/messages.seeders.nest_minecraft_description'),
+                'description' => __('command.messages.seeders.nest_minecraft_description'),
             ], 'support@pterodactyl.io');
         }
     }
@@ -73,7 +73,7 @@ class NestSeeder extends Seeder
         if (is_null($nest)) {
             $this->creationService->handle([
                 'name' => 'Hytale',
-                'description' => __('command/messages.seeders.nest_hytale_description'),
+                'description' => __('command.messages.seeders.nest_hytale_description'),
             ], 'support@pterodactyl.io');
         }
     }
@@ -88,7 +88,7 @@ class NestSeeder extends Seeder
         if (is_null($nest)) {
             $this->creationService->handle([
                 'name' => 'Source Engine',
-                'description' => __('command/messages.seeders.nest_source_engine_description'),
+                'description' => __('command.messages.seeders.nest_source_engine_description'),
             ], 'support@pterodactyl.io');
         }
     }
@@ -103,7 +103,7 @@ class NestSeeder extends Seeder
         if (is_null($nest)) {
             $this->creationService->handle([
                 'name' => 'Voice Servers',
-                'description' => __('command/messages.seeders.nest_voice_servers_description'),
+                'description' => __('command.messages.seeders.nest_voice_servers_description'),
             ], 'support@pterodactyl.io');
         }
     }
@@ -118,7 +118,7 @@ class NestSeeder extends Seeder
         if (is_null($nest)) {
             $this->creationService->handle([
                 'name' => 'Rust',
-                'description' => __('command/messages.seeders.nest_rust_description'),
+                'description' => __('command.messages.seeders.nest_rust_description'),
             ], 'support@pterodactyl.io');
         }
     }
@@ -133,7 +133,7 @@ class NestSeeder extends Seeder
         if (is_null($nest)) {
             $this->creationService->handle([
                 'name' => 'Vintage Story',
-                'description' => __('command/messages.seeders.nest_vintage_story_description'),
+                'description' => __('command.messages.seeders.nest_vintage_story_description'),
             ], 'support@pterodactyl.io');
         }
     }

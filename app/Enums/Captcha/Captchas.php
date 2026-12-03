@@ -17,7 +17,7 @@ enum Captchas: string
     {
         $result = [];
         foreach (self::cases() as $case) {
-            $result[$case->value] = __("admin/settings.captcha.providers.{$case->value}");
+            $result[$case->value] = __("admin.settings.captcha.providers.{$case->value}");
         }
 
         return $result;

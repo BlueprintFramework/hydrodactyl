@@ -16,11 +16,11 @@ const WipeConfirmationModal = ({ visible, wipeCountdown, shiftPressed, wipeLoadi
 
     return (
         <ConfirmationModal
-            title={t('server.software.wipe.title')}
+            title={t('ui.server.software.wipe.title')}
             buttonText={
                 wipeCountdown > 0
-                    ? t('server.software.wipe.button_countdown', { countdown: wipeCountdown })
-                    : t('server.software.wipe.button')
+                    ? t('ui.server.software.wipe.button_countdown', { countdown: wipeCountdown })
+                    : t('ui.server.software.wipe.button')
             }
             visible={visible}
             onConfirmed={onConfirm}
@@ -37,28 +37,28 @@ const WipeConfirmationModal = ({ visible, wipeCountdown, shiftPressed, wipeLoadi
                         className='w-5 h-5 text-red-400 flex-shrink-0 mt-0.5'
                     />
                     <div>
-                        <h4 className='text-red-400 font-semibold mb-2'>{t('server.software.wipe.danger_title')}</h4>
+                        <h4 className='text-red-400 font-semibold mb-2'>{t('ui.server.software.wipe.danger_title')}</h4>
                         <p className='text-sm text-cream-400'>
-                            {t('server.software.wipe.warning_prefix')}{' '}
-                            <strong>{t('server.software.wipe.warning_no_backup')}</strong>
-                            {t('server.software.wipe.warning_middle')}{' '}
-                            <strong>{t('server.software.wipe.warning_delete_all')}</strong>{' '}
-                            {t('server.software.wipe.warning_suffix')}
+                            {t('ui.server.software.wipe.warning_prefix')}{' '}
+                            <strong>{t('ui.server.software.wipe.warning_no_backup')}</strong>
+                            {t('ui.server.software.wipe.warning_middle')}{' '}
+                            <strong>{t('ui.server.software.wipe.warning_delete_all')}</strong>{' '}
+                            {t('ui.server.software.wipe.warning_suffix')}
                         </p>
                     </div>
                 </div>
                 <div className='text-sm text-cream-400 space-y-2'>
                     <p>
-                        <strong>{t('server.software.wipe.what_will_happen')}</strong>
+                        <strong>{t('ui.server.software.wipe.what_will_happen')}</strong>
                     </p>
                     <ul className='list-disc list-inside space-y-1 ml-4'>
-                        <li>{t('server.software.wipe.item_files_deleted')}</li>
-                        <li>{t('server.software.wipe.item_reinstall')}</li>
-                        <li>{t('server.software.wipe.item_configs_lost')}</li>
-                        <li>{t('server.software.wipe.item_unreversible')}</li>
+                        <li>{t('ui.server.software.wipe.item_files_deleted')}</li>
+                        <li>{t('ui.server.software.wipe.item_reinstall')}</li>
+                        <li>{t('ui.server.software.wipe.item_configs_lost')}</li>
+                        <li>{t('ui.server.software.wipe.item_unreversible')}</li>
                     </ul>
                 </div>
-                <p className='text-sm text-cream-400'>{t('server.software.wipe.confirm_question')}</p>
+                <p className='text-sm text-cream-400'>{t('ui.server.software.wipe.confirm_question')}</p>
             </div>
         </ConfirmationModal>
     );

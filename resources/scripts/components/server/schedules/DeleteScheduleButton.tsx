@@ -43,15 +43,15 @@ const DeleteScheduleButton = ({ scheduleId, onDeleted }: Props) => {
             <Dialog.Confirm
                 open={visible}
                 onClose={() => setVisible(false)}
-                title={t('server.schedules.delete_title')}
-                confirm={t('common.delete')}
+                title={t('ui.server.schedules.delete_title')}
+                confirm={t('ui.common.delete')}
                 onConfirmed={onDelete}
                 loading={isLoading}
             >
-                {t('server.schedules.delete_confirm')}
+                {t('ui.server.schedules.delete_confirm')}
             </Dialog.Confirm>
             <Button variant='destructive' className={'flex-1 sm:flex-none'} onClick={() => setVisible(true)}>
-                {t('common.delete')}
+                {t('ui.common.delete')}
             </Button>
         </>
     );

@@ -37,45 +37,45 @@ class DatabaseSettingsCommand extends Command
      */
     public function handle(): int
     {
-        $this->output->note(__('command/messages.environment.database.localhost_note'));
+        $this->output->note(__('command.messages.environment.database.localhost_note'));
         $this->variables['DB_HOST'] = $this->option('host') ?? $this->ask(
-            __('command/messages.environment.database.ask_host'),
+            __('command.messages.environment.database.ask_host'),
             config('database.connections.mysql.host', '127.0.0.1')
         );
 
         $this->variables['DB_PORT'] = $this->option('port') ?? $this->ask(
-            __('command/messages.environment.database.ask_port'),
+            __('command.messages.environment.database.ask_port'),
             config('database.connections.mysql.port', 3306)
         );
 
         $this->variables['DB_DATABASE'] = $this->option('database') ?? $this->ask(
-            __('command/messages.environment.database.ask_name'),
+            __('command.messages.environment.database.ask_name'),
             config('database.connections.mysql.database', 'panel')
         );
 
-        $this->output->note(__('command/messages.environment.database.root_note'));
+        $this->output->note(__('command.messages.environment.database.root_note'));
         $this->variables['DB_USERNAME'] = $this->option('username') ?? $this->ask(
-            __('command/messages.environment.database.ask_username'),
+            __('command.messages.environment.database.ask_username'),
             config('database.connections.mysql.username', 'pterodactyl')
         );
 
         $askForMySQLPassword = true;
         if (!empty(config('database.connections.mysql.password')) && $this->input->isInteractive()) {
             $this->variables['DB_PASSWORD'] = config('database.connections.mysql.password');
-            $askForMySQLPassword = $this->confirm(__('command/messages.environment.database.ask_change_password'));
+            $askForMySQLPassword = $this->confirm(__('command.messages.environment.database.ask_change_password'));
         }
 
         if ($askForMySQLPassword) {
-            $this->variables['DB_PASSWORD'] = $this->option('password') ?? $this->secret(__('command/messages.environment.database.ask_password'));
+            $this->variables['DB_PASSWORD'] = $this->option('password') ?? $this->secret(__('command.messages.environment.database.ask_password'));
         }
 
         try {
             $this->testMySQLConnection();
         } catch (\PDOException $exception) {
-            $this->output->error(__('command/messages.environment.database.connection_failed', ['error' => $exception->getMessage()]));
-            $this->output->error(__('command/messages.environment.database.not_saved'));
+            $this->output->error(__('command.messages.environment.database.connection_failed', ['error' => $exception->getMessage()]));
+            $this->output->error(__('command.messages.environment.database.not_saved'));
 
-            if ($this->confirm(__('command/messages.environment.database.ask_retry'))) {
+            if ($this->confirm(__('command.messages.environment.database.ask_retry'))) {
                 $this->database->disconnect('_pterodactyl_command_test');
 
                 return $this->handle();

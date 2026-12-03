@@ -32,10 +32,10 @@ const ServerDetailsForm = ({ server, onSaved }: { server: AdminServer; onSaved: 
                 description,
             });
             await onSaved();
-            toast.success(t('admin.servers.details_updated'));
+            toast.success(t('ui.admin.servers.details_updated'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.servers.details_update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.servers.details_update_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -54,36 +54,36 @@ const ServerDetailsForm = ({ server, onSaved }: { server: AdminServer; onSaved: 
             className='flex flex-col gap-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'
         >
             <Field
-                label={t('admin.servers.server_name')}
+                label={t('ui.admin.servers.server_name')}
                 error={errors.name}
-                hint={t('admin.servers.server_name_hint_details')}
+                hint={t('ui.admin.servers.server_name_hint_details')}
             >
                 <Input.Text value={name} onChange={(event) => setName(event.target.value)} />
             </Field>
 
             <Field
-                label={t('admin.servers.external_identifier')}
+                label={t('ui.admin.servers.external_identifier')}
                 error={errors.external_id}
-                hint={t('admin.servers.external_id_hint')}
+                hint={t('ui.admin.servers.external_id_hint')}
             >
                 <Input.Text value={externalId} onChange={(event) => setExternalId(event.target.value)} />
             </Field>
 
-            <Field label={t('admin.servers.server_owner')} hint={t('admin.servers.server_owner_hint_details')}>
+            <Field label={t('ui.admin.servers.server_owner')} hint={t('ui.admin.servers.server_owner_hint_details')}>
                 <OwnerSelect initialLabel={ownerLabel} onChange={setOwnerId} error={errors.owner_id} />
             </Field>
 
             <Field
-                label={t('admin.servers.server_description')}
+                label={t('ui.admin.servers.server_description')}
                 error={errors.description}
-                hint={t('admin.servers.server_description_hint')}
+                hint={t('ui.admin.servers.server_description_hint')}
             >
                 <Input.Text value={description} onChange={(event) => setDescription(event.target.value)} />
             </Field>
 
             <div className='flex justify-end'>
                 <Button type='submit' disabled={submitting}>
-                    {t('admin.servers.update_details')}
+                    {t('ui.admin.servers.update_details')}
                 </Button>
             </div>
         </form>

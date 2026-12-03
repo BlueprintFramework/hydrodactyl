@@ -35,11 +35,11 @@ const CommandMenu = () => {
     const cmdkPowerAction = (action: string) => {
         if (instance) {
             if (action === 'start') {
-                toast.success(t('server.console.power_starting'));
+                toast.success(t('ui.server.console.power_starting'));
             } else if (action === 'restart') {
-                toast.success(t('server.console.power_restarting'));
+                toast.success(t('ui.server.console.power_restarting'));
             } else {
-                toast.success(t('server.console.power_stopping'));
+                toast.success(t('ui.server.console.power_stopping'));
             }
             setOpen(false);
             instance.send('set state', action === 'kill-confirmed' ? 'kill' : action);
@@ -64,100 +64,100 @@ const CommandMenu = () => {
     }, []);
 
     return (
-        <Command.Dialog open={open} onOpenChange={setOpen} label={t('panel.command_menu')}>
+        <Command.Dialog open={open} onOpenChange={setOpen} label={t('ui.panel.command_menu')}>
             <Command.Input />
             <Command.List>
-                <Command.Empty>{t('common.no_results')}</Command.Empty>
+                <Command.Empty>{t('ui.common.no_results')}</Command.Empty>
 
-                <Command.Group heading={t('common.pages')}>
+                <Command.Group heading={t('ui.common.pages')}>
                     <Command.Item onSelect={() => cmdkNavigate('')}>
                         <House fill='currentColor' />
-                        {t('navigation.home')}
+                        {t('ui.navigation.home')}
                     </Command.Item>
                     <Can action={'file.*'} matchAny>
                         <Command.Item onSelect={() => cmdkNavigate('/files')}>
                             <FolderOpen fill='currentColor' />
-                            {t('navigation.files')}
+                            {t('ui.navigation.files')}
                         </Command.Item>
                     </Can>
                     <Can action={'database.*'} matchAny>
                         <Command.Item onSelect={() => cmdkNavigate('/databases')}>
                             <Database fill='currentColor' />
-                            {t('navigation.databases')}
+                            {t('ui.navigation.databases')}
                         </Command.Item>
                     </Can>
                     <Can action={'backup.*'} matchAny>
                         <Command.Item onSelect={() => cmdkNavigate('/backups')}>
                             <CloudArrowUpIn fill='currentColor' />
-                            {t('navigation.backups')}
+                            {t('ui.navigation.backups')}
                         </Command.Item>
                     </Can>
                     <Can action={'allocation.*'} matchAny>
                         <Command.Item onSelect={() => cmdkNavigate('/network')}>
                             <BranchesDown fill='currentColor' />
-                            {t('navigation.networking')}
+                            {t('ui.navigation.networking')}
                         </Command.Item>
                     </Can>
                     <Can action={'user.*'} matchAny>
                         <Command.Item onSelect={() => cmdkNavigate('/users')}>
                             <Persons fill='currentColor' />
-                            {t('navigation.users')}
+                            {t('ui.navigation.users')}
                         </Command.Item>
                     </Can>
                     <Can action={['startup.*']} matchAny>
                         <Command.Item onSelect={() => cmdkNavigate('/startup')}>
                             <Terminal fill='currentColor' />
-                            {t('navigation.startup')}
+                            {t('ui.navigation.startup')}
                         </Command.Item>
                     </Can>
                     <Can action={['schedule.*']} matchAny>
                         <Command.Item onSelect={() => cmdkNavigate('/schedules')}>
                             <ClockArrowRotateLeft fill='currentColor' />
-                            {t('navigation.schedules')}
+                            {t('ui.navigation.schedules')}
                         </Command.Item>
                     </Can>
                     <Can action={['settings.*', 'file.sftp']} matchAny>
                         <Command.Item onSelect={() => cmdkNavigate('/settings')}>
                             <Gear fill='currentColor' />
-                            {t('navigation.settings')}
+                            {t('ui.navigation.settings')}
                         </Command.Item>
                     </Can>
                     <Can action={['activity.*']} matchAny>
                         <Command.Item onSelect={() => cmdkNavigate('/activity')}>
                             <PencilToLine fill='currentColor' />
-                            {t('navigation.activity')}
+                            {t('ui.navigation.activity')}
                         </Command.Item>
                     </Can>
                     <Can action={['mod.download']} matchAny>
                         <Command.Item onSelect={() => cmdkNavigate('/installer')}>
                             <ArrowDownToLine fill='currentColor' />
-                            {t('navigation.installer')}
+                            {t('ui.navigation.installer')}
                         </Command.Item>
                     </Can>
                     <Can action={['software.*']} matchAny>
                         <Command.Item onSelect={() => cmdkNavigate('/shell')}>
                             <Box fill='currentColor' />
-                            {t('navigation.software')}
+                            {t('ui.navigation.software')}
                         </Command.Item>
                     </Can>
                 </Command.Group>
-                <Command.Group heading={t('common.server')}>
+                <Command.Group heading={t('ui.common.server')}>
                     <Can action={'control.start'}>
                         <Command.Item disabled={status !== 'offline'} onSelect={() => cmdkPowerAction('start')}>
                             <Power fill='currentColor' />
-                            {t('server.console.start_server')}
+                            {t('ui.server.console.start_server')}
                         </Command.Item>
                     </Can>
                     <Can action={'control.restart'}>
                         <Command.Item disabled={!status} onSelect={() => cmdkPowerAction('restart')}>
                             <Power fill='currentColor' />
-                            {t('server.console.restart_server')}
+                            {t('ui.server.console.restart_server')}
                         </Command.Item>
                     </Can>
                     <Can action={'control.restart'}>
                         <Command.Item disabled={status === 'offline'} onSelect={() => cmdkPowerAction('stop')}>
                             <Power fill='currentColor' />
-                            {t('server.console.stop_server')}
+                            {t('ui.server.console.stop_server')}
                         </Command.Item>
                     </Can>
                 </Command.Group>

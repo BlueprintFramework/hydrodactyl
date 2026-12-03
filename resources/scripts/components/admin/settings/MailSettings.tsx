@@ -50,10 +50,10 @@ const MailForm = ({ host, port, encryption, username, fromAddress, fromName, onS
             });
             await onSaved();
             setValues({ ...values, password: '' });
-            toast.success(t('admin.settings.saved'));
+            toast.success(t('ui.admin.settings.saved'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.settings.save_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.save_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -68,42 +68,42 @@ const MailForm = ({ host, port, encryption, username, fromAddress, fromName, onS
             className='space-y-4'
         >
             <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.smtp_server')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.smtp_server')}</h2>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-                    <Field label={t('admin.databases.host')} error={errors['mail:mailers:smtp:host']}>
+                    <Field label={t('ui.admin.databases.host')} error={errors['mail:mailers:smtp:host']}>
                         <Input.Text
                             value={values.host}
                             onChange={(e) => setValues({ ...values, host: e.target.value })}
                         />
                     </Field>
-                    <Field label={t('admin.common.port')} error={errors['mail:mailers:smtp:port']}>
+                    <Field label={t('ui.admin.common.port')} error={errors['mail:mailers:smtp:port']}>
                         <Input.Text
                             type='number'
                             value={values.port}
                             onChange={(e) => setValues({ ...values, port: e.target.value })}
                         />
                     </Field>
-                    <Field label={t('admin.settings.encryption')} error={errors['mail:mailers:smtp:encryption']}>
+                    <Field label={t('ui.admin.settings.encryption')} error={errors['mail:mailers:smtp:encryption']}>
                         <Dropdown
                             value={values.encryption}
                             onChange={(value) => setValues({ ...values, encryption: value })}
                             options={[
-                                { value: '', label: t('common.none') },
+                                { value: '', label: t('ui.common.none') },
                                 { value: 'tls', label: 'TLS' },
                                 { value: 'ssl', label: 'SSL' },
                             ]}
                         />
                     </Field>
-                    <Field label={t('admin.common.username')} error={errors['mail:mailers:smtp:username']}>
+                    <Field label={t('ui.admin.common.username')} error={errors['mail:mailers:smtp:username']}>
                         <Input.Text
                             value={values.username}
                             onChange={(e) => setValues({ ...values, username: e.target.value })}
                         />
                     </Field>
                     <Field
-                        label={t('admin.common.password')}
+                        label={t('ui.admin.common.password')}
                         error={errors['mail:mailers:smtp:password']}
-                        hint={t('admin.databases.password_keep_hint')}
+                        hint={t('ui.admin.databases.password_keep_hint')}
                     >
                         <Input.Text
                             type='password'
@@ -116,16 +116,16 @@ const MailForm = ({ host, port, encryption, username, fromAddress, fromName, onS
             </div>
 
             <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.sender')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.sender')}</h2>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-                    <Field label={t('admin.settings.from_address')} error={errors['mail:from:address']}>
+                    <Field label={t('ui.admin.settings.from_address')} error={errors['mail:from:address']}>
                         <Input.Text
                             type='email'
                             value={values.fromAddress}
                             onChange={(e) => setValues({ ...values, fromAddress: e.target.value })}
                         />
                     </Field>
-                    <Field label={t('admin.settings.from_name')} error={errors['mail:from:name']}>
+                    <Field label={t('ui.admin.settings.from_name')} error={errors['mail:from:name']}>
                         <Input.Text
                             value={values.fromName}
                             onChange={(e) => setValues({ ...values, fromName: e.target.value })}
@@ -136,7 +136,7 @@ const MailForm = ({ host, port, encryption, username, fromAddress, fromName, onS
 
             <div className='flex justify-end'>
                 <Button type='submit' disabled={submitting}>
-                    {t('common.save')}
+                    {t('ui.common.save')}
                 </Button>
             </div>
         </form>
@@ -158,7 +158,7 @@ const MailSettings = () => {
     if (!data.mail.enabled) {
         return (
             <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-4 text-sm text-cream-400/70'>
-                {t('admin.settings.smtp_only')}
+                {t('ui.admin.settings.smtp_only')}
             </div>
         );
     }

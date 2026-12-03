@@ -43,34 +43,34 @@ const ReviewChanges = ({
 
     return (
         <div className='space-y-6'>
-            <SoftwareCard title={t('server.software.review.title')}>
+            <SoftwareCard title={t('ui.server.software.review.title')}>
                 {selectedEgg && eggPreview && (
                     <div className='space-y-6'>
                         <div className='p-4 bg-mocha-400/60 border border-mocha-300/60 rounded-lg'>
                             <h3 className='text-lg font-semibold text-cream-100 mb-4'>
-                                {t('server.software.review.change_summary')}
+                                {t('ui.server.software.review.change_summary')}
                             </h3>
                             <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm'>
                                 <div>
-                                    <span className='text-cream-400/70'>{t('server.software.review.from')}</span>
+                                    <span className='text-cream-400/70'>{t('ui.server.software.review.from')}</span>
                                     <div className='text-cream-100 font-medium'>
-                                        {currentEggName || t('server.software.review.no_software')}
+                                        {currentEggName || t('ui.server.software.review.no_software')}
                                     </div>
                                 </div>
                                 <div>
-                                    <span className='text-cream-400/70'>{t('server.software.review.to')}</span>
+                                    <span className='text-cream-400/70'>{t('ui.server.software.review.to')}</span>
                                     <div className='text-brand font-medium'>{selectedEgg.attributes.name}</div>
                                 </div>
                                 <div>
-                                    <span className='text-cream-400/70'>{t('server.software.review.category')}</span>
+                                    <span className='text-cream-400/70'>{t('ui.server.software.review.category')}</span>
                                     <div className='text-cream-100 font-medium'>{selectedNest?.attributes.name}</div>
                                 </div>
                                 <div>
                                     <span className='text-cream-400/70'>
-                                        {t('server.software.review.docker_image')}
+                                        {t('ui.server.software.review.docker_image')}
                                     </span>
                                     <div className='text-cream-100 font-medium'>
-                                        {selectedDockerImage || t('server.software.review.default')}
+                                        {selectedDockerImage || t('ui.server.software.review.default')}
                                     </div>
                                 </div>
                             </div>
@@ -78,12 +78,12 @@ const ReviewChanges = ({
 
                         <div className='p-4 bg-mocha-400/60 border border-mocha-300/60 rounded-lg'>
                             <h3 className='text-lg font-semibold text-cream-100 mb-4'>
-                                {t('server.software.review.startup_configuration')}
+                                {t('ui.server.software.review.startup_configuration')}
                             </h3>
                             <div className='space-y-3'>
                                 <div>
                                     <span className='text-cream-400/70 text-sm'>
-                                        {t('server.software.review.startup_command')}
+                                        {t('ui.server.software.review.startup_command')}
                                     </span>
                                     <div className='mt-1 p-3 bg-mocha-600 border border-mocha-400 rounded-lg font-mono text-sm text-cream-100 whitespace-pre-wrap'>
                                         {customStartup || eggPreview.egg.startup}
@@ -91,10 +91,10 @@ const ReviewChanges = ({
                                 </div>
                                 <div>
                                     <span className='text-cream-400/70 text-sm'>
-                                        {t('server.software.review.docker_image')}
+                                        {t('ui.server.software.review.docker_image')}
                                     </span>
                                     <div className='mt-1 p-3 bg-mocha-600 border border-mocha-400 rounded-lg text-sm text-cream-100'>
-                                        {selectedDockerImage || t('server.software.review.default_image')}
+                                        {selectedDockerImage || t('ui.server.software.review.default_image')}
                                     </div>
                                 </div>
                             </div>
@@ -103,7 +103,7 @@ const ReviewChanges = ({
                         {eggPreview.variables.length > 0 && (
                             <div className='p-4 bg-mocha-400/60 border border-mocha-300/60 rounded-lg'>
                                 <h3 className='text-lg font-semibold text-cream-100 mb-4'>
-                                    {t('server.software.review.variable_configuration')}
+                                    {t('ui.server.software.review.variable_configuration')}
                                 </h3>
                                 <div className='space-y-2'>
                                     {eggPreview.variables.map((variable) => (
@@ -120,7 +120,7 @@ const ReviewChanges = ({
                                             <div className='text-brand font-mono text-sm'>
                                                 {pendingVariables[variable.env_variable] ||
                                                     variable.default_value ||
-                                                    t('server.software.review.not_set')}
+                                                    t('ui.server.software.review.not_set')}
                                             </div>
                                         </div>
                                     ))}
@@ -130,19 +130,21 @@ const ReviewChanges = ({
 
                         <div className='p-4 bg-mocha-400/60 border border-mocha-300/60 rounded-lg'>
                             <h3 className='text-lg font-semibold text-cream-100 mb-4'>
-                                {t('server.software.review.safety_options')}
+                                {t('ui.server.software.review.safety_options')}
                             </h3>
                             <div className='space-y-2'>
                                 <div className='flex justify-between items-center py-2 px-3 bg-mocha-600/70 rounded-lg'>
-                                    <span className='text-cream-100'>{t('server.software.review.create_backup')}</span>
+                                    <span className='text-cream-100'>
+                                        {t('ui.server.software.review.create_backup')}
+                                    </span>
                                     <span className={shouldBackup ? 'text-green-400' : 'text-cream-400/70'}>
-                                        {shouldBackup ? t('common.yes') : t('common.no')}
+                                        {shouldBackup ? t('ui.common.yes') : t('ui.common.no')}
                                     </span>
                                 </div>
                                 <div className='flex justify-between items-center py-2 px-3 bg-mocha-600/70 rounded-lg'>
-                                    <span className='text-cream-100'>{t('server.software.review.wipe_files')}</span>
+                                    <span className='text-cream-100'>{t('ui.server.software.review.wipe_files')}</span>
                                     <span className={shouldWipe ? 'text-amber-400' : 'text-cream-400/70'}>
-                                        {shouldWipe ? t('common.yes') : t('common.no')}
+                                        {shouldWipe ? t('ui.common.yes') : t('ui.common.no')}
                                     </span>
                                 </div>
                             </div>
@@ -175,8 +177,8 @@ const ReviewChanges = ({
                                                     }`}
                                                 >
                                                     {warning.type === 'subdomain_incompatible'
-                                                        ? t('server.software.review.subdomain_deleted')
-                                                        : t('common.warning')}
+                                                        ? t('ui.server.software.review.subdomain_deleted')
+                                                        : t('ui.common.warning')}
                                                 </h4>
                                                 <p className='text-sm text-cream-400'>{warning.message}</p>
                                             </div>
@@ -196,15 +198,15 @@ const ReviewChanges = ({
                                 />
                                 <div>
                                     <h4 className='text-amber-400 font-semibold mb-2'>
-                                        {t('server.software.review.warning_title')}
+                                        {t('ui.server.software.review.warning_title')}
                                     </h4>
                                     <ul className='text-sm text-cream-400'>
-                                        <li>• {t('server.software.review.warning_stop_reinstall')}</li>
-                                        <li>• {t('server.software.review.warning_minutes')}</li>
-                                        <li>• {t('server.software.review.warning_files')}</li>
+                                        <li>• {t('ui.server.software.review.warning_stop_reinstall')}</li>
+                                        <li>• {t('ui.server.software.review.warning_minutes')}</li>
+                                        <li>• {t('ui.server.software.review.warning_files')}</li>
                                     </ul>
                                     <span className='text-sm font-bold mt-4'>
-                                        {t('server.software.review.warning_backup_notice')}
+                                        {t('ui.server.software.review.warning_backup_notice')}
                                     </span>
                                 </div>
                             </div>
@@ -216,11 +218,11 @@ const ReviewChanges = ({
 
                 <div className='flex flex-col sm:flex-row justify-center gap-3 pt-4'>
                     <Button variant='secondary' onClick={onBack} className='w-full sm:w-auto'>
-                        {t('server.software.review.back_to_configure')}
+                        {t('ui.server.software.review.back_to_configure')}
                     </Button>
                     <Button onClick={onApply} disabled={isLoading || !canApply} className='w-full sm:w-auto'>
                         {isLoading && <Spinner size='small' />}
-                        {t('server.software.review.apply_changes')}
+                        {t('ui.server.software.review.apply_changes')}
                     </Button>
                 </div>
             </SoftwareCard>

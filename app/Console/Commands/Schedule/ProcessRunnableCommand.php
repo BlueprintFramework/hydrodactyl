@@ -33,7 +33,7 @@ class ProcessRunnableCommand extends Command
             ->get();
 
         if ($schedules->count() < 1) {
-            $this->line(__('command/messages.schedule.no_tasks'));
+            $this->line(__('command.messages.schedule.no_tasks'));
 
             return 0;
         }
@@ -67,7 +67,7 @@ class ProcessRunnableCommand extends Command
         try {
             $this->getLaravel()->make(ProcessScheduleService::class)->handle($schedule);
 
-            $this->line(__('command/messages.schedule.output_line', [
+            $this->line(__('command.messages.schedule.output_line', [
                 'schedule' => $schedule->name,
                 'hash' => $schedule->hashid,
             ]));

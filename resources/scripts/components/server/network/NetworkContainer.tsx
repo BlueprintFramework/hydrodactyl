@@ -80,7 +80,7 @@ const NetworkContainer = () => {
     };
 
     return (
-        <ServerContentBlock title={t('navigation.network')} className='p-0!'>
+        <ServerContentBlock title={t('ui.navigation.network')} className='p-0!'>
             <ServerHeader />
             <FlashMessageRender byKey={'server:network'} />
 
@@ -93,7 +93,7 @@ const NetworkContainer = () => {
                                     {(allocationLimit === null || data.length < allocationLimit) && (
                                         <Button variant='secondary' className='gap-2' onClick={onCreateAllocation}>
                                             <Plus width={22} height={22} className='w-4 h-4' fill='currentColor' />
-                                            {t('server.network.new_allocation')}
+                                            {t('ui.server.network.new_allocation')}
                                         </Button>
                                     )}
                                     {subdomainSupported && (
@@ -102,17 +102,17 @@ const NetworkContainer = () => {
                                             className='gap-2'
                                             onClick={() => setShowSubdomainModal(true)}
                                         >
-                                            {t('server.network.subdomains')}
+                                            {t('ui.server.network.subdomains')}
                                         </Button>
                                     )}
                                     <span
                                         className={`text-sm ${allocationLimit === 0 ? 'text-red-400' : 'text-zinc-300'} gap-0.5`}
                                     >
                                         {allocationLimit === null
-                                            ? t('server.network.allocations_count', { count: data.length })
+                                            ? t('ui.server.network.allocations_count', { count: data.length })
                                             : allocationLimit === 0
-                                              ? t('server.network.allocations_disabled')
-                                              : t('server.network.allocations_of_limit', {
+                                              ? t('ui.server.network.allocations_disabled')
+                                              : t('ui.server.network.allocations_of_limit', {
                                                     count: data.length,
                                                     limit: allocationLimit ?? 0,
                                                 })}
@@ -126,7 +126,7 @@ const NetworkContainer = () => {
                         <div className='flex items-center justify-center py-12'>
                             <div className='flex flex-col items-center gap-3'>
                                 <div className='animate-spin rounded-full h-6 w-6 border-b-2 border-brand'></div>
-                                <p className='text-sm text-neutral-400'>{t('server.network.loading')}</p>
+                                <p className='text-sm text-neutral-400'>{t('ui.server.network.loading')}</p>
                             </div>
                         </div>
                     ) : data.length > 0 ? (
@@ -155,13 +155,13 @@ const NetworkContainer = () => {
                                 </div>
                                 <h4 className='text-lg font-medium text-zinc-200 mb-2'>
                                     {allocationLimit === 0
-                                        ? t('server.network.unavailable_title')
-                                        : t('server.network.empty_title')}
+                                        ? t('ui.server.network.unavailable_title')
+                                        : t('ui.server.network.empty_title')}
                                 </h4>
                                 <p className='text-sm text-zinc-400 max-w-sm text-center'>
                                     {allocationLimit === 0
-                                        ? t('server.network.unavailable_description')
-                                        : t('server.network.empty_description')}
+                                        ? t('ui.server.network.unavailable_description')
+                                        : t('ui.server.network.empty_description')}
                                 </p>
                             </div>
                         </div>
@@ -172,7 +172,7 @@ const NetworkContainer = () => {
                 <Dialog
                     open={showSubdomainModal}
                     onClose={() => setShowSubdomainModal(false)}
-                    title={t('server.network.subdomain_management')}
+                    title={t('ui.server.network.subdomain_management')}
                 >
                     <SubdomainManagement />
                 </Dialog>

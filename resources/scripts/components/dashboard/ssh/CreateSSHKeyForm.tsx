@@ -55,8 +55,8 @@ const CreateSSHKeyForm = () => {
                     onSubmit={submit}
                     initialValues={{ name: '', publicKey: '' }}
                     validationSchema={object().shape({
-                        name: string().required(t('account.ssh.name_required')),
-                        publicKey: string().required(t('account.ssh.public_key_required')),
+                        name: string().required(t('ui.account.ssh.name_required')),
+                        publicKey: string().required(t('ui.account.ssh.public_key_required')),
                     })}
                 >
                     {({ isSubmitting }) => (
@@ -66,18 +66,18 @@ const CreateSSHKeyForm = () => {
 
                             {/* SSH Key Name Field */}
                             <FormikFieldWrapper
-                                label={t('account.ssh.name_label')}
+                                label={t('ui.account.ssh.name_label')}
                                 name='name'
-                                description={t('account.ssh.name_helper')}
+                                description={t('ui.account.ssh.name_helper')}
                             >
                                 <Field name='name' as={Input} className='w-full' />
                             </FormikFieldWrapper>
 
                             {/* Public Key Field */}
                             <FormikFieldWrapper
-                                label={t('account.ssh.public_key_label')}
+                                label={t('ui.account.ssh.public_key_label')}
                                 name='publicKey'
-                                description={t('account.ssh.public_key_helper')}
+                                description={t('ui.account.ssh.public_key_helper')}
                             >
                                 <Field name='publicKey' as={Input} className='w-full' />
                             </FormikFieldWrapper>
@@ -85,7 +85,7 @@ const CreateSSHKeyForm = () => {
                             {/* Submit Button below form fields */}
                             <div className='flex justify-end mt-6'>
                                 <Button type='submit' disabled={isSubmitting}>
-                                    {isSubmitting ? t('account.ssh.creating') : t('account.ssh.create')}
+                                    {isSubmitting ? t('ui.account.ssh.creating') : t('ui.account.ssh.create')}
                                 </Button>
                             </div>
                         </Form>

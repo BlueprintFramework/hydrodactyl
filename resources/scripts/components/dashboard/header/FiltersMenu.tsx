@@ -63,14 +63,14 @@ const FiltersMenu = ({
                 ref={buttonRef}
                 size='sm'
                 variant='secondary'
-                aria-label={t('dashboard.filters.open')}
+                aria-label={t('ui.dashboard.filters.open')}
                 aria-expanded={open}
                 onClick={toggle}
                 className='h-11 sm:h-8 px-2 sm:px-3 gap-1 rounded-full hover:cursor-pointer'
             >
                 <div className='flex flex-row items-center gap-1.5'>
                     <HugeiconsIcon size={16} strokeWidth={2} icon={FilterIcon} className='size-4' />
-                    <span className='hidden sm:inline'>{t('dashboard.filters.title')}</span>
+                    <span className='hidden sm:inline'>{t('ui.dashboard.filters.title')}</span>
                 </div>
             </Button>
             {open &&

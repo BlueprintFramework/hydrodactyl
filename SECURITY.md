@@ -11,10 +11,10 @@ We will make every effort to acknowledge and respond to reports as soon as possi
 
 When reporting a vulnerability, please include as much relevant information as possible, such as:
 
-* A description of the vulnerability and its potential impact.
-* Steps to reproduce the issue.
-* The affected Hydrodactyl version(s).
-* Any relevant logs, screenshots, or proof-of-concept information.
+- A description of the vulnerability and its potential impact.
+- Steps to reproduce the issue.
+- The affected Hydrodactyl version(s).
+- Any relevant logs, screenshots, or proof-of-concept information.
 
 ## Disclosure Process
 

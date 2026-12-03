@@ -29,11 +29,13 @@ function LoginCheckpointForm() {
     const [isMissingDevice, setIsMissingDevice] = useState(false);
     const { t } = useTranslation();
 
-    const fieldTitle = isMissingDevice ? t('auth.two_factor.recovery_code') : t('auth.two_factor.authentication_code');
+    const fieldTitle = isMissingDevice
+        ? t('ui.auth.two_factor.recovery_code')
+        : t('ui.auth.two_factor.authentication_code');
 
     return (
         <LoginFormContainer className={`w-full flex flex-col`}>
-            <h2 className='text-xl font-extrabold mb-2'>{t('auth.two_factor.title')}</h2>
+            <h2 className='text-xl font-extrabold mb-2'>{t('ui.auth.two_factor.title')}</h2>
 
             <div className={`mt-6`}>
                 <Field
@@ -42,8 +44,8 @@ function LoginCheckpointForm() {
                     placeholder='000000'
                     description={
                         isMissingDevice
-                            ? t('auth.two_factor.recovery_code_description')
-                            : t('auth.two_factor.authentication_code_description')
+                            ? t('ui.auth.two_factor.recovery_code_description')
+                            : t('ui.auth.two_factor.authentication_code_description')
                     }
                     type={'text'}
                     autoComplete={'one-time-code'}
@@ -59,7 +61,7 @@ function LoginCheckpointForm() {
                     disabled={isSubmitting}
                     isLoading={isSubmitting}
                 >
-                    {t('auth.login.sign_in')}
+                    {t('ui.auth.login.sign_in')}
                 </Button>
                 <button
                     type='button'
@@ -72,13 +74,13 @@ function LoginCheckpointForm() {
                         'block text-center w-full sm:w-auto py-2.5 px-4 text-xs font-medium tracking-wide uppercase text-primary hover:text-secondary transition-colors duration-200 border border-overlay/20 rounded-full hover:bg-overlay/10 focus:outline-none focus:ring-2 focus:ring-hydro-400'
                     }
                 >
-                    {!isMissingDevice ? t('auth.two_factor.lost_device') : t('auth.two_factor.have_device')}
+                    {!isMissingDevice ? t('ui.auth.two_factor.lost_device') : t('ui.auth.two_factor.have_device')}
                 </button>
             </div>
             <div
                 className={`text-right w-full rounded-b-lg border-0 ring-0 outline-hidden font-bold text-sm py-2 hover:cursor-pointer `}
             >
-                <SecondaryLink to='/auth/login'>{t('auth.two_factor.return_to_login')}</SecondaryLink>
+                <SecondaryLink to='/auth/login'>{t('ui.auth.two_factor.return_to_login')}</SecondaryLink>
             </div>
         </LoginFormContainer>
     );

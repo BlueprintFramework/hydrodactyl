@@ -45,8 +45,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: [8.4, 8.5]
-        db: [mysql, mariadb, pgsql]
+        php: [ 8.4, 8.5 ]
+        db: [ mysql, mariadb, pgsql ]
 
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -172,8 +172,8 @@ jobs:
 
   build-dev:
     if: github.event_name == 'push'
-    needs: [frontend, tests, translations]
-    runs-on:  blacksmith-2vcpu-ubuntu-2404
+    needs: [ frontend, tests, translations ]
+    runs-on: blacksmith-2vcpu-ubuntu-2404
 
     steps:
       - uses: actions/checkout@v4

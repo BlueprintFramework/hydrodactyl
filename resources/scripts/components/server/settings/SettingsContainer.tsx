@@ -53,7 +53,7 @@ const SettingsContainer = () => {
 
     const submit = ({ name, description }: Values) => {
         clearFlashes('settings');
-        toast(t('server.settings.rename.updating'));
+        toast(t('ui.server.settings.rename.updating'));
         if (!server) return;
         renameServer(server.uuid, name, description)
             .then(() => setServer({ ...server, name, description }))
@@ -61,7 +61,7 @@ const SettingsContainer = () => {
                 console.error(error);
                 addError({ key: 'settings', message: httpErrorToHuman(error) });
             })
-            .then(() => toast.success(t('server.settings.rename.updated')));
+            .then(() => toast.success(t('ui.server.settings.rename.updated')));
     };
 
     const reinstall = () => {
@@ -72,7 +72,7 @@ const SettingsContainer = () => {
                 addFlash({
                     key: 'settings',
                     type: 'success',
-                    message: t('server.settings.reinstall.started'),
+                    message: t('ui.server.settings.reinstall.started'),
                 });
             })
             .catch((error) => {
@@ -90,25 +90,25 @@ const SettingsContainer = () => {
     }, [clearFlashes]);
 
     return (
-        <ServerContentBlock title={t('server.settings.title')} className='p-0!'>
+        <ServerContentBlock title={t('ui.server.settings.title')} className='p-0!'>
             <ServerHeader />
             <Dialog.Confirm
                 open={modalVisible}
-                title={t('server.settings.reinstall.confirm_title')}
-                confirm={t('server.settings.reinstall.confirm')}
+                title={t('ui.server.settings.reinstall.confirm_title')}
+                confirm={t('ui.server.settings.reinstall.confirm')}
                 onClose={() => setModalVisible(false)}
                 onConfirmed={reinstall}
                 loading={loading}
             >
-                {t('server.settings.reinstall.confirm_description')}
+                {t('ui.server.settings.reinstall.confirm_description')}
             </Dialog.Confirm>
 
             <div className='mx-auto flex w-full max-w-4xl flex-col px-4 py-8 sm:px-14 sm:py-14'>
                 <div className='mb-10'>
                     <h1 className='text-2xl font-semibold tracking-tight text-cream-100'>
-                        {t('server.settings.title')}
+                        {t('ui.server.settings.title')}
                     </h1>
-                    <p className='mt-2 max-w-sm text-sm text-cream-400/70'>{t('server.settings.description')}</p>
+                    <p className='mt-2 max-w-sm text-sm text-cream-400/70'>{t('ui.server.settings.description')}</p>
                 </div>
                 <FlashMessageRender byKey={'settings'} />
 
@@ -128,28 +128,30 @@ const SettingsContainer = () => {
                             <div>
                                 <h2 className='flex items-center gap-2 text-sm font-medium text-cream-200'>
                                     <Gear width={16} height={16} className='text-cream-400/70' />
-                                    {t('server.settings.rename.title')}
+                                    {t('ui.server.settings.rename.title')}
                                 </h2>
-                                <p className='mt-1 text-sm text-cream-400/70'>{t('server.settings.rename.subtitle')}</p>
+                                <p className='mt-1 text-sm text-cream-400/70'>
+                                    {t('ui.server.settings.rename.subtitle')}
+                                </p>
                             </div>
                             <div className='flex flex-col gap-4'>
                                 <div className='flex max-w-lg flex-col gap-4'>
                                     <Field
                                         id={'name'}
                                         name={'name'}
-                                        label={t('server.settings.rename.name_label')}
+                                        label={t('ui.server.settings.rename.name_label')}
                                         type={'text'}
                                     />
                                     <Field
                                         id={'description'}
                                         name={'description'}
-                                        label={t('server.settings.rename.description_label')}
+                                        label={t('ui.server.settings.rename.description_label')}
                                         type={'text'}
                                     />
                                 </div>
                                 <div>
                                     <Button variant='secondary' type='submit'>
-                                        {t('common.save')}
+                                        {t('ui.common.save')}
                                     </Button>
                                 </div>
                             </div>
@@ -162,9 +164,9 @@ const SettingsContainer = () => {
                         <div>
                             <h2 className='flex items-center gap-2 text-sm font-medium text-cream-200'>
                                 <Bell width={16} height={16} className='text-cream-400/70' />
-                                {t('server.settings.webhook.title')}
+                                {t('ui.server.settings.webhook.title')}
                             </h2>
-                            <p className='mt-1 text-sm text-cream-400/70'>{t('server.settings.webhook.subtitle')}</p>
+                            <p className='mt-1 text-sm text-cream-400/70'>{t('ui.server.settings.webhook.subtitle')}</p>
                         </div>
                         <EditWebhookBox allowedWebhookTypes={allowedWebhookTypes || {}} />
                     </section>
@@ -174,9 +176,9 @@ const SettingsContainer = () => {
                     <div>
                         <h2 className='flex items-center gap-2 text-sm font-medium text-cream-200'>
                             <FolderArrowUpIn width={16} height={16} className='text-cream-400/70' />
-                            {t('server.settings.sftp_details')}
+                            {t('ui.server.settings.sftp_details')}
                         </h2>
-                        <p className='mt-1 text-sm text-cream-400/70'>{t('server.settings.details_description')}</p>
+                        <p className='mt-1 text-sm text-cream-400/70'>{t('ui.server.settings.details_description')}</p>
                     </div>
                     <div className='flex flex-col gap-4'>
                         <div className='max-w-lg'>
@@ -184,7 +186,7 @@ const SettingsContainer = () => {
                                 <div className={rowClass}>
                                     <span className='flex items-center gap-2 text-xs text-cream-400/50'>
                                         <FolderArrowUpIn width={14} height={14} />
-                                        {t('server.settings.sftp_address')}
+                                        {t('ui.server.settings.sftp_address')}
                                     </span>
                                     <CopyOnClick text={sftpAddress}>
                                         <span className='cursor-pointer truncate font-mono text-sm text-cream-200 hover:text-cream-50'>
@@ -195,7 +197,7 @@ const SettingsContainer = () => {
                                 <div className={rowClass}>
                                     <span className='flex items-center gap-2 text-xs text-cream-400/50'>
                                         <FolderArrowUpIn width={14} height={14} />
-                                        {t('server.settings.sftp_username')}
+                                        {t('ui.server.settings.sftp_username')}
                                     </span>
                                     <CopyOnClick text={sftpUsername}>
                                         <span className='cursor-pointer truncate font-mono text-sm text-cream-200 hover:text-cream-50'>
@@ -207,7 +209,7 @@ const SettingsContainer = () => {
                             <div className={rowClass}>
                                 <span className='flex items-center gap-2 text-xs text-cream-400/50'>
                                     <Bug width={14} height={14} />
-                                    {t('server.settings.node')}
+                                    {t('ui.server.settings.node')}
                                 </span>
                                 <CopyOnClick text={node}>
                                     <span className='cursor-pointer truncate font-mono text-sm text-cream-200 hover:text-cream-50'>
@@ -218,7 +220,7 @@ const SettingsContainer = () => {
                             <div className={rowClass}>
                                 <span className='flex items-center gap-2 text-xs text-cream-400/50'>
                                     <Bug width={14} height={14} />
-                                    {t('server.settings.server_id')}
+                                    {t('ui.server.settings.server_id')}
                                 </span>
                                 <CopyOnClick text={uuid}>
                                     <span className='cursor-pointer truncate font-mono text-sm text-cream-200 hover:text-cream-50'>
@@ -230,7 +232,7 @@ const SettingsContainer = () => {
                         <Can action={'file.sftp'}>
                             <div>
                                 <a href={`sftp://${sftpUsername}@${ip(sftp.ip)}:${sftp.port}`}>
-                                    <Button variant='secondary'>{t('server.settings.launch_sftp')}</Button>
+                                    <Button variant='secondary'>{t('ui.server.settings.launch_sftp')}</Button>
                                 </a>
                             </div>
                         </Can>
@@ -242,15 +244,15 @@ const SettingsContainer = () => {
                         <div>
                             <h2 className='flex items-center gap-2 text-sm font-medium text-cream-200'>
                                 <ArrowsRotateRight width={16} height={16} className='text-cream-400/70' />
-                                {t('server.settings.reinstall.title')}
+                                {t('ui.server.settings.reinstall.title')}
                             </h2>
                             <p className='mt-1 text-sm text-cream-400/70'>
-                                {t('server.settings.reinstall.description')}
+                                {t('ui.server.settings.reinstall.description')}
                             </p>
                         </div>
                         <div className='content-center'>
                             <Button variant='attention' onClick={() => setModalVisible(true)} disabled={loading}>
-                                {t('server.settings.reinstall.title')}
+                                {t('ui.server.settings.reinstall.title')}
                             </Button>
                         </div>
                     </section>

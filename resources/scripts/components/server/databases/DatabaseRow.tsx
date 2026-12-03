@@ -58,7 +58,7 @@ const DatabaseRow = ({ database }: Props) => {
                     </div>
                     <CopyOnClick text={`${database.username}@${database.connectionString}`}>
                         <p className='text-xs text-zinc-400 font-mono truncate'>
-                            {t('server.databases.connection_info', {
+                            {t('ui.server.databases.connection_info', {
                                 username: database.username,
                                 connection_string: database.connectionString,
                                 host: database.allowConnectionsFrom,
@@ -73,7 +73,7 @@ const DatabaseRow = ({ database }: Props) => {
                         size='sm'
                         className='p-2 h-10'
                         onClick={() => setConnectionVisible(true)}
-                        title={t('server.databases.connection_details')}
+                        title={t('ui.server.databases.connection_details')}
                     >
                         <Eye width={22} height={22} fill='currentColor' />
                     </Button>
@@ -83,7 +83,7 @@ const DatabaseRow = ({ database }: Props) => {
                             size='sm'
                             className='p-2 h-10'
                             onClick={() => setVisible(true)}
-                            title={t('server.databases.delete_database')}
+                            title={t('ui.server.databases.delete_database')}
                         >
                             <TrashBin width={22} height={22} fill='currentColor' />
                         </Button>

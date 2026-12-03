@@ -37,10 +37,10 @@ const NodeSettingsContainer = () => {
         try {
             await updateNode(node.id, { ...values, reset_secret: resetSecret });
             setResetSecret(false);
-            toast.success(t('admin.nodes.updated'));
+            toast.success(t('ui.admin.nodes.updated'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.nodes.update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nodes.update_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -51,10 +51,10 @@ const NodeSettingsContainer = () => {
 
         try {
             await deleteNode(node.id);
-            toast.success(t('admin.nodes.deleted'));
+            toast.success(t('ui.admin.nodes.deleted'));
             navigate('/nodes');
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.nodes.delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nodes.delete_failed')));
             setDeleting(false);
             setConfirmDelete(false);
         }
@@ -87,7 +87,7 @@ const NodeSettingsContainer = () => {
                     backupDisk: node.backupDisk,
                     bucket: node.bucket ? String(node.bucket) : '',
                 }}
-                submitLabel={t('admin.nodes.save_changes')}
+                submitLabel={t('ui.admin.nodes.save_changes')}
                 submitting={submitting}
                 errors={errors}
                 onSubmit={submit}
@@ -98,27 +98,27 @@ const NodeSettingsContainer = () => {
             />
 
             <div className='rounded-xl border border-brand-400/40 bg-brand-400/5 p-4'>
-                <h2 className='text-sm font-semibold text-brand-400'>{t('admin.nodes.delete')}</h2>
-                <p className='mt-1 text-sm text-cream-400/70'>{t('admin.nodes.delete_description')}</p>
+                <h2 className='text-sm font-semibold text-brand-400'>{t('ui.admin.nodes.delete')}</h2>
+                <p className='mt-1 text-sm text-cream-400/70'>{t('ui.admin.nodes.delete_description')}</p>
                 <Button
                     variant='attention'
                     className='mt-3'
                     disabled={node.servers_count > 0}
                     onClick={() => setConfirmDelete(true)}
                 >
-                    {t('admin.nodes.delete')}
+                    {t('ui.admin.nodes.delete')}
                 </Button>
             </div>
 
             <Dialog.Confirm
                 open={confirmDelete}
-                title={t('admin.nodes.delete')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.nodes.delete')}
+                confirm={t('ui.common.delete')}
                 onClose={() => setConfirmDelete(false)}
                 onConfirmed={remove}
                 loading={deleting}
             >
-                {t('admin.nodes.delete_confirm')}
+                {t('ui.admin.nodes.delete_confirm')}
             </Dialog.Confirm>
         </div>
     );

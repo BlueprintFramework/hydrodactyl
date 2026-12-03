@@ -45,14 +45,14 @@ export default function Captcha({
 
     const handleError = useCallback(
         (err: unknown) => {
-            setError(t('auth.captcha.verification_failed'));
+            setError(t('ui.auth.captcha.verification_failed'));
             onErrorRef.current?.(err);
         },
         [t],
     );
 
     const handleExpired = useCallback(() => {
-        setError(t('auth.captcha.expired'));
+        setError(t('ui.auth.captcha.expired'));
         onExpiredRef.current?.();
     }, [t]);
 
@@ -88,7 +88,7 @@ export default function Captcha({
                 }
             } catch (_err) {
                 if (mounted) {
-                    setError(t('auth.captcha.load_failed'));
+                    setError(t('ui.auth.captcha.load_failed'));
                 }
             } finally {
                 if (mounted) {
@@ -115,11 +115,11 @@ export default function Captcha({
         };
 
         const handleError = (_event: CustomEvent) => {
-            setError(t('auth.captcha.verification_failed'));
+            setError(t('ui.auth.captcha.verification_failed'));
         };
 
         const handleExpired = (_event: CustomEvent) => {
-            setError(t('auth.captcha.expired'));
+            setError(t('ui.auth.captcha.expired'));
         };
 
         window.addEventListener('captcha:success', handleSuccess as EventListener);
@@ -141,7 +141,7 @@ export default function Captcha({
     return (
         <div className={className}>
             <div ref={containerRef} />
-            {isLoading && <div className='text-sm text-gray-500 mt-2'>{t('auth.captcha.loading')}</div>}
+            {isLoading && <div className='text-sm text-gray-500 mt-2'>{t('ui.auth.captcha.loading')}</div>}
             {error && <div className='text-sm text-red-500 mt-2'>{error}</div>}
         </div>
     );

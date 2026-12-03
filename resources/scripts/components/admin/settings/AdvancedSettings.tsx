@@ -32,8 +32,8 @@ const Toggle = ({ value, onChange }: { value: boolean; onChange: (value: boolean
             value={value ? 'true' : 'false'}
             onChange={(next) => onChange(next === 'true')}
             options={[
-                { value: 'false', label: t('common.disabled') },
-                { value: 'true', label: t('common.enabled') },
+                { value: 'false', label: t('ui.common.disabled') },
+                { value: 'true', label: t('ui.common.enabled') },
             ]}
         />
     );
@@ -86,10 +86,10 @@ const AdvancedForm = ({
                 'pterodactyl:client_features:resource_history:samples': values.resourceHistorySamples,
             });
             await onSaved();
-            toast.success(t('admin.settings.saved'));
+            toast.success(t('ui.admin.settings.saved'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.settings.save_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.save_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -104,12 +104,12 @@ const AdvancedForm = ({
             className='space-y-4'
         >
             <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.http_connections')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.http_connections')}</h2>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                     <Field
-                        label={t('admin.settings.connection_timeout')}
+                        label={t('ui.admin.settings.connection_timeout')}
                         error={errors['pterodactyl:guzzle:connect_timeout']}
-                        hint={t('admin.settings.connection_timeout_hint')}
+                        hint={t('ui.admin.settings.connection_timeout_hint')}
                     >
                         <Input.Text
                             type='number'
@@ -118,9 +118,9 @@ const AdvancedForm = ({
                         />
                     </Field>
                     <Field
-                        label={t('admin.settings.request_timeout')}
+                        label={t('ui.admin.settings.request_timeout')}
                         error={errors['pterodactyl:guzzle:timeout']}
-                        hint={t('admin.settings.request_timeout_hint')}
+                        hint={t('ui.admin.settings.request_timeout_hint')}
                     >
                         <Input.Text
                             type='number'
@@ -132,10 +132,10 @@ const AdvancedForm = ({
             </div>
 
             <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.auto_allocations')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.auto_allocations')}</h2>
                 <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
                     <Field
-                        label={t('admin.common.status')}
+                        label={t('ui.admin.common.status')}
                         error={errors['pterodactyl:client_features:allocations:enabled']}
                     >
                         <Toggle
@@ -144,7 +144,7 @@ const AdvancedForm = ({
                         />
                     </Field>
                     <Field
-                        label={t('admin.settings.starting_port')}
+                        label={t('ui.admin.settings.starting_port')}
                         error={errors['pterodactyl:client_features:allocations:range_start']}
                     >
                         <Input.Text
@@ -156,7 +156,7 @@ const AdvancedForm = ({
                         />
                     </Field>
                     <Field
-                        label={t('admin.settings.ending_port')}
+                        label={t('ui.admin.settings.ending_port')}
                         error={errors['pterodactyl:client_features:allocations:range_end']}
                     >
                         <Input.Text
@@ -171,11 +171,11 @@ const AdvancedForm = ({
             </div>
 
             <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.server_groups')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.server_groups')}</h2>
                 <Field
-                    label={t('admin.common.status')}
+                    label={t('ui.admin.common.status')}
                     error={errors['pterodactyl:client_features:groups:enabled']}
-                    hint={t('admin.settings.server_groups_hint')}
+                    hint={t('ui.admin.settings.server_groups_hint')}
                 >
                     <Toggle
                         value={values.groupsEnabled}
@@ -185,12 +185,12 @@ const AdvancedForm = ({
             </div>
 
             <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.resource_history')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.resource_history')}</h2>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                     <Field
-                        label={t('admin.common.status')}
+                        label={t('ui.admin.common.status')}
                         error={errors['pterodactyl:client_features:resource_history:enabled']}
-                        hint={t('admin.settings.resource_history_hint')}
+                        hint={t('ui.admin.settings.resource_history_hint')}
                     >
                         <Toggle
                             value={values.resourceHistoryEnabled}
@@ -198,9 +198,9 @@ const AdvancedForm = ({
                         />
                     </Field>
                     <Field
-                        label={t('admin.settings.samples_per_server')}
+                        label={t('ui.admin.settings.samples_per_server')}
                         error={errors['pterodactyl:client_features:resource_history:samples']}
-                        hint={t('admin.settings.samples_hint')}
+                        hint={t('ui.admin.settings.samples_hint')}
                     >
                         <Input.Text
                             type='number'
@@ -213,12 +213,12 @@ const AdvancedForm = ({
             </div>
 
             <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.schedules_title')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.schedules_title')}</h2>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                     <Field
-                        label={t('admin.settings.tasks_per_schedule')}
+                        label={t('ui.admin.settings.tasks_per_schedule')}
                         error={errors['pterodactyl:client_features:schedules:per_schedule_task_limit']}
-                        hint={t('admin.settings.tasks_hint')}
+                        hint={t('ui.admin.settings.tasks_hint')}
                     >
                         <Input.Text
                             type='number'
@@ -229,9 +229,9 @@ const AdvancedForm = ({
                         />
                     </Field>
                     <Field
-                        label={t('admin.settings.stuck_timeout')}
+                        label={t('ui.admin.settings.stuck_timeout')}
                         error={errors['pterodactyl:client_features:schedules:stuck_timeout']}
-                        hint={t('admin.settings.stuck_hint')}
+                        hint={t('ui.admin.settings.stuck_hint')}
                     >
                         <Input.Text
                             type='number'
@@ -246,7 +246,7 @@ const AdvancedForm = ({
 
             <div className='flex justify-end'>
                 <Button type='submit' disabled={submitting}>
-                    {t('common.save')}
+                    {t('ui.common.save')}
                 </Button>
             </div>
         </form>

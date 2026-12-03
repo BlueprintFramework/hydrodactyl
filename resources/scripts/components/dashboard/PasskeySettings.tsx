@@ -116,12 +116,12 @@ const PasskeySettings = () => {
         }
 
         if (atLimit) {
-            clearAndAddHttpError(new Error(t('account.passkeys.limit_reached', { max: maxPasskeys })));
+            clearAndAddHttpError(new Error(t('ui.account.passkeys.limit_reached', { max: maxPasskeys })));
             return;
         }
 
         if (passkeys.some((passkey) => passkey.name.trim().toLocaleLowerCase() === trimmed.toLocaleLowerCase())) {
-            clearAndAddHttpError(new Error(t('account.passkeys.name_taken')));
+            clearAndAddHttpError(new Error(t('ui.account.passkeys.name_taken')));
             return;
         }
 
@@ -197,7 +197,13 @@ const PasskeySettings = () => {
     };
 
     if (!isSupported) {
-        return <p className='text-sm text-zinc-400'>{t('account.passkeys.unsupported')}</p>;
+        // Browsers only expose WebAuthn in secure contexts, so over plain HTTP a
+        // capable browser looks unsupported; say what actually needs fixing.
+        const message = window.isSecureContext
+            ? 'ui.account.passkeys.unsupported'
+            : 'ui.account.passkeys.insecure_context';
+
+        return <p className='text-sm text-zinc-400'>{t(message)}</p>;
     }
 
     return (
@@ -217,8 +223,8 @@ const PasskeySettings = () => {
                         setPasskeyToDelete(null);
                     }
                 }}
-                title={t('account.passkeys.delete_title')}
-                confirm={t('account.passkeys.delete')}
+                title={t('ui.account.passkeys.delete_title')}
+                confirm={t('ui.account.passkeys.delete')}
                 loading={deleting !== null}
                 preventExternalClose={deleting !== null}
                 onConfirmed={() => {
@@ -227,14 +233,14 @@ const PasskeySettings = () => {
                     }
                 }}
             >
-                {t('account.passkeys.delete_confirm', { name: passkeyToDelete?.name ?? '' })}
+                {t('ui.account.passkeys.delete_confirm', { name: passkeyToDelete?.name ?? '' })}
             </Dialog.Confirm>
 
             <div className='flex flex-wrap items-center justify-between gap-2'>
-                <p className='text-sm text-zinc-300'>{t('account.passkeys.description')}</p>
+                <p className='text-sm text-zinc-300'>{t('ui.account.passkeys.description')}</p>
                 {maxPasskeys > 0 && (
                     <span className='text-xs text-zinc-400'>
-                        {t('account.passkeys.count', { count: passkeys.length, max: maxPasskeys })}
+                        {t('ui.account.passkeys.count', { count: passkeys.length, max: maxPasskeys })}
                     </span>
                 )}
             </div>
@@ -255,30 +261,30 @@ const PasskeySettings = () => {
                     data-lpignore='true'
                     value={name}
                     onChange={(event) => setName(event.target.value)}
-                    placeholder={t('account.passkeys.name_placeholder')}
+                    placeholder={t('ui.account.passkeys.name_placeholder')}
                     maxLength={100}
                     className='min-w-0 flex-1 rounded-lg border border-mocha-400 bg-mocha-400 px-3 py-2 text-sm text-zinc-100 outline-hidden focus:border-hydro-400'
                 />
                 <Button type='submit' variant='secondary' disabled={isLoading || !name.trim() || atLimit}>
-                    {t('account.passkeys.create')}
+                    {t('ui.account.passkeys.create')}
                 </Button>
             </form>
 
             {atLimit && (
-                <p className='text-sm text-amber-400'>{t('account.passkeys.limit_reached', { max: maxPasskeys })}</p>
+                <p className='text-sm text-amber-400'>{t('ui.account.passkeys.limit_reached', { max: maxPasskeys })}</p>
             )}
 
             {loading ? (
-                <p className='text-sm text-zinc-400'>{t('common.loading')}</p>
+                <p className='text-sm text-zinc-400'>{t('ui.common.loading')}</p>
             ) : passkeys.length === 0 ? (
-                <p className='text-sm text-zinc-400'>{t('account.passkeys.empty')}</p>
+                <p className='text-sm text-zinc-400'>{t('ui.account.passkeys.empty')}</p>
             ) : (
                 <div className='space-y-3'>
                     {passkeys.map((passkey) => {
                         const icon =
                             theme === 'dark' ? passkey.authenticator_icon_dark : passkey.authenticator_icon_light;
                         const created = passkey.created_at
-                            ? t('account.passkeys.created', {
+                            ? t('ui.account.passkeys.created', {
                                   date: formatDateTime(new Date(passkey.created_at), locale, 'medium'),
                               })
                             : null;
@@ -305,10 +311,10 @@ const PasskeySettings = () => {
                                         <p className='truncate text-xs text-zinc-400'>{authenticator}</p>
                                         <p className='text-xs text-zinc-400'>
                                             {created ? `${created} · ` : ''}
-                                            {t('account.passkeys.last_used')}:{' '}
+                                            {t('ui.account.passkeys.last_used')}:{' '}
                                             {passkey.last_used_at
                                                 ? formatDateTime(new Date(passkey.last_used_at), locale, 'medium')
-                                                : t('account.passkeys.never_used')}
+                                                : t('ui.account.passkeys.never_used')}
                                         </p>
                                     </div>
                                 </div>
@@ -318,8 +324,8 @@ const PasskeySettings = () => {
                                     size='sm'
                                     disabled={deleting !== null}
                                     onClick={() => requestDelete(passkey)}
-                                    title={t('account.passkeys.delete')}
-                                    aria-label={t('account.passkeys.delete')}
+                                    title={t('ui.account.passkeys.delete')}
+                                    aria-label={t('ui.account.passkeys.delete')}
                                 >
                                     <TrashBin width={18} height={18} fill='currentColor' />
                                 </Button>
@@ -329,8 +335,8 @@ const PasskeySettings = () => {
                 </div>
             )}
 
-            <p className='text-xs text-zinc-500'>{t('account.passkeys.help')}</p>
-            <p className='text-xs text-zinc-500'>{t('account.passkeys.recommendation')}</p>
+            <p className='text-xs text-zinc-500'>{t('ui.account.passkeys.help')}</p>
+            <p className='text-xs text-zinc-500'>{t('ui.account.passkeys.recommendation')}</p>
         </div>
     );
 };

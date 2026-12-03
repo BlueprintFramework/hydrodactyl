@@ -6,80 +6,53 @@ use Pterodactyl\Tests\TestCase;
 
 class LocaleParityTest extends TestCase
 {
+    private const CANONICAL = 'en-US';
+
     /**
-     * Every locale must mirror the canonical keys: same PHP files with the
-     * same keys, the same ui.json keys and the same framework json file. This
-     * keeps a locale folder a drop-in template for a new language.
+     * Every locale is a single resources/lang/<locale>/ui.json dictionary. Other
+     * locales may be partial (untranslated keys fall back to English), but they
+     * must never carry keys the canonical dictionary does not have.
      */
-    public function testEveryLocaleMirrorsTheCanonicalKeys()
+    public function testEveryLocaleIsASubsetOfTheCanonicalKeys()
     {
-        $canonical = 'en-US';
+        $canonical = $this->flatten($this->dictionary(resource_path('lang/' . self::CANONICAL)));
 
-        $directories = array_filter(
-            glob(resource_path('lang/*'), GLOB_ONLYDIR),
-            fn ($directory) => basename($directory) !== $canonical
-        );
+        $this->assertNotEmpty($canonical, 'The canonical ' . self::CANONICAL . '/ui.json dictionary is empty.');
 
-        foreach ($directories as $directory) {
+        foreach (glob(resource_path('lang/*'), GLOB_ONLYDIR) as $directory) {
             $locale = basename($directory);
+            $unknown = array_values(array_diff($this->flatten($this->dictionary($directory)), $canonical));
 
-            $expectedFiles = $this->phpFiles(resource_path("lang/{$canonical}"));
-            $actualFiles = $this->phpFiles($directory);
-
-            $this->assertSame($expectedFiles, $actualFiles, "The {$locale} locale has a different set of php files than {$canonical}.");
-
-            foreach ($expectedFiles as $file) {
-                $expected = $this->flatten(require resource_path("lang/{$canonical}/{$file}"));
-                $actual = $this->flatten(require "{$directory}/{$file}");
-
-                $this->assertSame($expected, $actual, "The {$locale}/{$file} keys do not match {$canonical}.");
-            }
-
-            $expected = $this->flatten(json_decode(file_get_contents(resource_path("lang/{$canonical}/ui.json")), true));
-            $actual = $this->flatten(json_decode(file_get_contents("{$directory}/ui.json"), true));
-
-            $this->assertSame(
-                $expected,
-                $actual,
-                "The {$locale}/ui.json keys do not match {$canonical}."
-            );
-
-            $canonicalJson = resource_path("lang/{$canonical}.json");
-            $localeJson = resource_path("lang/{$locale}.json");
-
-            $this->assertSame(
-                file_exists($canonicalJson),
-                file_exists($localeJson),
-                "The {$locale}.json framework translation file does not mirror {$canonical}.json."
-            );
-
-            if (file_exists($canonicalJson)) {
-                $expected = $this->flatten(json_decode(file_get_contents($canonicalJson), true));
-                $actual = $this->flatten(json_decode(file_get_contents($localeJson), true));
-
-                $this->assertSame($expected, $actual, "The {$locale}.json keys do not match {$canonical}.json.");
-            }
+            $this->assertSame([], $unknown, "The {$locale}/ui.json dictionary has keys missing from " . self::CANONICAL . '/ui.json.');
         }
     }
 
     /**
-     * @return string[]
+     * The per-group PHP files and the framework {locale}.json files were folded
+     * into ui.json; nothing else should be shipped next to it.
      */
-    private function phpFiles(string $directory): array
+    public function testLocalesOnlyShipTheUiDictionary()
     {
-        $files = [];
+        foreach (glob(resource_path('lang/*'), GLOB_ONLYDIR) as $directory) {
+            $locale = basename($directory);
 
-        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($directory));
-
-        foreach ($iterator as $file) {
-            if ($file->isFile() && $file->getExtension() === 'php') {
-                $files[] = str_replace('\\', '/', substr($file->getPathname(), strlen($directory) + 1));
-            }
+            $this->assertSame(['ui.json'], array_values(array_diff(scandir($directory), ['.', '..'])), "The {$locale} locale should only contain ui.json.");
         }
 
-        sort($files);
+        $this->assertSame([], glob(resource_path('lang/*.json')), 'Framework translations belong in <locale>/ui.json.');
+    }
 
-        return $files;
+    private function dictionary(string $directory): array
+    {
+        $path = "{$directory}/ui.json";
+
+        $this->assertFileExists($path);
+
+        $decoded = json_decode(file_get_contents($path), true);
+
+        $this->assertIsArray($decoded, "{$path} is not a valid JSON dictionary.");
+
+        return $decoded;
     }
 
     /**

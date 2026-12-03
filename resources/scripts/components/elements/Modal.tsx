@@ -172,7 +172,7 @@ const Modal: React.FC<ModalProps> = ({
                                                             onClick={onDismissed}
                                                             className={`min-w-full`}
                                                         >
-                                                            {t('common.close')}
+                                                            {t('ui.common.close')}
                                                         </Button>
                                                     </div>
                                                 )}

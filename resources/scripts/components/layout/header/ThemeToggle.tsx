@@ -9,11 +9,11 @@ import { useTranslation } from '@/i18n/I18nProvider';
 export default function ThemeToggle(): React.JSX.Element {
     const { t } = useTranslation();
     const { theme, persistent, updateAppearance } = useAppearance();
-    const label = t(theme === 'dark' ? 'appearance.switch_light' : 'appearance.switch_dark');
+    const label = t(theme === 'dark' ? 'ui.appearance.switch_light' : 'ui.appearance.switch_dark');
 
     useEffect(() => {
         if (!persistent) {
-            toast.error(t('appearance.storage_unavailable'), {
+            toast.error(t('ui.appearance.storage_unavailable'), {
                 id: 'appearance-storage-unavailable',
             });
         }

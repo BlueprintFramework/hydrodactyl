@@ -28,20 +28,20 @@ const ModalContent = ({ ...props }: RequiredModalProps) => {
     const { isSubmitting } = useFormikContext<BackupValues>();
 
     return (
-        <Modal {...props} showSpinnerOverlay={isSubmitting} title={t('server.backups.create_title')}>
+        <Modal {...props} showSpinnerOverlay={isSubmitting} title={t('ui.server.backups.create_title')}>
             <Form>
                 <FlashMessageRender byKey={'backups:create'} />
                 <Field
                     name={'name'}
-                    label={t('server.backups.backup_name_label')}
-                    description={t('server.backups.backup_name_description')}
+                    label={t('ui.server.backups.backup_name_label')}
+                    description={t('ui.server.backups.backup_name_description')}
                 />
                 <div className={`mt-6 flex flex-col`}>
                     <FormikFieldWrapper
                         className='flex flex-col gap-2'
                         name={'ignored'}
-                        label={t('server.backups.ignored_label')}
-                        description={t('server.backups.ignored_description')}
+                        label={t('ui.server.backups.ignored_label')}
+                        description={t('ui.server.backups.ignored_description')}
                     >
                         <FormikField
                             as={Textarea}
@@ -55,15 +55,15 @@ const ModalContent = ({ ...props }: RequiredModalProps) => {
                     <div className={`my-6`}>
                         <FormikSwitchV2
                             name={'isLocked'}
-                            label={t('server.backups.locked_label')}
-                            description={t('server.backups.locked_description')}
+                            label={t('ui.server.backups.locked_label')}
+                            description={t('ui.server.backups.locked_description')}
                         />
                     </div>
                 </Can>
                 <div className={`flex justify-end mb-6`}>
                     <Button variant='attention' type={'submit'} disabled={isSubmitting}>
                         {isSubmitting && <Spinner size='small' />}
-                        {isSubmitting ? t('server.backups.creating') : t('server.backups.start_backup')}
+                        {isSubmitting ? t('ui.server.backups.creating') : t('ui.server.backups.start_backup')}
                     </Button>
                 </div>
             </Form>
@@ -78,7 +78,7 @@ const CreateBackupModal = ({ visible, onDismissed, onSubmit }: CreateBackupModal
     const schema = useMemo(
         () =>
             object().shape({
-                name: string().max(191, t('common.max_length', { max: 191 })),
+                name: string().max(191, t('ui.common.max_length', { max: 191 })),
                 ignored: string(),
                 isLocked: boolean(),
             }),

@@ -35,10 +35,10 @@ const GeneralForm = ({ name, locale, twoFactor, languages, onSaved }: Props) => 
                 'pterodactyl:auth:2fa_required': values.twoFactor,
             });
             await onSaved();
-            toast.success(t('admin.settings.saved'));
+            toast.success(t('ui.admin.settings.saved'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.settings.save_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.save_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -53,10 +53,10 @@ const GeneralForm = ({ name, locale, twoFactor, languages, onSaved }: Props) => 
             className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'
         >
             <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-                <Field label={t('admin.settings.company_name')} error={errors['app:name']}>
+                <Field label={t('ui.admin.settings.company_name')} error={errors['app:name']}>
                     <Input.Text value={values.name} onChange={(e) => setValues({ ...values, name: e.target.value })} />
                 </Field>
-                <Field label={t('admin.users.default_language')} error={errors['app:locale']}>
+                <Field label={t('ui.admin.users.default_language')} error={errors['app:locale']}>
                     <Dropdown
                         value={values.locale}
                         onChange={(value) => setValues({ ...values, locale: value })}
@@ -66,25 +66,25 @@ const GeneralForm = ({ name, locale, twoFactor, languages, onSaved }: Props) => 
             </div>
 
             <Field
-                label={t('admin.settings.require_2fa')}
+                label={t('ui.admin.settings.require_2fa')}
                 error={errors['pterodactyl:auth:2fa_required']}
-                hint={t('admin.settings.require_2fa_hint')}
+                hint={t('ui.admin.settings.require_2fa_hint')}
             >
                 <Dropdown
                     className='md:w-1/3'
                     value={String(values.twoFactor)}
                     onChange={(value) => setValues({ ...values, twoFactor: Number(value) })}
                     options={[
-                        { value: '0', label: t('admin.settings.not_required') },
-                        { value: '1', label: t('admin.settings.admin_only') },
-                        { value: '2', label: t('admin.settings.all_users') },
+                        { value: '0', label: t('ui.admin.settings.not_required') },
+                        { value: '1', label: t('ui.admin.settings.admin_only') },
+                        { value: '2', label: t('ui.admin.settings.all_users') },
                     ]}
                 />
             </Field>
 
             <div className='flex justify-end'>
                 <Button type='submit' disabled={submitting}>
-                    {t('common.save')}
+                    {t('ui.common.save')}
                 </Button>
             </div>
         </form>

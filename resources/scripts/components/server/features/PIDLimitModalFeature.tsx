@@ -54,26 +54,28 @@ const PIDLimitModalFeature = () => {
             dismissable={false}
             closeOnBackground={false}
             closeButton={true}
-            title={isAdmin ? t('server.features.pid_limit.title_admin') : t('server.features.pid_limit.title_user')}
+            title={
+                isAdmin ? t('ui.server.features.pid_limit.title_admin') : t('ui.server.features.pid_limit.title_user')
+            }
         >
             <FlashMessageRender key={'feature:pidLimit'} />
             <div className={`flex-col`}>
                 {isAdmin ? (
                     <>
                         <p>
-                            {t('server.features.pid_limit.admin_prefix')}{' '}
+                            {t('ui.server.features.pid_limit.admin_prefix')}{' '}
                             <code className={`font-mono bg-zinc-900`}>container_pid_limit</code>{' '}
-                            {t('server.features.pid_limit.admin_middle')}{' '}
+                            {t('ui.server.features.pid_limit.admin_middle')}{' '}
                             <code className={`font-mono bg-zinc-900`}>config.yml</code>
-                            {t('server.features.pid_limit.admin_suffix')}
+                            {t('ui.server.features.pid_limit.admin_suffix')}
                         </p>
                         <p className='mt-3'>
-                            <b>{t('server.features.pid_limit.admin_note')}</b>
+                            <b>{t('ui.server.features.pid_limit.admin_note')}</b>
                         </p>
                     </>
                 ) : (
                     <>
-                        <p>{t('server.features.pid_limit.user_description')}</p>
+                        <p>{t('ui.server.features.pid_limit.user_description')}</p>
                         <p className='mt-3'>
                             <code className={`font-mono bg-zinc-900`}>
                                 pthread_create failed, Possibly out of memory or process/resource limits reached

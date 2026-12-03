@@ -25,7 +25,7 @@ const EditWebhookBox = ({ allowedWebhookTypes }: { allowedWebhookTypes: Record<s
 
     const submit = ({ webhook_type, webhook_url }: Values) => {
         clearFlashes('settings');
-        toast(t('server.settings.webhook.updating'));
+        toast(t('ui.server.settings.webhook.updating'));
         if (!server) return;
         editWebhookInfo(server.uuid, webhook_type, webhook_url)
             .then(() => setServer({ ...server, webhookType: webhook_type, webhookUrl: webhook_url }))
@@ -33,7 +33,7 @@ const EditWebhookBox = ({ allowedWebhookTypes }: { allowedWebhookTypes: Record<s
                 console.error(error);
                 addError({ key: 'settings', message: httpErrorToHuman(error) });
             })
-            .then(() => toast.success(t('server.settings.webhook.updated')));
+            .then(() => toast.success(t('ui.server.settings.webhook.updated')));
     };
 
     return (
@@ -46,18 +46,18 @@ const EditWebhookBox = ({ allowedWebhookTypes }: { allowedWebhookTypes: Record<s
             validationSchema={object().shape({
                 webhook_type: string().test(
                     'webhook-type-required',
-                    t('server.settings.webhook.type_required'),
+                    t('ui.server.settings.webhook.type_required'),
                     (value, context) => !context.parent.webhook_url || !!value,
                 ),
                 webhook_url: string()
                     .test(
                         'webhook-url-required',
-                        t('server.settings.webhook.url_required'),
+                        t('ui.server.settings.webhook.url_required'),
                         (value, context) => !context.parent.webhook_type || !!value,
                     )
                     .test(
                         'webhook-url-valid',
-                        t('server.settings.webhook.url_invalid'),
+                        t('ui.server.settings.webhook.url_invalid'),
                         (value) => !value || /^https?:\/\/\S+$/.test(value),
                     ),
             })}
@@ -68,13 +68,13 @@ const EditWebhookBox = ({ allowedWebhookTypes }: { allowedWebhookTypes: Record<s
                         <FormikFieldWrapper
                             id={'webhook_type'}
                             name={'webhook_type'}
-                            label={t('server.settings.webhook.type_label')}
+                            label={t('ui.server.settings.webhook.type_label')}
                         >
                             <Dropdown
                                 id={'webhook_type'}
                                 value={values.webhook_type}
                                 onChange={(value) => setFieldValue('webhook_type', value)}
-                                placeholder={t('server.settings.webhook.type_placeholder')}
+                                placeholder={t('ui.server.settings.webhook.type_placeholder')}
                                 options={Object.entries(allowedWebhookTypes).map(([value, label]) => ({
                                     value,
                                     label,
@@ -84,13 +84,13 @@ const EditWebhookBox = ({ allowedWebhookTypes }: { allowedWebhookTypes: Record<s
                         <Field
                             id={'webhook_url'}
                             name={'webhook_url'}
-                            label={t('server.settings.webhook.url_label')}
+                            label={t('ui.server.settings.webhook.url_label')}
                             type={'url'}
                         />
                     </div>
                     <div>
                         <Button variant='secondary' type={'submit'}>
-                            {t('common.save')}
+                            {t('ui.common.save')}
                         </Button>
                     </div>
                 </Form>

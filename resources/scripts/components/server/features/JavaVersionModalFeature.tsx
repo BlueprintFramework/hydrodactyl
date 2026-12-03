@@ -78,11 +78,11 @@ const JavaVersionModalFeature = () => {
             onDismissed={() => setVisible(false)}
             closeOnBackground={false}
             showSpinnerOverlay={loading}
-            title={t('server.features.java_version.title')}
+            title={t('ui.server.features.java_version.title')}
         >
             <div className='flex flex-col gap-4 w-full h-full'>
                 {/*<FlashMessageRender key={'feature:javaVersion'} />*/}
-                <p>{t('server.features.java_version.description')}</p>
+                <p>{t('ui.server.features.java_version.description')}</p>
                 <div className={`mt-6 flex flex-row justify-end items-center gap-3 my-4`}>
                     <Can action={'startup.docker-image'}>
                         <Spinner size='small' visible={!data || isValidating} />
@@ -90,7 +90,7 @@ const JavaVersionModalFeature = () => {
                             value={selectedVersion}
                             onChange={setSelectedVersion}
                             disabled={!data}
-                            placeholder={t('server.features.java_version.select_version')}
+                            placeholder={t('ui.server.features.java_version.select_version')}
                             triggerClassName='h-8 w-auto px-4'
                             options={
                                 data
@@ -107,7 +107,7 @@ const JavaVersionModalFeature = () => {
           </Button> */}
                     <Can action={'startup.docker-image'}>
                         <Button variant='attention' onClick={updateJava} className={`w-full sm:w-auto`}>
-                            {t('common.update')}
+                            {t('ui.common.update')}
                         </Button>
                     </Can>
                 </div>

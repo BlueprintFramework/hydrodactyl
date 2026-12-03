@@ -82,7 +82,7 @@ const FileEditContainer = () => {
     const save = (name?: string) => {
         return new Promise<void>((resolve, reject) => {
             setLoading(true);
-            toast.success(t('server.files.saving', { name: name ?? filename }));
+            toast.success(t('ui.server.files.saving', { name: name ?? filename }));
             clearFlashes('files:view');
             if (fetchFileContent) {
                 fetchFileContent()
@@ -91,7 +91,7 @@ const FileEditContainer = () => {
                     )
                     .then((savedContent) => {
                         setContent(savedContent);
-                        toast.success(t('server.files.saved', { name: name ?? filename }));
+                        toast.success(t('ui.server.files.saved', { name: name ?? filename }));
                         if (name) {
                             navigate(`/server/${id}/files/edit/${encodePathSegments(name)}`);
                         }
@@ -113,7 +113,7 @@ const FileEditContainer = () => {
             if (instance) {
                 // they'll stack immediately, so this'll ease that
                 setTimeout(() => {
-                    toast.success(t('server.console.power_restarting'));
+                    toast.success(t('ui.server.console.power_restarting'));
                 }, 500);
                 instance.send('set state', 'restart');
             }
@@ -123,12 +123,12 @@ const FileEditContainer = () => {
     };
 
     if (error) {
-        return <div>{t('server.files.error')}</div>;
+        return <div>{t('ui.server.files.error')}</div>;
     }
 
     return (
         <PageContentBlock
-            title={action === 'edit' ? t('server.files.editing', { filename }) : t('server.files.new_file')}
+            title={action === 'edit' ? t('ui.server.files.editing', { filename }) : t('ui.server.files.new_file')}
             className='p-0! h-full overflow-hidden!'
         >
             <FlashMessageRender byKey={'files:view'} />
@@ -145,13 +145,13 @@ const FileEditContainer = () => {
             {['.hydroignore', '.pteroignore'].includes(filename) ? (
                 <div className={`mb-4 p-4 border-l-4 bg-neutral-900 rounded-sm border-cyan-400`}>
                     <p className={`text-neutral-300 text-sm`}>
-                        {t('server.files.ignore_notice_prefix')}{' '}
+                        {t('ui.server.files.ignore_notice_prefix')}{' '}
                         <code className={`font-mono bg-bg-lowered rounded-sm py-px px-1`}>{filename}</code>{' '}
-                        {t('server.files.ignore_notice_middle')}
+                        {t('ui.server.files.ignore_notice_middle')}
                         <code className={`font-mono bg-bg-lowered rounded-sm py-px px-1`}>*</code>
-                        {t('server.files.ignore_notice_after_asterisk')}
+                        {t('ui.server.files.ignore_notice_after_asterisk')}
                         <code className={`font-mono bg-bg-lowered rounded-sm py-px px-1`}>!</code>
-                        {t('server.files.ignore_notice_suffix')}
+                        {t('ui.server.files.ignore_notice_suffix')}
                     </p>
                 </div>
             ) : null}
@@ -220,7 +220,7 @@ const FileEditContainer = () => {
                                 strokeLinejoin='round'
                             />
                         </svg>
-                        <span className='block'>{language?.name ?? t('server.files.language')}</span>
+                        <span className='block'>{language?.name ?? t('ui.server.files.language')}</span>
                         <svg
                             xmlns='http://www.w3.org/2000/svg'
                             width='13'
@@ -262,7 +262,7 @@ const FileEditContainer = () => {
                                 className='rounded-l-full rounded-r-none px-4 sm:pl-8 sm:pr-6'
                                 onClick={() => save()}
                             >
-                                {t('common.save')}{' '}
+                                {t('ui.common.save')}{' '}
                                 <span className='ml-2 font-mono text-xs font-bold uppercase lg:inline-block hidden'>
                                     CTRL + S
                                 </span>
@@ -292,7 +292,7 @@ const FileEditContainer = () => {
                                     sideOffset={8}
                                 >
                                     <DropdownMenuItem onSelect={() => saveAndRestart()}>
-                                        {t('server.files.save_and_restart')}
+                                        {t('ui.server.files.save_and_restart')}
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
@@ -301,7 +301,7 @@ const FileEditContainer = () => {
                 ) : (
                     <Can action={'file.create'}>
                         <Button variant='secondary' size='lg' onClick={() => setModalVisible(true)}>
-                            {t('server.files.create_file')}
+                            {t('ui.server.files.create_file')}
                         </Button>
                     </Can>
                 )}

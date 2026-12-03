@@ -1,7 +1,7 @@
-import enUSDictionary from '@lang/en-US/ui.json';
 import type { Locale } from 'date-fns';
 import { enUS } from 'date-fns/locale/en-US';
 import { deepmerge } from 'deepmerge-ts';
+import { defaultDictionary } from '@/i18n/dictionary';
 import type { DeepPartial, Translations } from '@/i18n/types';
 
 /**
@@ -123,7 +123,7 @@ export function getCronstrueLocale(code: string): string {
  */
 export async function loadLocale(code: string): Promise<Translations> {
     if (code === DEFAULT_LOCALE) {
-        return enUSDictionary;
+        return defaultDictionary;
     }
 
     const cached = cache.get(code);
@@ -138,16 +138,17 @@ export async function loadLocale(code: string): Promise<Translations> {
         });
 
         if (!response.ok) {
-            return enUSDictionary;
+            return defaultDictionary;
         }
 
-        const overrides = (await response.json()) as DeepPartial<Translations>;
-        const translations = deepmerge(enUSDictionary, overrides) as Translations;
+        // The file also holds the backend groups; only the `ui` subtree is used here.
+        const { ui } = (await response.json()) as DeepPartial<Translations>;
+        const translations = deepmerge(defaultDictionary, { ui: ui ?? {} }) as Translations;
 
         cache.set(code, translations);
 
         return translations;
     } catch {
-        return enUSDictionary;
+        return defaultDictionary;
     }
 }

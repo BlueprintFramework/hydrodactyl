@@ -38,15 +38,15 @@ const ForgotPasswordContainer = () => {
                 resetForm();
                 addFlash({
                     type: 'success',
-                    title: t('auth.forgot_password.success_title'),
-                    message: response.data.status || t('auth.forgot_password.email_sent'),
+                    title: t('ui.auth.forgot_password.success_title'),
+                    message: response.data.status || t('ui.auth.forgot_password.email_sent'),
                 });
             })
             .catch((error) => {
                 console.error(error);
                 addFlash({
                     type: 'error',
-                    title: t('common.error'),
+                    title: t('ui.common.error'),
                     message: httpErrorToHuman(error),
                 });
             })
@@ -60,14 +60,14 @@ const ForgotPasswordContainer = () => {
             onSubmit={handleSubmission}
             initialValues={{ email: '' }}
             validationSchema={object().shape({
-                email: string().email(t('auth.email_invalid')).required(t('auth.email_required')),
+                email: string().email(t('ui.auth.email_invalid')).required(t('ui.auth.email_required')),
             })}
         >
             {({ isSubmitting }) => (
                 <LoginFormContainer className={`w-full flex flex-col`}>
-                    <TitleSection title={t('auth.forgot_password.heading')} />
-                    <div className='text-sm mb-6'>{t('auth.forgot_password.description')}</div>
-                    <Field id='email' label={t('auth.email_label')} name={'email'} type={'email'} />
+                    <TitleSection title={t('ui.auth.forgot_password.heading')} />
+                    <div className='text-sm mb-6'>{t('ui.auth.forgot_password.description')}</div>
+                    <Field id='email' label={t('ui.auth.email_label')} name={'email'} type={'email'} />
 
                     <Captcha
                         className='mt-6'
@@ -75,8 +75,8 @@ const ForgotPasswordContainer = () => {
                             console.error('Captcha error:', error);
                             addFlash({
                                 type: 'error',
-                                title: t('common.error'),
-                                message: t('auth.captcha.verification_failed'),
+                                title: t('ui.common.error'),
+                                message: t('ui.auth.captcha.verification_failed'),
                             });
                         }}
                     />
@@ -89,11 +89,11 @@ const ForgotPasswordContainer = () => {
                             isLoading={isSubmitting}
                             disabled={isSubmitting}
                         >
-                            {t('auth.forgot_password.submit')}
+                            {t('ui.auth.forgot_password.submit')}
                         </Button>
 
                         <SecondaryLink to='/auth/login' className='text-center sm:text-right'>
-                            {t('auth.forgot_password.return_to_login')}
+                            {t('ui.auth.forgot_password.return_to_login')}
                         </SecondaryLink>
                     </div>
                 </LoginFormContainer>

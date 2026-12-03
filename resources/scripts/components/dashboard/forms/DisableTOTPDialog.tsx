@@ -44,7 +44,7 @@ const DisableTOTPDialogContent = () => {
         <form id={'disable-totp-form'} className={'mt-6'} onSubmit={submit}>
             <FlashMessageRender byKey={'account:two-step'} />
             <label className={'block pb-1'} htmlFor={'totp-password'}>
-                {t('account.two_factor.password_label')}
+                {t('ui.account.two_factor.password_label')}
             </label>
             <Input.Text
                 id={'totp-password'}
@@ -55,7 +55,7 @@ const DisableTOTPDialogContent = () => {
             />
             <Dialog.Footer>
                 <Button variant='secondary' onClick={close}>
-                    {t('common.cancel')}
+                    {t('ui.common.cancel')}
                 </Button>
                 {/* <Tooltip
           delay={100}
@@ -68,7 +68,7 @@ const DisableTOTPDialogContent = () => {
                     form={'disable-totp-form'}
                     disabled={submitting || !password.length}
                 >
-                    {t('common.disable')}
+                    {t('ui.common.disable')}
                 </Button>
                 {/* </Tooltip> */}
             </Dialog.Footer>
@@ -81,8 +81,8 @@ const DisableTOTPDialog = ({ open, onClose }: DialogProps) => {
     const DialogComponent = useMemo(
         () =>
             asDialog({
-                title: t('account.two_factor.remove'),
-                description: t('account.two_factor.remove_description'),
+                title: t('ui.account.two_factor.remove'),
+                description: t('ui.account.two_factor.remove_description'),
             })(DisableTOTPDialogContent),
         [t],
     );

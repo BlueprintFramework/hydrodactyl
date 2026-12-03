@@ -46,8 +46,8 @@ const Dropdown = ({
 }: Props) => {
     const { t } = useTranslation();
     const selected = options.find((option) => option.value === value);
-    const resolvedPlaceholder = placeholder ?? t('common.select_placeholder');
-    const resolvedSearchPlaceholder = searchPlaceholder ?? t('common.search_placeholder');
+    const resolvedPlaceholder = placeholder ?? t('ui.common.select_placeholder');
+    const resolvedSearchPlaceholder = searchPlaceholder ?? t('ui.common.search_placeholder');
 
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
@@ -124,7 +124,7 @@ const Dropdown = ({
                                     type='button'
                                     onClick={() => setQuery('')}
                                     className='absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-cream-400/50 hover:text-cream-100'
-                                    aria-label={t('common.clear_search')}
+                                    aria-label={t('ui.common.clear_search')}
                                 >
                                     <Xmark width={14} height={14} fill='currentColor' />
                                 </button>
@@ -134,7 +134,7 @@ const Dropdown = ({
                 )}
                 <DropdownMenuRadioGroup value={value} onValueChange={onChange}>
                     {visibleOptions.length === 0 ? (
-                        <p className='px-3 py-2 text-sm text-cream-400/50'>{t('common.no_matches')}</p>
+                        <p className='px-3 py-2 text-sm text-cream-400/50'>{t('ui.common.no_matches')}</p>
                     ) : (
                         visibleOptions.map((option) => (
                             <DropdownMenuRadioItem

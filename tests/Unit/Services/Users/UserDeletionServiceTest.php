@@ -73,7 +73,7 @@ class UserDeletionServiceTest extends TestCase
             ->andReturn(1);
 
         $this->translator->shouldReceive('get')
-            ->with('admin/user.exceptions.user_has_servers')
+            ->with('admin.user.exceptions.user_has_servers')
             ->andReturn('User has servers');
 
         $this->expectException(DisplayException::class);

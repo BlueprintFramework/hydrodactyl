@@ -25,8 +25,8 @@ const UpdateEmailAddressForm = () => {
     const schema = useMemo(
         () =>
             Yup.object().shape({
-                email: Yup.string().required(t('account.email.required')).email(t('account.email.invalid')),
-                password: Yup.string().required(t('account.password.current_required')),
+                email: Yup.string().required(t('ui.account.email.required')).email(t('ui.account.email.invalid')),
+                password: Yup.string().required(t('ui.account.password.current_required')),
             }),
         [t],
     );
@@ -39,14 +39,14 @@ const UpdateEmailAddressForm = () => {
                 addFlash({
                     type: 'success',
                     key: 'account:email',
-                    message: t('account.email.updated'),
+                    message: t('ui.account.email.updated'),
                 }),
             )
             .catch((error) =>
                 addFlash({
                     type: 'error',
                     key: 'account:email',
-                    title: t('common.error'),
+                    title: t('ui.common.error'),
                     message: httpErrorToHuman(error),
                 }),
             )
@@ -62,18 +62,18 @@ const UpdateEmailAddressForm = () => {
                 <Fragment>
                     <SpinnerOverlay size={'large'} visible={isSubmitting} />
                     <Form className={`m-0`}>
-                        <Field id={'current_email'} type={'email'} name={'email'} label={t('account.email.label')} />
+                        <Field id={'current_email'} type={'email'} name={'email'} label={t('ui.account.email.label')} />
                         <div className={`mt-6`}>
                             <Field
                                 id={'confirm_password'}
                                 type={'password'}
                                 name={'password'}
-                                label={t('account.email.password_label')}
+                                label={t('ui.account.email.password_label')}
                             />
                         </div>
                         <div className={`mt-6`}>
                             <Button variant='secondary' disabled={isSubmitting || !isValid}>
-                                {t('account.email.submit')}
+                                {t('ui.account.email.submit')}
                             </Button>
                         </div>
                     </Form>

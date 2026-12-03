@@ -2055,7 +2055,7 @@ export function EChartsLineChart<TData extends Record<string, unknown>>({
                         className='flex items-center justify-center gap-2 rounded-md border border-mocha-400 bg-mocha-500 px-2 py-0.5 text-sm text-cream-200'
                     >
                         <div className='h-3 w-3 animate-spin rounded-full border border-mocha-300 border-t-cream-200' />
-                        <span>{t('common.loading')}</span>
+                        <span>{t('ui.common.loading')}</span>
                     </motion.div>
                 </div>
             )}

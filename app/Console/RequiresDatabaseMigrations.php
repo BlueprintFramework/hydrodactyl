@@ -35,7 +35,7 @@ trait RequiresDatabaseMigrations
      */
     protected function showMigrationWarning(): void
     {
-        $title = str_pad(__('command/messages.console.migration_title'), 78, ' ', STR_PAD_BOTH);
+        $title = str_pad(__('command.messages.console.migration_title'), 78, ' ', STR_PAD_BOTH);
 
         $this->getOutput()->writeln('<options=bold>
 | @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ |
@@ -44,13 +44,13 @@ trait RequiresDatabaseMigrations
 |                                                                              |
 | @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ |</>
 
-' . __('command/messages.console.migration_command') . '
+' . __('command.messages.console.migration_command') . '
 
   <fg=green;options=bold>php artisan migrate --step --force</>
 
-' . __('command/messages.console.migration_note') . '
+' . __('command.messages.console.migration_note') . '
 ');
 
-        $this->getOutput()->error(__('command/messages.console.migrations_required'));
+        $this->getOutput()->error(__('command.messages.console.migrations_required'));
     }
 }

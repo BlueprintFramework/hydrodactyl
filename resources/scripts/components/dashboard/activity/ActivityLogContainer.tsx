@@ -59,11 +59,11 @@ const ActivityLogContainer = () => {
 
     const dateRangeOptions = useMemo(
         () => [
-            { value: 'all', label: t('account.activity.all_time') },
-            { value: '1h', label: t('account.activity.last_hour') },
-            { value: '24h', label: t('account.activity.last_24_hours') },
-            { value: '7d', label: t('account.activity.last_7_days') },
-            { value: '30d', label: t('account.activity.last_30_days') },
+            { value: 'all', label: t('ui.account.activity.all_time') },
+            { value: '1h', label: t('ui.account.activity.last_hour') },
+            { value: '24h', label: t('ui.account.activity.last_24_hours') },
+            { value: '7d', label: t('ui.account.activity.last_7_days') },
+            { value: '30d', label: t('ui.account.activity.last_30_days') },
         ],
         [t],
     );
@@ -126,17 +126,17 @@ const ActivityLogContainer = () => {
 
             const csvContent = [
                 [
-                    t('account.activity.csv_timestamp'),
-                    t('account.activity.csv_event'),
-                    t('account.activity.csv_actor'),
-                    t('account.activity.csv_ip_address'),
-                    t('account.activity.csv_properties'),
+                    t('ui.account.activity.csv_timestamp'),
+                    t('ui.account.activity.csv_event'),
+                    t('ui.account.activity.csv_actor'),
+                    t('ui.account.activity.csv_ip_address'),
+                    t('ui.account.activity.csv_properties'),
                 ].join(','),
                 ...items.map((item) =>
                     [
                         new Date(item.timestamp).toISOString(),
                         item.event,
-                        item.relationships.actor?.username || t('account.activity.system'),
+                        item.relationships.actor?.username || t('ui.account.activity.system'),
                         item.ip || '',
                         JSON.stringify(item.properties).replace(/"/g, '""'),
                     ]
@@ -162,7 +162,7 @@ const ActivityLogContainer = () => {
         const all = selectedEventType && !events.includes(selectedEventType) ? [selectedEventType, ...events] : events;
 
         return [
-            { value: '', label: t('account.activity.all_events') },
+            { value: '', label: t('ui.account.activity.all_events') },
             ...all.map((event) => ({ value: event, label: activityEventLabel(t, event) })),
         ];
     }, [eventTypes, selectedEventType, t]);
@@ -170,12 +170,12 @@ const ActivityLogContainer = () => {
     const total = data?.pagination.total ?? 0;
 
     return (
-        <PageContentBlock title={t('account.activity.title')}>
+        <PageContentBlock title={t('ui.account.activity.title')}>
             <div className='w-full h-full min-h-full flex-1 flex flex-col px-2 sm:px-0'>
                 <FlashMessageRender byKey={'account'} />
 
                 <div className='transform-gpu skeleton-anim-2 mb-3 sm:mb-4'>
-                    <MainPageHeader title={t('account.activity.heading')}>
+                    <MainPageHeader title={t('ui.account.activity.heading')}>
                         <div className='flex flex-wrap items-center gap-2'>
                             <Button
                                 variant='secondary'
@@ -189,7 +189,7 @@ const ActivityLogContainer = () => {
                                     className={isValidating ? 'animate-spin' : ''}
                                     fill='currentColor'
                                 />
-                                {t('common.refresh')}
+                                {t('ui.common.refresh')}
                             </Button>
                             <Button
                                 variant={autoRefresh ? 'default' : 'secondary'}
@@ -202,7 +202,7 @@ const ActivityLogContainer = () => {
                                         autoRefresh ? 'animate-pulse bg-emerald-400' : 'bg-transparent',
                                     ].join(' ')}
                                 />
-                                {autoRefresh ? t('account.activity.live') : t('account.activity.go_live')}
+                                {autoRefresh ? t('ui.account.activity.live') : t('ui.account.activity.go_live')}
                             </Button>
                             <Button
                                 variant='secondary'
@@ -220,12 +220,12 @@ const ActivityLogContainer = () => {
                                 ) : (
                                     <ArrowDownToLine width={22} height={22} fill='currentColor' />
                                 )}
-                                {exporting ? t('account.activity.exporting') : t('account.activity.export')}
+                                {exporting ? t('ui.account.activity.exporting') : t('ui.account.activity.export')}
                             </Button>
                             {hasActiveFilters && (
                                 <Button variant='ghost' onClick={clearAllFilters} className='flex items-center gap-1'>
                                     <Xmark width={20} height={20} fill='currentColor' />
-                                    {t('account.activity.clear')}
+                                    {t('ui.account.activity.clear')}
                                 </Button>
                             )}
                         </div>
@@ -243,7 +243,7 @@ const ActivityLogContainer = () => {
                         <Input.Text
                             id='activity-search'
                             type='text'
-                            placeholder={t('account.activity.search_placeholder')}
+                            placeholder={t('ui.account.activity.search_placeholder')}
                             value={searchTerm}
                             onChange={(e) => {
                                 setSearchTerm(e.target.value);
@@ -256,7 +256,7 @@ const ActivityLogContainer = () => {
                                 type='button'
                                 onClick={() => setSearchTerm('')}
                                 className='absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-zinc-400 transition-colors hover:text-zinc-100'
-                                aria-label={t('account.activity.clear_search')}
+                                aria-label={t('ui.account.activity.clear_search')}
                             >
                                 <Xmark width={16} height={16} fill='currentColor' />
                             </button>
@@ -266,9 +266,9 @@ const ActivityLogContainer = () => {
                         id='activity-event-type'
                         value={selectedEventType}
                         onChange={selectEventType}
-                        placeholder={t('account.activity.all_events')}
+                        placeholder={t('ui.account.activity.all_events')}
                         searchable
-                        searchPlaceholder={t('account.activity.filter_events')}
+                        searchPlaceholder={t('ui.account.activity.filter_events')}
                         triggerClassName='md:w-56'
                         options={eventOptions}
                     />
@@ -298,13 +298,13 @@ const ActivityLogContainer = () => {
                                 <Magnifier width={22} height={22} className='text-zinc-400' fill='currentColor' />
                             </div>
                             <h3 className='text-base font-semibold text-zinc-100'>
-                                {t('account.activity.events_title')}
+                                {t('ui.account.activity.events_title')}
                             </h3>
                             <span className='text-sm text-zinc-400'>
                                 {t(
                                     total === 1
-                                        ? 'account.activity.events_count_one'
-                                        : 'account.activity.events_count_other',
+                                        ? 'ui.account.activity.events_count_one'
+                                        : 'ui.account.activity.events_count_other',
                                     { count: total },
                                 )}
                             </span>
@@ -322,18 +322,18 @@ const ActivityLogContainer = () => {
                                 />
                                 <h3 className='text-lg font-semibold text-zinc-300 mb-2'>
                                     {hasActiveFilters
-                                        ? t('account.activity.empty_filtered_title')
-                                        : t('account.activity.empty_title')}
+                                        ? t('ui.account.activity.empty_filtered_title')
+                                        : t('ui.account.activity.empty_title')}
                                 </h3>
                                 <p className='text-sm text-zinc-400 mb-4 max-w-lg mx-auto leading-relaxed'>
                                     {hasActiveFilters
-                                        ? t('account.activity.empty_filtered_description')
-                                        : t('account.activity.empty_description')}
+                                        ? t('ui.account.activity.empty_filtered_description')
+                                        : t('ui.account.activity.empty_description')}
                                 </p>
                                 {hasActiveFilters && (
                                     <div className='flex gap-2 justify-center'>
                                         <Button variant='secondary' onClick={clearAllFilters}>
-                                            {t('account.activity.clear_filters')}
+                                            {t('ui.account.activity.clear_filters')}
                                         </Button>
                                     </div>
                                 )}

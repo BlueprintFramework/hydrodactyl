@@ -6,8 +6,8 @@ on:
       - main
 
 permissions:
-    packages: write
-    contents: read
+  packages: write
+  contents: read
 
 jobs:
   build-dev:
@@ -44,4 +44,3 @@ jobs:
             ghcr.io/${{ env.IMAGE }}:canary
             ghcr.io/${{ env.IMAGE }}:canary-${{ github.sha }}
           platforms: linux/amd64,linux/arm64
-

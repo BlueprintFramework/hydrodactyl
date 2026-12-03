@@ -26,8 +26,8 @@ export default function CreateApiKeyModal({ open, onClose, onSubmit, isSubmittin
         () =>
             object().shape({
                 description: string()
-                    .required(t('account.api_keys.description_required'))
-                    .min(4, t('account.api_keys.description_min')),
+                    .required(t('ui.account.api_keys.description_required'))
+                    .min(4, t('ui.account.api_keys.description_min')),
                 allowedIps: string(),
             }),
         [t],
@@ -37,8 +37,8 @@ export default function CreateApiKeyModal({ open, onClose, onSubmit, isSubmittin
         <Dialog.Confirm
             open={open}
             onClose={onClose}
-            title={t('account.api_keys.create')}
-            confirm={t('account.api_keys.create_confirm')}
+            title={t('ui.account.api_keys.create')}
+            confirm={t('ui.account.api_keys.create_confirm')}
             onConfirmed={() => {
                 // Trigger form submission programmatically
                 const form = document.getElementById('create-api-form') as HTMLFormElement;
@@ -60,17 +60,17 @@ export default function CreateApiKeyModal({ open, onClose, onSubmit, isSubmittin
                         <SpinnerOverlay visible={formikIsSubmitting || isSubmitting} />
 
                         <FormikFieldWrapper
-                            label={t('account.api_keys.description_label')}
+                            label={t('ui.account.api_keys.description_label')}
                             name='description'
-                            description={t('account.api_keys.description_helper')}
+                            description={t('ui.account.api_keys.description_helper')}
                         >
                             <Field name='description' as={Input} className='w-full' autoFocus />
                         </FormikFieldWrapper>
 
                         <FormikFieldWrapper
-                            label={t('account.api_keys.allowed_ips_label')}
+                            label={t('ui.account.api_keys.allowed_ips_label')}
                             name='allowedIps'
-                            description={t('account.api_keys.allowed_ips_helper')}
+                            description={t('ui.account.api_keys.allowed_ips_helper')}
                         >
                             <Field
                                 name='allowedIps'

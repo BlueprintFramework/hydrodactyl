@@ -33,16 +33,18 @@ const ConfigureTwoFactorForm = () => {
             <RecoveryTokensDialog tokens={tokens} open={tokens.length > 0} onClose={() => setTokens([])} />
             <DisableTOTPDialog open={visible === 'disable'} onClose={() => setVisible(null)} />
             <p className={`text-sm`}>
-                {isEnabled ? t('account.two_factor.enabled_description') : t('account.two_factor.disabled_description')}
+                {isEnabled
+                    ? t('ui.account.two_factor.enabled_description')
+                    : t('ui.account.two_factor.disabled_description')}
             </p>
             <div className={`mt-6`}>
                 {isEnabled ? (
                     <Button variant='destructive' onClick={() => setVisible('disable')}>
-                        {t('account.two_factor.remove')}
+                        {t('ui.account.two_factor.remove')}
                     </Button>
                 ) : (
                     <Button variant='secondary' onClick={() => setVisible('enable')}>
-                        {t('account.two_factor.enable')}
+                        {t('ui.account.two_factor.enable')}
                     </Button>
                 )}
             </div>

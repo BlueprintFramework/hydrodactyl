@@ -69,7 +69,7 @@ function WebsocketHandler() {
             if (reconnectErrors.find((v) => error.toLowerCase().indexOf(v) >= 0)) {
                 updateToken(uuid, socket);
             } else {
-                setError(t('server.websocket.credentials_error'));
+                setError(t('ui.server.websocket.credentials_error'));
             }
         });
 
@@ -173,7 +173,7 @@ function WebsocketHandler() {
                 {error === 'connecting' ? (
                     <>
                         <Spinner size={'small'} />
-                        <p className={`ml-2 text-sm text-red-100`}>{t('server.websocket.connecting')}</p>
+                        <p className={`ml-2 text-sm text-red-100`}>{t('ui.server.websocket.connecting')}</p>
                     </>
                 ) : (
                     <p className={`ml-2 text-sm text-white`}>{error}</p>

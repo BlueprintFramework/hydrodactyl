@@ -30,10 +30,10 @@ const ServerDeleteContainer = () => {
 
         try {
             await deleteServer(server.id, force);
-            toast.success(t('admin.servers.deleted'));
+            toast.success(t('ui.admin.servers.deleted'));
             navigate('/servers');
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.servers.delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.servers.delete_failed')));
             setBusy(undefined);
             setConfirm(undefined);
         }
@@ -42,40 +42,40 @@ const ServerDeleteContainer = () => {
     return (
         <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
             <div className='flex flex-col gap-3 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.safe_delete_title')}</h2>
-                <p className='text-sm text-cream-400/70'>{t('admin.servers.safe_delete_description')}</p>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.servers.safe_delete_title')}</h2>
+                <p className='text-sm text-cream-400/70'>{t('ui.admin.servers.safe_delete_description')}</p>
                 <p className='text-xs text-brand-400'>
-                    {t('admin.servers.safe_delete_warning')}{' '}
-                    <strong>{t('admin.servers.safe_delete_warning_bold')}</strong>{' '}
-                    {t('admin.servers.safe_delete_warning_suffix')}
+                    {t('ui.admin.servers.safe_delete_warning')}{' '}
+                    <strong>{t('ui.admin.servers.safe_delete_warning_bold')}</strong>{' '}
+                    {t('ui.admin.servers.safe_delete_warning_suffix')}
                 </p>
                 <div className='mt-auto flex justify-end'>
                     <Button variant='attention' disabled={!!busy} onClick={() => setConfirm('safe')}>
-                        {t('admin.servers.safe_delete_button')}
+                        {t('ui.admin.servers.safe_delete_button')}
                     </Button>
                 </div>
             </div>
 
             <div className='flex flex-col gap-3 rounded-xl border border-brand-400/40 bg-brand-400/5 p-4'>
-                <h2 className='text-sm font-semibold text-brand-400'>{t('admin.servers.force_delete_title')}</h2>
-                <p className='text-sm text-cream-400/70'>{t('admin.servers.force_delete_description')}</p>
-                <p className='text-xs text-brand-400'>{t('admin.servers.force_delete_warning')}</p>
+                <h2 className='text-sm font-semibold text-brand-400'>{t('ui.admin.servers.force_delete_title')}</h2>
+                <p className='text-sm text-cream-400/70'>{t('ui.admin.servers.force_delete_description')}</p>
+                <p className='text-xs text-brand-400'>{t('ui.admin.servers.force_delete_warning')}</p>
                 <div className='mt-auto flex justify-end'>
                     <Button variant='attention' disabled={!!busy} onClick={() => setConfirm('force')}>
-                        {t('admin.servers.force_delete_button')}
+                        {t('ui.admin.servers.force_delete_button')}
                     </Button>
                 </div>
             </div>
 
             <Dialog.Confirm
                 open={!!confirm}
-                title={t('admin.servers.delete')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.servers.delete')}
+                confirm={t('ui.common.delete')}
                 loading={!!busy}
                 onClose={() => setConfirm(undefined)}
                 onConfirmed={() => void remove(confirm === 'force')}
             >
-                {t('admin.servers.delete_confirm')}
+                {t('ui.admin.servers.delete_confirm')}
             </Dialog.Confirm>
         </div>
     );

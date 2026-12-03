@@ -101,21 +101,21 @@ const FileUploadList = () => {
                                             size='sm'
                                             className='h-8 w-8 shrink-0 p-0'
                                             onClick={() => cancelFileUpload(name)}
-                                            aria-label={t('server.files.cancel_upload_aria', { file: basename })}
+                                            aria-label={t('ui.server.files.cancel_upload_aria', { file: basename })}
                                         >
                                             <Xmark width={16} height={16} fill='currentColor' />
                                         </Button>
                                     </TooltipTrigger>
-                                    <TooltipContent side='left'>{t('server.files.cancel_upload')}</TooltipContent>
+                                    <TooltipContent side='left'>{t('ui.server.files.cancel_upload')}</TooltipContent>
                                 </Tooltip>
                             </div>
                         </div>
                     );
                 })}
                 <Dialog.Footer>
-                    <Button variant='attention'>{t('server.files.cancel_all')}</Button>
+                    <Button variant='attention'>{t('ui.server.files.cancel_all')}</Button>
                     <Button variant='secondary' onClick={close}>
-                        {t('common.hide')}
+                        {t('ui.common.hide')}
                     </Button>
                 </Dialog.Footer>
             </div>
@@ -130,8 +130,8 @@ const FileManagerStatus = () => {
     const FileUploadListDialog = useMemo(
         () =>
             asDialog({
-                title: t('server.files.uploads_title'),
-                description: t('server.files.uploads_description'),
+                title: t('ui.server.files.uploads_title'),
+                description: t('ui.server.files.uploads_description'),
             })(FileUploadList),
         [t],
     );
@@ -169,7 +169,9 @@ const FileManagerStatus = () => {
                         </Button>
                     </TooltipTrigger>
                     <TooltipContent side='top'>
-                        {t(count === 1 ? 'server.files.uploading_one' : 'server.files.uploading_other', { count })}
+                        {t(count === 1 ? 'ui.server.files.uploading_one' : 'ui.server.files.uploading_other', {
+                            count,
+                        })}
                     </TooltipContent>
                 </Tooltip>
             )}

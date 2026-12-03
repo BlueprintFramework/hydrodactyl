@@ -145,7 +145,7 @@ const AdminShell = () => {
         {
             to: '/',
             icon: Home01Icon,
-            text: t('admin.nav.overview'),
+            text: t('ui.admin.nav.overview'),
             tabName: 'overview',
             ref: NavigationOverview,
             end: true,
@@ -153,7 +153,7 @@ const AdminShell = () => {
         {
             to: '/settings',
             icon: Settings02Icon,
-            text: t('admin.nav.settings'),
+            text: t('ui.admin.nav.settings'),
             tabName: 'settings',
             ref: NavigationSettings,
             end: false,
@@ -161,7 +161,7 @@ const AdminShell = () => {
         {
             to: '/servers',
             icon: ServerStack02Icon,
-            text: t('admin.nav.servers'),
+            text: t('ui.admin.nav.servers'),
             tabName: 'servers',
             ref: NavigationServers,
             end: false,
@@ -169,7 +169,7 @@ const AdminShell = () => {
         {
             to: '/users',
             icon: UserMultiple02Icon,
-            text: t('admin.nav.users'),
+            text: t('ui.admin.nav.users'),
             tabName: 'users',
             ref: NavigationUsers,
             end: false,
@@ -177,7 +177,7 @@ const AdminShell = () => {
         {
             to: '/nodes',
             icon: ServerStack01Icon,
-            text: t('admin.nav.nodes'),
+            text: t('ui.admin.nav.nodes'),
             tabName: 'nodes',
             ref: NavigationNodes,
             end: false,
@@ -185,7 +185,7 @@ const AdminShell = () => {
         {
             to: '/locations',
             icon: Location01Icon,
-            text: t('admin.nav.locations'),
+            text: t('ui.admin.nav.locations'),
             tabName: 'locations',
             ref: NavigationLocations,
             end: false,
@@ -193,7 +193,7 @@ const AdminShell = () => {
         {
             to: '/databases',
             icon: Database02Icon,
-            text: t('admin.nav.databases'),
+            text: t('ui.admin.nav.databases'),
             tabName: 'databases',
             ref: NavigationDatabases,
             end: false,
@@ -201,8 +201,8 @@ const AdminShell = () => {
         {
             to: '/buckets',
             icon: Store01Icon,
-            text: t('admin.nav.buckets'),
-            minimizedText: t('admin.nav.buckets_short'),
+            text: t('ui.admin.nav.buckets'),
+            minimizedText: t('ui.admin.nav.buckets_short'),
             tabName: 'buckets',
             ref: NavigationBuckets,
             end: false,
@@ -210,7 +210,7 @@ const AdminShell = () => {
         {
             to: '/nests',
             icon: Package01Icon,
-            text: t('admin.nav.nests'),
+            text: t('ui.admin.nav.nests'),
             tabName: 'nests',
             ref: NavigationNests,
             end: false,
@@ -218,7 +218,7 @@ const AdminShell = () => {
         {
             to: '/mounts',
             icon: Folder01Icon,
-            text: t('admin.nav.mounts'),
+            text: t('ui.admin.nav.mounts'),
             tabName: 'mounts',
             ref: NavigationMounts,
             end: false,
@@ -226,8 +226,8 @@ const AdminShell = () => {
         {
             to: '/api',
             icon: Key01Icon,
-            text: t('admin.nav.api'),
-            minimizedText: t('admin.nav.api'),
+            text: t('ui.admin.nav.api'),
+            minimizedText: t('ui.admin.nav.api'),
             tabName: 'api',
             ref: NavigationApi,
             end: false,

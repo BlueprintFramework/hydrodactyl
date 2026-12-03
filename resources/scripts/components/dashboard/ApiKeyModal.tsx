@@ -21,7 +21,7 @@ const ApiKeyModalContent = ({ apiKey }: Props) => {
             <FlashMessageRender byKey='account' />
 
             {/* Modal Header */}
-            <p className='text-sm text-white-600 mt-2'>{t('account.api_keys.modal_description')}</p>
+            <p className='text-sm text-white-600 mt-2'>{t('ui.account.api_keys.modal_description')}</p>
 
             {/* API Key Display Section */}
             <div className='relative mt-6'>
@@ -38,7 +38,7 @@ const ApiKeyModalContent = ({ apiKey }: Props) => {
             {/* Action Buttons */}
             <div className='flex justify-end space-x-4'>
                 <Button variant='destructive' onClick={() => dismiss()}>
-                    {t('common.close')}
+                    {t('ui.common.close')}
                 </Button>
             </div>
         </div>
@@ -50,7 +50,7 @@ const ApiKeyModal = ({ apiKey, ...modalProps }: Props & AsModalProps) => {
     const ModalComponent = useMemo(
         () =>
             asModal<Props>({
-                title: t('account.api_keys.modal_title'),
+                title: t('ui.account.api_keys.modal_title'),
                 closeOnEscape: true, // Allows closing the modal by pressing Escape
                 closeOnBackground: true, // Allows closing by clicking outside the modal
             })(ApiKeyModalContent),

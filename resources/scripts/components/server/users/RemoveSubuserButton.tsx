@@ -39,21 +39,21 @@ const RemoveSubuserButton = ({ subuser }: { subuser: Subuser }) => {
     return (
         <>
             <ConfirmationModal
-                title={t('server.users.remove_title', { username: subuser.username })}
-                buttonText={t('server.users.remove_button', { username: subuser.username })}
+                title={t('ui.server.users.remove_title', { username: subuser.username })}
+                buttonText={t('ui.server.users.remove_button', { username: subuser.username })}
                 visible={showConfirmation}
                 loading={loading}
                 onConfirmed={() => doDeletion()}
                 onModalDismissed={() => setShowConfirmation(false)}
             >
-                {t('server.users.remove_description')}
+                {t('ui.server.users.remove_description')}
             </ConfirmationModal>
             <Button
                 variant='attention'
                 size='sm'
                 className='p-2'
                 onClick={() => setShowConfirmation(true)}
-                title={t('server.users.delete_subuser')}
+                title={t('ui.server.users.delete_subuser')}
             >
                 <TrashBin width={22} height={22} fill='currentColor' />
             </Button>

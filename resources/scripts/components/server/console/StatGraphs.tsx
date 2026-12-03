@@ -64,14 +64,14 @@ const StatGraphs = () => {
     const chartConfigs = useMemo(
         () => ({
             cpu: {
-                cpu: { label: t('server.console.cpu'), colors: { light: ['#f1995a'], dark: ['#f1995a'] } },
+                cpu: { label: t('ui.server.console.cpu'), colors: { light: ['#f1995a'], dark: ['#f1995a'] } },
             } satisfies ChartConfig,
             memory: {
-                memory: { label: t('server.console.memory'), colors: { light: ['#52a9ff'], dark: ['#52a9ff'] } },
+                memory: { label: t('ui.server.console.memory'), colors: { light: ['#52a9ff'], dark: ['#52a9ff'] } },
             } satisfies ChartConfig,
             network: {
-                inbound: { label: t('server.console.inbound'), colors: { light: ['#5eead4'], dark: ['#5eead4'] } },
-                outbound: { label: t('server.console.outbound'), colors: { light: ['#c084fc'], dark: ['#c084fc'] } },
+                inbound: { label: t('ui.server.console.inbound'), colors: { light: ['#5eead4'], dark: ['#5eead4'] } },
+                outbound: { label: t('ui.server.console.outbound'), colors: { light: ['#c084fc'], dark: ['#c084fc'] } },
             } satisfies ChartConfig,
         }),
         [t],
@@ -178,7 +178,7 @@ const StatGraphs = () => {
         <div className='flex h-full flex-none flex-col gap-3 overflow-y-auto'>
             <div className='rounded-2xl border border-mocha-400 bg-mocha-500 p-4'>
                 <p className='text-xs font-semibold uppercase tracking-wide text-cream-400/60'>
-                    {t('server.console.ip_address')}
+                    {t('ui.server.console.ip_address')}
                 </p>
                 <CopyOnClick text={allocation}>
                     <div className='mt-1 truncate text-sm font-medium text-cream-50 tabular-nums'>{allocation}</div>
@@ -187,7 +187,7 @@ const StatGraphs = () => {
 
             <div className='rounded-2xl border border-mocha-400 bg-mocha-500 p-4'>
                 <p className='text-xs font-semibold uppercase tracking-wide text-cream-400/60'>
-                    {t('server.console.uptime')}
+                    {t('ui.server.console.uptime')}
                 </p>
                 <div className='mt-1 text-sm font-medium text-cream-50 tabular-nums'>
                     {formatUptime(live.uptime, t)}
@@ -197,15 +197,15 @@ const StatGraphs = () => {
             {description && (
                 <div className='rounded-2xl border border-mocha-400 bg-mocha-500 p-4'>
                     <p className='text-xs font-semibold uppercase tracking-wide text-cream-400/60'>
-                        {t('server.console.description')}
+                        {t('ui.server.console.description')}
                     </p>
                     <div className='mt-1 text-sm font-medium text-cream-50'>{description}</div>
                 </div>
             )}
 
             <ChartBlock
-                title={t('server.console.cpu')}
-                hint={limits?.cpu ? t('server.console.of_value', { value: `${limits.cpu}%` }) : undefined}
+                title={t('ui.server.console.cpu')}
+                hint={limits?.cpu ? t('ui.server.console.of_value', { value: `${limits.cpu}%` }) : undefined}
                 value={<span className='tabular-nums'>{live.cpu.toFixed(1)}%</span>}
             >
                 <EChartsLineChart
@@ -222,10 +222,10 @@ const StatGraphs = () => {
             </ChartBlock>
 
             <ChartBlock
-                title={t('server.console.memory')}
+                title={t('ui.server.console.memory')}
                 hint={
                     limits?.memory
-                        ? t('server.console.of_value', { value: bytesToString(mbToBytes(limits.memory)) })
+                        ? t('ui.server.console.of_value', { value: bytesToString(mbToBytes(limits.memory)) })
                         : undefined
                 }
                 value={<span className='tabular-nums'>{bytesToString(live.memory)}</span>}
@@ -244,7 +244,7 @@ const StatGraphs = () => {
             </ChartBlock>
 
             <ChartBlock
-                title={t('server.console.network_activity')}
+                title={t('ui.server.console.network_activity')}
                 value={
                     <div className='flex flex-col items-end gap-1 text-xs font-semibold tabular-nums'>
                         <span className='flex items-center gap-1.5'>

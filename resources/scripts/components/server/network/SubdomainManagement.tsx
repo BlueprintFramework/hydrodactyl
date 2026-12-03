@@ -57,11 +57,11 @@ const createValidationSchema = (t: Translate) =>
     yup.object().shape({
         subdomain: yup
             .string()
-            .required(t('server.network.subdomain.name_required'))
-            .min(1, t('server.network.subdomain.min_length'))
-            .max(63, t('server.network.subdomain.max_length'))
-            .matches(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/i, t('server.network.subdomain.format')),
-        domain_id: yup.string().required(t('server.network.subdomain.domain_required')),
+            .required(t('ui.server.network.subdomain.name_required'))
+            .min(1, t('ui.server.network.subdomain.min_length'))
+            .max(63, t('ui.server.network.subdomain.max_length'))
+            .matches(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/i, t('ui.server.network.subdomain.format')),
+        domain_id: yup.string().required(t('ui.server.network.subdomain.domain_required')),
     });
 
 const SubdomainManagement = () => {
@@ -127,7 +127,7 @@ const SubdomainManagement = () => {
                 setAvailabilityStatus({
                     checked: true,
                     available: false,
-                    message: t('server.network.subdomain.check_failed'),
+                    message: t('ui.server.network.subdomain.check_failed'),
                 });
             } finally {
                 setCheckingAvailability(false);
@@ -201,7 +201,7 @@ const SubdomainManagement = () => {
             <div className='flex items-center justify-center py-12'>
                 <div className='flex flex-col items-center gap-3'>
                     <div className='animate-spin rounded-full h-6 w-6 border-b-2 border-brand'></div>
-                    <p className='text-sm text-neutral-400'>{t('server.network.subdomain.loading')}</p>
+                    <p className='text-sm text-neutral-400'>{t('ui.server.network.subdomain.loading')}</p>
                 </div>
             </div>
         );
@@ -230,10 +230,10 @@ const SubdomainManagement = () => {
                         </svg>
                     </div>
                     <h4 className='text-md font-medium text-zinc-200 mb-1'>
-                        {t('server.network.subdomain.no_domains_title')}
+                        {t('ui.server.network.subdomain.no_domains_title')}
                     </h4>
                     <p className='text-sm text-zinc-400 max-w-sm'>
-                        {t('server.network.subdomain.no_domains_description')}
+                        {t('ui.server.network.subdomain.no_domains_description')}
                     </p>
                 </div>
             </div>
@@ -243,15 +243,15 @@ const SubdomainManagement = () => {
     return (
         <div>
             <ConfirmationModal
-                title={t('server.network.subdomain.delete_title')}
-                buttonText={t('server.network.subdomain.delete')}
+                title={t('ui.server.network.subdomain.delete_title')}
+                buttonText={t('ui.server.network.subdomain.delete')}
                 visible={showDeleteConfirmation}
                 loading={loading}
                 disabled={loading}
                 onConfirmed={() => handleDeleteSubdomain()}
                 onModalDismissed={() => setShowDeleteConfirmation(false)}
             >
-                {t('server.network.subdomain.delete_confirm')}
+                {t('ui.server.network.subdomain.delete_confirm')}
             </ConfirmationModal>
 
             {subdomainInfo?.current_subdomain && (
@@ -265,8 +265,8 @@ const SubdomainManagement = () => {
                         }
                     >
                         {subdomainInfo.current_subdomain.attributes.is_active
-                            ? t('common.active')
-                            : t('common.inactive')}
+                            ? t('ui.common.active')
+                            : t('ui.common.inactive')}
                     </span>
                 </div>
             )}
@@ -279,7 +279,7 @@ const SubdomainManagement = () => {
                     <div className='bg-[#ffffff08] border border-[#ffffff15] rounded-lg p-4'>
                         <div className='flex items-center justify-between'>
                             <div>
-                                <p className='text-sm text-zinc-400 mb-2'>{t('server.network.subdomain.current')}</p>
+                                <p className='text-sm text-zinc-400 mb-2'>{t('ui.server.network.subdomain.current')}</p>
                                 <p className='text-lg font-medium text-primary font-mono'>
                                     {subdomainInfo?.current_subdomain?.attributes?.full_domain}
                                 </p>
@@ -293,10 +293,12 @@ const SubdomainManagement = () => {
                             onClick={() => setShowDeleteConfirmation(true)}
                             disabled={loading}
                         >
-                            {loading ? t('server.network.subdomain.deleting') : t('server.network.subdomain.delete')}
+                            {loading
+                                ? t('ui.server.network.subdomain.deleting')
+                                : t('ui.server.network.subdomain.delete')}
                         </Button>
                         <Button type='button' variant='secondary' onClick={() => setIsEditing(true)} disabled={loading}>
-                            {t('server.network.subdomain.edit')}
+                            {t('ui.server.network.subdomain.edit')}
                         </Button>
                     </div>
                 </div>
@@ -322,14 +324,14 @@ const SubdomainManagement = () => {
                             <div className='space-y-4'>
                                 <FormikFieldWrapper
                                     name='subdomain'
-                                    label={t('server.network.subdomain.label')}
-                                    description={t('server.network.subdomain.description')}
+                                    label={t('ui.server.network.subdomain.label')}
+                                    description={t('ui.server.network.subdomain.description')}
                                 >
                                     <div className='flex items-center border border-[#ffffff15] overflow-hidden hover:border-[#ffffff25] transition-colors'>
                                         <Field
                                             as={CleanInput}
                                             name='subdomain'
-                                            placeholder={t('server.network.subdomain.placeholder')}
+                                            placeholder={t('ui.server.network.subdomain.placeholder')}
                                             className='flex-1 px-4 py-3'
                                             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                                                 const value = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '');
@@ -377,7 +379,7 @@ const SubdomainManagement = () => {
                                         {checkingAvailability ? (
                                             <div className='flex items-center text-sm text-blue-300'>
                                                 <div className='animate-spin rounded-full h-4 w-4 border-b-2 border-blue-400 mr-3'></div>
-                                                {t('server.network.subdomain.checking')}
+                                                {t('ui.server.network.subdomain.checking')}
                                             </div>
                                         ) : (
                                             availabilityStatus && (
@@ -409,7 +411,7 @@ const SubdomainManagement = () => {
                                             }}
                                             disabled={isSubmitting || loading}
                                         >
-                                            {t('common.cancel')}
+                                            {t('ui.common.cancel')}
                                         </Button>
                                         <Button
                                             type='submit'
@@ -424,8 +426,8 @@ const SubdomainManagement = () => {
                                             }
                                         >
                                             {isSubmitting
-                                                ? t('common.saving')
-                                                : t('server.network.subdomain.save_changes')}
+                                                ? t('ui.common.saving')
+                                                : t('ui.server.network.subdomain.save_changes')}
                                         </Button>
                                     </>
                                 ) : (
@@ -442,8 +444,8 @@ const SubdomainManagement = () => {
                                         }
                                     >
                                         {isSubmitting
-                                            ? t('server.network.subdomain.creating')
-                                            : t('server.network.subdomain.create')}
+                                            ? t('ui.server.network.subdomain.creating')
+                                            : t('ui.server.network.subdomain.create')}
                                     </Button>
                                 )}
                             </div>

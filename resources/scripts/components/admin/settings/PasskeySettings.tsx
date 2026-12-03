@@ -18,8 +18,8 @@ const Toggle = ({ value, onChange }: { value: boolean; onChange: (value: boolean
             value={value ? 'true' : 'false'}
             onChange={(next) => onChange(next === 'true')}
             options={[
-                { value: 'false', label: t('common.disabled') },
-                { value: 'true', label: t('common.enabled') },
+                { value: 'false', label: t('ui.common.disabled') },
+                { value: 'true', label: t('ui.common.enabled') },
             ]}
         />
     );
@@ -46,10 +46,10 @@ const PasskeyForm = ({ settings, onSaved }: { settings: PasskeyValues; onSaved: 
                 'passkeys:allowed_origins': allowedOrigins,
             });
             await onSaved();
-            toast.success(t('admin.settings.saved'));
+            toast.success(t('ui.admin.settings.saved'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.settings.save_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.save_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -64,17 +64,17 @@ const PasskeyForm = ({ settings, onSaved }: { settings: PasskeyValues; onSaved: 
             className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'
         >
             <Field
-                label={t('admin.common.status')}
+                label={t('ui.admin.common.status')}
                 error={errors['passkeys:enabled']}
-                hint={t('admin.settings.passkeys_enabled_hint')}
+                hint={t('ui.admin.settings.passkeys_enabled_hint')}
             >
                 <Toggle value={enabled} onChange={setEnabled} />
             </Field>
 
             <Field
-                label={t('admin.settings.passkeys_max_per_user')}
+                label={t('ui.admin.settings.passkeys_max_per_user')}
                 error={errors['passkeys:max_per_user']}
-                hint={t('admin.settings.passkeys_max_per_user_hint')}
+                hint={t('ui.admin.settings.passkeys_max_per_user_hint')}
             >
                 <Input.Text
                     type='number'
@@ -86,9 +86,9 @@ const PasskeyForm = ({ settings, onSaved }: { settings: PasskeyValues; onSaved: 
             </Field>
 
             <Field
-                label={t('admin.settings.passkeys_relying_party_id')}
+                label={t('ui.admin.settings.passkeys_relying_party_id')}
                 error={errors['passkeys:relying_party_id']}
-                hint={t('admin.settings.passkeys_relying_party_id_hint')}
+                hint={t('ui.admin.settings.passkeys_relying_party_id_hint')}
             >
                 <Input.Text
                     value={relyingPartyId}
@@ -99,9 +99,9 @@ const PasskeyForm = ({ settings, onSaved }: { settings: PasskeyValues; onSaved: 
             </Field>
 
             <Field
-                label={t('admin.settings.passkeys_allowed_origins')}
+                label={t('ui.admin.settings.passkeys_allowed_origins')}
                 error={errors['passkeys:allowed_origins']}
-                hint={t('admin.settings.passkeys_allowed_origins_hint')}
+                hint={t('ui.admin.settings.passkeys_allowed_origins_hint')}
             >
                 <Input.Text
                     value={allowedOrigins}
@@ -113,7 +113,7 @@ const PasskeyForm = ({ settings, onSaved }: { settings: PasskeyValues; onSaved: 
 
             <div className='flex justify-end'>
                 <Button type='submit' disabled={submitting}>
-                    {t('common.save')}
+                    {t('ui.common.save')}
                 </Button>
             </div>
         </form>
