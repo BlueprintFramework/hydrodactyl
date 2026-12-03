@@ -27,7 +27,7 @@ const CreateGroupModal = ({ onClose, onCreated }: CreateGroupModalProps) => {
             await createServerGroup(name.trim(), undefined, description.trim() || undefined);
             onCreated();
         } catch (err: unknown) {
-            const message = err instanceof Error ? err.message : t('dashboard.groups.create_failed');
+            const message = err instanceof Error ? err.message : t('ui.dashboard.groups.create_failed');
             setError(message);
         } finally {
             setLoading(false);
@@ -38,28 +38,28 @@ const CreateGroupModal = ({ onClose, onCreated }: CreateGroupModalProps) => {
         <Dialog.Confirm
             open
             onClose={onClose}
-            title={t('dashboard.groups.create_title')}
-            confirm={t('dashboard.groups.create')}
+            title={t('ui.dashboard.groups.create_title')}
+            confirm={t('ui.dashboard.groups.create')}
             onConfirmed={handleSubmit}
             confirmDisabled={!name.trim() || loading}
         >
             <div className='space-y-4'>
                 <div>
-                    <Label className='text-sm text-secondary'>{t('dashboard.groups.name_label')}</Label>
+                    <Label className='text-sm text-secondary'>{t('ui.dashboard.groups.name_label')}</Label>
                     <Input
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder={t('dashboard.groups.name_placeholder')}
+                        placeholder={t('ui.dashboard.groups.name_placeholder')}
                         autoFocus
                         className='w-full'
                     />
                 </div>
                 <div>
-                    <Label className='text-sm text-secondary'>{t('dashboard.groups.description_label')}</Label>
+                    <Label className='text-sm text-secondary'>{t('ui.dashboard.groups.description_label')}</Label>
                     <Textarea
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
-                        placeholder={t('dashboard.groups.description_placeholder')}
+                        placeholder={t('ui.dashboard.groups.description_placeholder')}
                         rows={3}
                         className='w-full'
                     />

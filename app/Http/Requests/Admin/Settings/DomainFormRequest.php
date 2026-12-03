@@ -21,20 +21,25 @@ class DomainFormRequest extends AdminFormRequest
                 'regex:/^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*$/',
                 $domainId ? "unique:domains,name,{$domainId}" : 'unique:domains,name',
             ],
-            'dns_provider' => 'required|string|in:cloudflare,hetzner,route53,bunny,spaceship,marque',
+            'dns_provider' => 'required|string|in:cloudflare,hetzner,route53,bunny,spaceship,marque,ovh,infomaniak,porkbun',
             'dns_config' => 'required|array',
-            'dns_config.api_token' => 'required_if:dns_provider,cloudflare,hetzner|string|min:1',
+            'dns_config.api_token' => 'required_if:dns_provider,cloudflare,hetzner,infomaniak|string|min:1',
             'dns_config.access_key_id' => 'required_if:dns_provider,route53|string|min:1',
             'dns_config.secret_access_key' => 'required_if:dns_provider,route53|string|min:1',
             'dns_config.region' => 'sometimes|string|min:1',
             'dns_config.hosted_zone_id' => 'sometimes|string|min:1',
             'dns_config.zone_id' => 'sometimes|string|min:1',
+            'dns_config.zone' => 'sometimes|nullable|string',
             'dns_config.session_id' => 'sometimes|nullable|uuid',
             'dns_config.identifier' => 'sometimes|nullable|string',
             'dns_config.app_password' => 'sometimes|nullable|string',
             'dns_config.pds_url' => 'sometimes|nullable|string',
-            'dns_config.api_key' => 'required_if:dns_provider,bunny,spaceship|string|min:1',
-            'dns_config.api_secret' => 'required_if:dns_provider,spaceship|string|min:1',
+            'dns_config.api_key' => 'required_if:dns_provider,bunny,spaceship,porkbun|string|min:1',
+            'dns_config.api_secret' => 'required_if:dns_provider,spaceship,porkbun|string|min:1',
+            'dns_config.endpoint' => 'sometimes|nullable|string|in:ovh-eu,ovh-ca,ovh-us',
+            'dns_config.application_key' => 'required_if:dns_provider,ovh|string|min:1',
+            'dns_config.application_secret' => 'required_if:dns_provider,ovh|string|min:1',
+            'dns_config.consumer_key' => 'required_if:dns_provider,ovh|string|min:1',
             'is_active' => 'sometimes|boolean',
             'is_default' => 'sometimes|boolean',
         ];
@@ -57,6 +62,9 @@ class DomainFormRequest extends AdminFormRequest
             'dns_config.secret_access_key.required_if' => __('validation.json_api.dns_secret_access_key_required'),
             'dns_config.api_key.required_if' => __('validation.json_api.dns_api_key_required'),
             'dns_config.api_secret.required_if' => __('validation.json_api.dns_api_secret_required'),
+            'dns_config.application_key.required_if' => __('validation.json_api.dns_application_key_required'),
+            'dns_config.application_secret.required_if' => __('validation.json_api.dns_application_secret_required'),
+            'dns_config.consumer_key.required_if' => __('validation.json_api.dns_consumer_key_required'),
         ];
     }
 
@@ -79,6 +87,10 @@ class DomainFormRequest extends AdminFormRequest
             'dns_config.pds_url' => __('validation.attributes.dns_config.pds_url'),
             'dns_config.api_key' => __('validation.attributes.dns_config.api_key'),
             'dns_config.api_secret' => __('validation.attributes.dns_config.api_secret'),
+            'dns_config.endpoint' => __('validation.attributes.dns_config.endpoint'),
+            'dns_config.application_key' => __('validation.attributes.dns_config.application_key'),
+            'dns_config.application_secret' => __('validation.attributes.dns_config.application_secret'),
+            'dns_config.consumer_key' => __('validation.attributes.dns_config.consumer_key'),
         ];
     }
 

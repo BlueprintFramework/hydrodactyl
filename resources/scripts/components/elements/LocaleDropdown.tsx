@@ -27,7 +27,7 @@ const LocaleDropdown = ({ className }: LocaleDropdownProps) => {
                     type='button'
                     size={'sm'}
                     variant={'secondary'}
-                    aria-label={t('panel.language')}
+                    aria-label={t('ui.panel.language')}
                     className={cn('h-8 gap-2 rounded-full px-3', className)}
                 >
                     {current?.label ?? locale}

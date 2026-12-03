@@ -72,11 +72,11 @@ const SetupTOTPDialogContent = ({ onTokens }: Props) => {
             </div>
             <CopyOnClick text={token?.secret}>
                 <p className={'font-mono text-sm text-zinc-100 text-center mt-2'}>
-                    {token?.secret.match(/.{1,4}/g)?.join(' ') || t('common.loading')}
+                    {token?.secret.match(/.{1,4}/g)?.join(' ') || t('ui.common.loading')}
                 </p>
             </CopyOnClick>
             <p id={'totp-code-description'} className={'mt-6'}>
-                {t('account.two_factor.scan_description')}
+                {t('ui.account.two_factor.scan_description')}
             </p>
             <Input.Text
                 aria-labelledby={'totp-code-description'}
@@ -91,7 +91,7 @@ const SetupTOTPDialogContent = ({ onTokens }: Props) => {
                 pattern={'\\d{6}'}
             />
             <label htmlFor={'totp-password'} className={'block mt-3'}>
-                {t('account.two_factor.account_password_label')}
+                {t('ui.account.two_factor.account_password_label')}
             </label>
             <Input.Text
                 variant={Input.Text.Variants.Loose}
@@ -102,7 +102,7 @@ const SetupTOTPDialogContent = ({ onTokens }: Props) => {
             />
             <Dialog.Footer>
                 <Button variant='secondary' onClick={close}>
-                    {t('common.cancel')}
+                    {t('ui.common.cancel')}
                 </Button>
                 {/* <Tooltip
           disabled={password.length > 0 && value.length === 6}
@@ -118,7 +118,7 @@ const SetupTOTPDialogContent = ({ onTokens }: Props) => {
                     type={'submit'}
                     form={'enable-totp-form'}
                 >
-                    {t('common.enable')}
+                    {t('ui.common.enable')}
                 </Button>
                 {/* </Tooltip> */}
             </Dialog.Footer>
@@ -131,8 +131,8 @@ const SetupTOTPDialog = ({ open, onClose, onTokens }: Props & DialogProps) => {
     const DialogComponent = useMemo(
         () =>
             asDialog({
-                title: t('account.two_factor.enable'),
-                description: t('account.two_factor.enable_description'),
+                title: t('ui.account.two_factor.enable'),
+                description: t('ui.account.two_factor.enable_description'),
             })(SetupTOTPDialogContent),
         [t],
     );

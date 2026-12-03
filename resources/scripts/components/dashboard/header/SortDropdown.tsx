@@ -27,7 +27,7 @@ const SortDropdown = ({ presets, value, onSortChange }: SortDropdownProps) => {
     const descending = value?.startsWith('-') ?? false;
     const field = descending ? value?.slice(1) : value;
     const currentPreset = useMemo(() => presets.find((p) => p.value === field), [presets, field]);
-    const directionLabel = descending ? t('dashboard.sort.descending') : t('dashboard.sort.ascending');
+    const directionLabel = descending ? t('ui.dashboard.sort.descending') : t('ui.dashboard.sort.ascending');
 
     return (
         <div className='flex items-center gap-1.5 sm:gap-2'>
@@ -38,15 +38,15 @@ const SortDropdown = ({ presets, value, onSortChange }: SortDropdownProps) => {
                         variant={'secondary'}
                         aria-label={
                             currentPreset
-                                ? t('dashboard.sort.aria_sorted', { sort: currentPreset.label })
-                                : t('dashboard.sort.aria')
+                                ? t('ui.dashboard.sort.aria_sorted', { sort: currentPreset.label })
+                                : t('ui.dashboard.sort.aria')
                         }
                         className='grow h-11 sm:h-8 px-2 sm:px-3 gap-1 rounded-full hover:cursor-pointer'
                     >
                         <div className='flex flex-row items-center gap-1.5'>
                             <HugeiconsIcon size={16} strokeWidth={2} icon={Sorting01Icon} className='size-4' />
                             <span className='hidden sm:inline'>
-                                {currentPreset?.label || t('dashboard.sort.label')}
+                                {currentPreset?.label || t('ui.dashboard.sort.label')}
                             </span>
                         </div>
                     </Button>
@@ -68,7 +68,7 @@ const SortDropdown = ({ presets, value, onSortChange }: SortDropdownProps) => {
                         <>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onSelect={() => onSortChange('')} className='text-red-400'>
-                                {t('dashboard.sort.clear')}
+                                {t('ui.dashboard.sort.clear')}
                             </DropdownMenuItem>
                         </>
                     )}
@@ -78,7 +78,7 @@ const SortDropdown = ({ presets, value, onSortChange }: SortDropdownProps) => {
                 size={'sm'}
                 variant={'secondary'}
                 disabled={!field}
-                aria-label={t('dashboard.sort.aria_direction', { direction: directionLabel })}
+                aria-label={t('ui.dashboard.sort.aria_direction', { direction: directionLabel })}
                 title={directionLabel}
                 onClick={() => field && onSortChange(descending ? field : `-${field}`)}
                 className='size-11 sm:size-8 p-0 rounded-full'

@@ -23,10 +23,10 @@ const OwnerFilterDropdown = ({ value, rootAdmin, onChange }: OwnerFilterDropdown
     const { t } = useTranslation();
     const labels = useMemo<Record<OwnerFilterValue, string>>(
         () => ({
-            owner: t('dashboard.owner_filter.owner'),
-            shared: t('dashboard.owner_filter.shared'),
-            all: t('dashboard.owner_filter.all'),
-            'admin-all': t('dashboard.owner_filter.admin_all'),
+            owner: t('ui.dashboard.owner_filter.owner'),
+            shared: t('ui.dashboard.owner_filter.shared'),
+            all: t('ui.dashboard.owner_filter.all'),
+            'admin-all': t('ui.dashboard.owner_filter.admin_all'),
         }),
         [t],
     );
@@ -43,7 +43,7 @@ const OwnerFilterDropdown = ({ value, rootAdmin, onChange }: OwnerFilterDropdown
                 <Button
                     size={'sm'}
                     variant={'secondary'}
-                    aria-label={t('dashboard.owner_filter.aria', { filter: labels[value] })}
+                    aria-label={t('ui.dashboard.owner_filter.aria', { filter: labels[value] })}
                     className='h-11 sm:h-8 px-2 sm:px-3 gap-1 rounded-full hover:cursor-pointer'
                 >
                     <div className='flex flex-row items-center gap-1.5'>
@@ -64,7 +64,7 @@ const OwnerFilterDropdown = ({ value, rootAdmin, onChange }: OwnerFilterDropdown
                 ))}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={() => onChange('all')} className='text-red-400'>
-                    {t('common.reset')}
+                    {t('ui.common.reset')}
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

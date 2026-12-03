@@ -32,7 +32,7 @@ function ScheduleContainer() {
     }, [uuid, setSchedules, clearFlashes, clearAndAddHttpError]);
 
     return (
-        <ServerContentBlock title={t('navigation.schedules')} className='p-0!' showFlashKey={'server:schedules'}>
+        <ServerContentBlock title={t('ui.navigation.schedules')} className='p-0!' showFlashKey={'server:schedules'}>
             <ServerHeader />
             <div className='rounded-xl shadow-sm px-4 py-8 sm:px-14 sm:py-14 w-full'>
                 <div className='flex items-center justify-between mb-2'>
@@ -41,10 +41,10 @@ function ScheduleContainer() {
                             <div className='flex items-center gap-4'>
                                 <Button variant='secondary' className='gap-2' onClick={() => setVisible(true)}>
                                     <Plus width={22} height={22} className='w-4 h-4' fill='currentColor' />
-                                    {t('server.schedules.new')}
+                                    {t('ui.server.schedules.new')}
                                 </Button>
                                 <span className='text-sm text-zinc-300'>
-                                    {t('server.schedules.count', { count: schedules.length })}
+                                    {t('ui.server.schedules.count', { count: schedules.length })}
                                 </span>
                             </div>
                         </Can>
@@ -54,7 +54,7 @@ function ScheduleContainer() {
                     <div className='flex items-center justify-center py-12'>
                         <div className='flex flex-col items-center gap-3'>
                             <div className='animate-spin rounded-full h-6 w-6 border-b-2 border-brand' />
-                            <p className='text-sm text-neutral-400'>{t('server.schedules.loading')}</p>
+                            <p className='text-sm text-neutral-400'>{t('ui.server.schedules.loading')}</p>
                         </div>
                     </div>
                 ) : schedules.length === 0 ? (
@@ -75,10 +75,10 @@ function ScheduleContainer() {
                                 </svg>
                             </div>
                             <h4 className='text-lg font-medium text-zinc-200 mb-2'>
-                                {t('server.schedules.empty_title')}
+                                {t('ui.server.schedules.empty_title')}
                             </h4>
                             <p className='text-sm text-zinc-400 max-w-sm text-center'>
-                                {t('server.schedules.empty_description')}
+                                {t('ui.server.schedules.empty_description')}
                             </p>
                         </div>
                     </div>

@@ -67,12 +67,12 @@ const useLogAnalysis = () => {
                 if (showToast) {
                     if (result.analysis?.problems?.length > 0) {
                         toast.success(
-                            t('server.features.mclogs.analysis_complete_issues', {
+                            t('ui.server.features.mclogs.analysis_complete_issues', {
                                 count: result.analysis.problems.length,
                             }),
                         );
                     } else {
-                        toast.info(t('server.features.mclogs.analysis_complete_none'));
+                        toast.info(t('ui.server.features.mclogs.analysis_complete_none'));
                     }
                 }
             } catch (err) {
@@ -84,15 +84,15 @@ const useLogAnalysis = () => {
                     /not found/i.test(rawMessage) ||
                     /no log content/i.test(rawMessage);
 
-                let errorMessage = rawMessage || t('server.features.mclogs.analysis_failed');
+                let errorMessage = rawMessage || t('ui.server.features.mclogs.analysis_failed');
 
                 // Map the known English fallbacks from the API layer to localized copy.
                 if (/latest\.log|no log content/i.test(rawMessage)) {
-                    errorMessage = t('server.features.mclogs.no_log_content');
+                    errorMessage = t('ui.server.features.mclogs.no_log_content');
                 } else if (/not found/i.test(rawMessage)) {
-                    errorMessage = t('server.features.mclogs.log_not_found');
+                    errorMessage = t('ui.server.features.mclogs.log_not_found');
                 } else if (/failed to analyze|HTTP error/i.test(rawMessage)) {
-                    errorMessage = t('server.features.mclogs.analysis_failed');
+                    errorMessage = t('ui.server.features.mclogs.analysis_failed');
                 }
 
                 setError(errorMessage);
@@ -103,7 +103,7 @@ const useLogAnalysis = () => {
 
                 // Only show error toast for manual analysis and unexpected errors
                 if (!looksLikeMissingLog && showToast) {
-                    toast.error(t('server.features.mclogs.analysis_failed'));
+                    toast.error(t('ui.server.features.mclogs.analysis_failed'));
                 }
             } finally {
                 if (mountedRef.current) setAnalyzing(false);
@@ -188,7 +188,7 @@ export const CrashAnalysisCard = () => {
 
     const getCardMessage = () => {
         if (analyzing) {
-            return t('server.features.mclogs.analyzing_card');
+            return t('ui.server.features.mclogs.analyzing_card');
         }
 
         if (error) {
@@ -196,26 +196,26 @@ export const CrashAnalysisCard = () => {
                 /latest\.log/i.test(error) || /not found/i.test(error) || /no log content/i.test(error);
 
             if (looksLikeMissingLog) {
-                return t('server.features.mclogs.crash_no_log');
+                return t('ui.server.features.mclogs.crash_no_log');
             }
-            return t('server.features.mclogs.crash_analysis_failed');
+            return t('ui.server.features.mclogs.crash_analysis_failed');
         }
 
         if (!analysis) {
-            return t('server.features.mclogs.crash_in_progress');
+            return t('ui.server.features.mclogs.crash_in_progress');
         }
 
         const problems = analysis.analysis?.problems ?? [];
         if (problems.length > 0) {
             return t(
                 problems.length === 1
-                    ? 'server.features.mclogs.crash_issues_found_one'
-                    : 'server.features.mclogs.crash_issues_found_other',
+                    ? 'ui.server.features.mclogs.crash_issues_found_one'
+                    : 'ui.server.features.mclogs.crash_issues_found_other',
                 { count: problems.length },
             );
         }
 
-        return t('server.features.mclogs.crash_no_issues');
+        return t('ui.server.features.mclogs.crash_no_issues');
     };
 
     const getCardType = (): 'warning' | 'danger' => {
@@ -234,17 +234,17 @@ export const CrashAnalysisCard = () => {
                 <Alert type={getCardType()}>
                     <div className='flex items-center justify-between gap-3'>
                         <div className='flex-1'>
-                            <p className='font-medium text-sm'>{t('server.features.mclogs.card_title')}</p>
+                            <p className='font-medium text-sm'>{t('ui.server.features.mclogs.card_title')}</p>
                             <p className='text-sm mt-1'>{getCardMessage()}</p>
                         </div>
                         <div className='flex items-center gap-2 flex-shrink-0'>
                             {canViewAnalysis && (
                                 <Button variant='secondary' onClick={() => setModalVisible(true)} size='sm'>
-                                    {t('server.features.mclogs.view_details')}
+                                    {t('ui.server.features.mclogs.view_details')}
                                 </Button>
                             )}
                             <Button variant='secondary' onClick={dismissCard} size='sm'>
-                                {t('server.features.mclogs.dismiss')}
+                                {t('ui.server.features.mclogs.dismiss')}
                             </Button>
                         </div>
                     </div>
@@ -291,9 +291,11 @@ const AnalysisModal = ({
     const renderLoadingState = () => (
         <div className='flex flex-col items-center justify-center py-12' aria-busy='true'>
             <Spinner size='large' />
-            <h3 className='text-lg font-medium text-neutral-200 mt-4'>{t('server.features.mclogs.analyzing_logs')}</h3>
+            <h3 className='text-lg font-medium text-neutral-200 mt-4'>
+                {t('ui.server.features.mclogs.analyzing_logs')}
+            </h3>
             <p className='text-neutral-400 mt-2 text-center max-w-md'>
-                {t('server.features.mclogs.analyzing_logs_description')}
+                {t('ui.server.features.mclogs.analyzing_logs_description')}
             </p>
         </div>
     );
@@ -311,12 +313,12 @@ const AnalysisModal = ({
                     />
                     <div className='flex-1'>
                         <h3 className='font-semibold text-red-400 text-lg'>
-                            {t('server.features.mclogs.analysis_failed_title')}
+                            {t('ui.server.features.mclogs.analysis_failed_title')}
                         </h3>
                         <p className='text-neutral-300 mt-2'>{error}</p>
                         {(/latest\.log/i.test(error ?? '') || /no log content/i.test(error ?? '')) && (
                             <p className='text-neutral-400 mt-3 text-sm'>
-                                {t('server.features.mclogs.missing_log_hint')}
+                                {t('ui.server.features.mclogs.missing_log_hint')}
                             </p>
                         )}
                     </div>
@@ -337,7 +339,7 @@ const AnalysisModal = ({
             <div className='bg-blue-500/10 border border-blue-500/20 rounded-lg p-4 mb-6'>
                 <div className='flex items-center justify-between mb-3'>
                     <h3 className='text-lg font-semibold text-blue-400'>
-                        {t('server.features.mclogs.server_information')}
+                        {t('ui.server.features.mclogs.server_information')}
                     </h3>
                     <a
                         href='https://mclo.gs'
@@ -346,14 +348,14 @@ const AnalysisModal = ({
                         className='text-sm text-blue-400 hover:text-blue-300 flex items-center gap-1.5 transition-colors'
                     >
                         <Link width={22} height={22} className='w-4 h-4' />
-                        {t('server.features.mclogs.powered_by')}
+                        {t('ui.server.features.mclogs.powered_by')}
                     </a>
                 </div>
 
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-3'>
                     <div className='bg-blue-500/5 rounded-lg p-3'>
                         <p className='text-blue-400 font-medium text-sm mb-1'>
-                            {t('server.features.mclogs.server_type')}
+                            {t('ui.server.features.mclogs.server_type')}
                         </p>
                         <p className='text-neutral-200'>
                             {serverType} {serverVersion}
@@ -371,7 +373,7 @@ const AnalysisModal = ({
                 {information.length > 3 && (
                     <details className='mt-3'>
                         <summary className='text-blue-400 text-sm cursor-pointer hover:text-blue-300 transition-colors'>
-                            {t('server.features.mclogs.show_more', { count: information.length - 3 })}
+                            {t('ui.server.features.mclogs.show_more', { count: information.length - 3 })}
                         </summary>
                         <div className='grid grid-cols-1 md:grid-cols-2 gap-3 mt-3'>
                             {information.slice(3).map((info, idx) => (
@@ -405,9 +407,11 @@ const AnalysisModal = ({
                         />
                         <div>
                             <h3 className='font-semibold text-green-400 text-lg'>
-                                {t('server.features.mclogs.no_issues_title')}
+                                {t('ui.server.features.mclogs.no_issues_title')}
                             </h3>
-                            <p className='text-neutral-300 mt-2'>{t('server.features.mclogs.no_issues_description')}</p>
+                            <p className='text-neutral-300 mt-2'>
+                                {t('ui.server.features.mclogs.no_issues_description')}
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -417,7 +421,7 @@ const AnalysisModal = ({
         return (
             <div className='space-y-4 mb-6'>
                 <h3 className='text-lg font-semibold text-red-400'>
-                    {t('server.features.mclogs.issues_found', { count: problems.length })}
+                    {t('ui.server.features.mclogs.issues_found', { count: problems.length })}
                 </h3>
 
                 <div className='space-y-3'>
@@ -437,7 +441,7 @@ const AnalysisModal = ({
                                         {!!problem.entry?.lines?.length && (
                                             <div className='bg-red-500/5 border border-red-500/10 rounded-lg p-3 mb-3'>
                                                 <p className='text-red-400/70 text-sm mb-2 font-medium'>
-                                                    {t('server.features.mclogs.error_log')}
+                                                    {t('ui.server.features.mclogs.error_log')}
                                                 </p>
                                                 <div className='max-h-40 overflow-y-auto font-mono text-sm space-y-1'>
                                                     {problem.entry.lines.map((line, lineIdx) => (
@@ -475,7 +479,7 @@ const AnalysisModal = ({
         return (
             <div className='space-y-4'>
                 <h3 className='text-lg font-semibold text-green-400'>
-                    {t('server.features.mclogs.recommended_solutions', { count: allSolutions.length })}
+                    {t('ui.server.features.mclogs.recommended_solutions', { count: allSolutions.length })}
                 </h3>
 
                 <div className='bg-green-500/10 border border-green-500/20 rounded-lg p-4'>
@@ -508,7 +512,7 @@ const AnalysisModal = ({
         if (!analysis) {
             return (
                 <div className='text-center py-12'>
-                    <p className='text-neutral-400'>{t('server.features.mclogs.no_analysis')}</p>
+                    <p className='text-neutral-400'>{t('ui.server.features.mclogs.no_analysis')}</p>
                 </div>
             );
         }
@@ -527,7 +531,7 @@ const AnalysisModal = ({
             visible={visible}
             onDismissed={closeModal}
             closeOnBackground={!analyzing}
-            title={t('server.features.mclogs.title')}
+            title={t('ui.server.features.mclogs.title')}
             showSpinnerOverlay={false}
         >
             <div className='w-full max-w-4xl'>
@@ -535,10 +539,12 @@ const AnalysisModal = ({
 
                 <div className='flex justify-center gap-3 mt-8 pt-4 border-t border-neutral-700'>
                     <Button variant='secondary' onClick={manualAnalyze} disabled={analyzing}>
-                        {analyzing ? t('server.features.mclogs.analyzing') : t('server.features.mclogs.analyze_again')}
+                        {analyzing
+                            ? t('ui.server.features.mclogs.analyzing')
+                            : t('ui.server.features.mclogs.analyze_again')}
                     </Button>
                     <Button onClick={closeModal} disabled={analyzing}>
-                        {t('common.close')}
+                        {t('ui.common.close')}
                     </Button>
                 </div>
             </div>

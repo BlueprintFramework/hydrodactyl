@@ -153,11 +153,11 @@ const BackupContextMenu = ({ backup }: Props) => {
     return (
         <>
             {/* Rename Dialog */}
-            <Dialog open={modal === 'rename'} onClose={() => setModal('')} title={t('server.backups.rename_title')}>
+            <Dialog open={modal === 'rename'} onClose={() => setModal('')} title={t('ui.server.backups.rename_title')}>
                 <div className='space-y-4'>
                     <div>
                         <label htmlFor='backup-name' className='block text-sm font-medium text-zinc-200 mb-2'>
-                            {t('server.backups.rename_name_label')}
+                            {t('ui.server.backups.rename_name_label')}
                         </label>
                         <input
                             id='backup-name'
@@ -165,7 +165,7 @@ const BackupContextMenu = ({ backup }: Props) => {
                             value={newName}
                             onChange={(e) => setNewName(e.target.value)}
                             className='w-full px-3 py-2 bg-zinc-800 border border-zinc-600 rounded-lg text-zinc-100 placeholder-zinc-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500'
-                            placeholder={t('server.backups.backup_name_placeholder')}
+                            placeholder={t('ui.server.backups.backup_name_placeholder')}
                             maxLength={191}
                         />
                     </div>
@@ -173,10 +173,10 @@ const BackupContextMenu = ({ backup }: Props) => {
 
                 <Dialog.Footer>
                     <Button onClick={() => setModal('')} variant='secondary'>
-                        {t('common.cancel')}
+                        {t('ui.common.cancel')}
                     </Button>
                     <Button onClick={doRename} disabled={!newName.trim() || newName.trim() === backup.name}>
-                        {t('server.backups.rename_confirm')}
+                        {t('ui.server.backups.rename_confirm')}
                     </Button>
                 </Dialog.Footer>
             </Dialog>
@@ -185,10 +185,10 @@ const BackupContextMenu = ({ backup }: Props) => {
             <Dialog.Confirm
                 open={modal === 'unlock'}
                 onClose={() => setModal('')}
-                title={t('server.backups.unlock_title', { name: backup.name })}
+                title={t('ui.server.backups.unlock_title', { name: backup.name })}
                 onConfirmed={onLockToggle}
             >
-                {t('server.backups.unlock_description')}
+                {t('ui.server.backups.unlock_description')}
             </Dialog.Confirm>
 
             {/* Restore Modal */}
@@ -196,15 +196,18 @@ const BackupContextMenu = ({ backup }: Props) => {
                 open={modal === 'restore'}
                 onClose={() => setModal('')}
                 onConfirmed={doRestorationAction}
-                title={t('server.backups.restore_title')}
+                title={t('ui.server.backups.restore_title')}
                 flashKey='backup:restore'
                 loading={loading}
-                description={t('server.backups.restore_description', { name: backup.name })}
-                warningItems={[t('server.backups.restore_warning_data'), t('server.backups.restore_warning_undo')]}
+                description={t('ui.server.backups.restore_description', { name: backup.name })}
+                warningItems={[
+                    t('ui.server.backups.restore_warning_data'),
+                    t('ui.server.backups.restore_warning_undo'),
+                ]}
                 confirmText={
                     countdown > 0
-                        ? t('server.backups.restore_confirm_countdown', { countdown })
-                        : t('server.backups.restore_confirm')
+                        ? t('ui.server.backups.restore_confirm_countdown', { countdown })
+                        : t('ui.server.backups.restore_confirm')
                 }
             />
 
@@ -213,12 +216,12 @@ const BackupContextMenu = ({ backup }: Props) => {
                 open={modal === 'delete'}
                 onClose={() => setModal('')}
                 onConfirmed={doDeletion}
-                title={t('server.backups.delete_title', { name: backup.name })}
+                title={t('ui.server.backups.delete_title', { name: backup.name })}
                 flashKey='backup:delete'
                 loading={loading}
-                description={t('server.backups.delete_description')}
-                warningItems={[t('server.backups.delete_warning')]}
-                confirmText={t('server.backups.delete_confirm')}
+                description={t('ui.server.backups.delete_description')}
+                warningItems={[t('ui.server.backups.delete_warning')]}
+                confirmText={t('ui.server.backups.delete_confirm')}
             />
 
             <SpinnerOverlay visible={loading} fixed />
@@ -240,24 +243,24 @@ const BackupContextMenu = ({ backup }: Props) => {
                         <Can action={'backup.download'}>
                             <DropdownMenuItem onClick={doDownload} className='cursor-pointer'>
                                 <ArrowDownToLine width={22} height={22} className='mr-2' fill='currentColor' />
-                                {t('common.download')}
+                                {t('ui.common.download')}
                             </DropdownMenuItem>
                         </Can>
                         <Can action={'backup.restore'}>
                             <DropdownMenuItem onClick={() => setModal('restore')} className='cursor-pointer'>
                                 <CloudArrowUpIn width={22} height={22} className=' mr-2' fill='currentColor' />
-                                {t('server.backups.restore')}
+                                {t('ui.server.backups.restore')}
                             </DropdownMenuItem>
                         </Can>
                         <Can action={'backup.delete'}>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={() => setModal('rename')} className='cursor-pointer'>
                                 <Pencil width={22} height={22} className=' mr-2' fill='currentColor' />
-                                {t('server.backups.rename')}
+                                {t('ui.server.backups.rename')}
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={onLockToggle} className='cursor-pointer'>
                                 <Shield width={22} height={22} className=' mr-2' fill='currentColor' />
-                                {backup.isLocked ? t('server.backups.unlock') : t('server.backups.lock')}
+                                {backup.isLocked ? t('ui.server.backups.unlock') : t('ui.server.backups.lock')}
                             </DropdownMenuItem>
                             {!backup.isLocked && (
                                 <>
@@ -267,7 +270,7 @@ const BackupContextMenu = ({ backup }: Props) => {
                                         className='cursor-pointer text-red-400 focus:text-red-300'
                                     >
                                         <TrashBin width={22} height={22} className=' mr-2' fill='currentColor' />
-                                        {t('common.delete')}
+                                        {t('ui.common.delete')}
                                     </DropdownMenuItem>
                                 </>
                             )}
@@ -283,7 +286,7 @@ const BackupContextMenu = ({ backup }: Props) => {
                     className='flex items-center gap-2'
                 >
                     <TrashBin width={22} height={22} fill='currentColor' />
-                    <span className='hidden sm:inline'>{t('common.delete')}</span>
+                    <span className='hidden sm:inline'>{t('ui.common.delete')}</span>
                 </Button>
             )}
         </>

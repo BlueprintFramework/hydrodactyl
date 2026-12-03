@@ -36,14 +36,14 @@ const SoftwareSelection = ({ selectedNest, isLoading, selectedEggUuid, onSelectE
     }, [eggs, normalizedQuery]);
 
     return (
-        <SoftwareCard title={t('server.software.selection.title', { nest: selectedNest?.attributes.name })}>
+        <SoftwareCard title={t('ui.server.software.selection.title', { nest: selectedNest?.attributes.name })}>
             <div className='space-y-4'>
                 <div className='flex flex-col sm:flex-row gap-3'>
                     <Button variant='secondary' onClick={onBack} className='w-full sm:w-auto'>
-                        {t('server.software.selection.back_to_games')}
+                        {t('ui.server.software.selection.back_to_games')}
                     </Button>
                     <Button variant='secondary' onClick={onCancel} className='w-full sm:w-auto'>
-                        {t('common.cancel')}
+                        {t('ui.common.cancel')}
                     </Button>
                 </div>
 
@@ -51,23 +51,23 @@ const SoftwareSelection = ({ selectedNest, isLoading, selectedEggUuid, onSelectE
                     id='software-search'
                     value={query}
                     onChange={setQuery}
-                    placeholder={t('server.software.selection.search_placeholder')}
+                    placeholder={t('ui.server.software.selection.search_placeholder')}
                 />
 
                 {isLoading ? (
                     <div className='flex items-center justify-center py-16'>
                         <div className='flex flex-col items-center text-center'>
                             <Spinner size='large' />
-                            <p className='text-cream-400/70 mt-4'>{t('server.software.selection.loading')}</p>
+                            <p className='text-cream-400/70 mt-4'>{t('ui.server.software.selection.loading')}</p>
                         </div>
                     </div>
                 ) : filteredEggs.length === 0 ? (
                     <div className='flex flex-col items-center justify-center py-12 text-center'>
-                        <p className='text-cream-400 font-medium'>{t('server.software.selection.no_results')}</p>
+                        <p className='text-cream-400 font-medium'>{t('ui.server.software.selection.no_results')}</p>
                         <p className='text-sm text-cream-400/50 mt-1'>
                             {normalizedQuery
-                                ? t('server.software.selection.no_results_query', { query: query.trim() })
-                                : t('server.software.selection.no_results_empty')}
+                                ? t('ui.server.software.selection.no_results_query', { query: query.trim() })
+                                : t('ui.server.software.selection.no_results_empty')}
                         </p>
                     </div>
                 ) : (

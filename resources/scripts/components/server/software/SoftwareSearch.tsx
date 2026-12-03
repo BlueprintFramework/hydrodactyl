@@ -13,7 +13,7 @@ interface Props {
 // million-ignore
 const SoftwareSearch = ({ value, onChange, placeholder, id }: Props) => {
     const { t } = useTranslation();
-    const resolvedPlaceholder = placeholder ?? t('server.software.search_placeholder');
+    const resolvedPlaceholder = placeholder ?? t('ui.server.software.search_placeholder');
 
     return (
         <div className='relative mb-4'>
@@ -35,7 +35,7 @@ const SoftwareSearch = ({ value, onChange, placeholder, id }: Props) => {
                 <button
                     type='button'
                     onClick={() => onChange('')}
-                    aria-label={t('server.software.clear_search')}
+                    aria-label={t('ui.server.software.clear_search')}
                     className='absolute right-3 top-1/2 -translate-y-1/2 text-cream-400/50 transition-colors hover:text-cream-400'
                 >
                     <Xmark width={16} height={16} fill='currentColor' />

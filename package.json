@@ -22,6 +22,7 @@
         "@headlessui/react": "^2.2.7",
         "@hugeicons/core-free-icons": "^2.0.0",
         "@hugeicons/react": "^1.1.1",
+        "@laravel/passkeys": "^0.4.1",
         "@lezer/highlight": "^1.2.1",
         "@marsidev/react-turnstile": "^1.2.0",
         "@preact/signals-react": "^3.2.1",
@@ -73,7 +74,7 @@
         "yup": "^1.7.0"
     },
     "devDependencies": {
-        "@biomejs/biome": "^2.5.15",
+        "@biomejs/biome": "^2.6.9",
         "@swc/core": "^1.13.3",
         "@swc/plugin-styled-components": "^12.14.1",
         "@types/debounce": "^1.2.4",

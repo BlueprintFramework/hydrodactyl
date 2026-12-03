@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Pterodactyl\Extensions\Themes\Theme;
+use Illuminate\Translation\FileLoader;
+use Pterodactyl\Extensions\Illuminate\Translation\UiJsonLoader;
 use Illuminate\Database\Eloquent\Relations\Relation;
 
 class AppServiceProvider extends ServiceProvider
@@ -68,6 +70,10 @@ class AppServiceProvider extends ServiceProvider
       return new Theme();
     });
 
+    // Translations live in one nested resources/lang/<locale>/ui.json per locale.
+    $this->app->extend('translation.loader', function (FileLoader $loader, $app) {
+      return new UiJsonLoader($app['files'], $loader->paths());
+    });
   }
 
   /**

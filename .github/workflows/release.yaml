@@ -3,16 +3,16 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to create, without the leading v (e.g. 1.0.0 or 1.0.1-hotfix)'
+        description: "Version to create, without the leading v (e.g. 1.0.0 or 1.0.1-hotfix)"
         required: true
         type: string
       ref:
-        description: 'Branch, tag, or commit SHA to release from (e.g. main, hotfix/6.4.1, v6.4.1)'
+        description: "Branch, tag, or commit SHA to release from (e.g. main, hotfix/6.4.1, v6.4.1)"
         required: true
         type: string
         default: main
       release_type:
-        description: 'Type of release'
+        description: "Type of release"
         required: true
         type: choice
         options:

@@ -63,7 +63,7 @@ const AllocationChecklist = ({
     return (
         <div className='flex flex-col gap-2'>
             <Input.Text
-                placeholder={t('admin.servers.search_allocations')}
+                placeholder={t('ui.admin.servers.search_allocations')}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
             />
@@ -87,7 +87,7 @@ const AllocationChecklist = ({
                 )}
                 emptyState={
                     <div className='px-3 py-2 text-sm text-cream-400/50'>
-                        {allocations.length === 0 ? emptyLabel : t('admin.servers.no_allocations_match')}
+                        {allocations.length === 0 ? emptyLabel : t('ui.admin.servers.no_allocations_match')}
                     </div>
                 }
             />
@@ -155,10 +155,10 @@ const ServerBuildForm = ({
             await onSaved();
             setAdd([]);
             setRemove([]);
-            toast.success(t('admin.servers.build_updated'));
+            toast.success(t('ui.admin.servers.build_updated'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.servers.build_update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.servers.build_update_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -173,36 +173,36 @@ const ServerBuildForm = ({
             className='grid grid-cols-1 gap-4 lg:grid-cols-12'
         >
             <div className='flex flex-col gap-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4 lg:col-span-5'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.resource_title')}</h2>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.servers.resource_title')}</h2>
 
                 <Field
-                    label={t('admin.servers.cpu_limit')}
+                    label={t('ui.admin.servers.cpu_limit')}
                     error={errors.cpu}
-                    hint={t('admin.servers.cpu_limit_hint_build')}
+                    hint={t('ui.admin.servers.cpu_limit_hint_build')}
                 >
                     <Input.Text type='number' value={values.cpu} onChange={(e) => set('cpu', e.target.value)} />
                 </Field>
 
                 <Field
-                    label={t('admin.servers.cpu_pinning')}
+                    label={t('ui.admin.servers.cpu_pinning')}
                     error={errors.threads}
-                    hint={t('admin.servers.cpu_pinning_hint_build')}
+                    hint={t('ui.admin.servers.cpu_pinning_hint_build')}
                 >
                     <Input.Text value={values.threads} onChange={(e) => set('threads', e.target.value)} />
                 </Field>
 
                 <Field
-                    label={t('admin.servers.allocated_memory')}
+                    label={t('ui.admin.servers.allocated_memory')}
                     error={errors.memory}
-                    hint={t('admin.servers.allocated_memory_hint')}
+                    hint={t('ui.admin.servers.allocated_memory_hint')}
                 >
                     <Input.Text type='number' value={values.memory} onChange={(e) => set('memory', e.target.value)} />
                 </Field>
 
                 <Field
-                    label={t('admin.servers.overhead_memory')}
+                    label={t('ui.admin.servers.overhead_memory')}
                     error={errors.overhead_memory}
-                    hint={t('admin.servers.overhead_hint_build')}
+                    hint={t('ui.admin.servers.overhead_hint_build')}
                 >
                     <Input.Text
                         type='number'
@@ -212,70 +212,70 @@ const ServerBuildForm = ({
                 </Field>
 
                 <Field
-                    label={t('admin.servers.allocated_swap')}
+                    label={t('ui.admin.servers.allocated_swap')}
                     error={errors.swap}
-                    hint={t('admin.servers.swap_hint_build')}
+                    hint={t('ui.admin.servers.swap_hint_build')}
                 >
                     <Input.Text type='number' value={values.swap} onChange={(e) => set('swap', e.target.value)} />
                 </Field>
 
                 <Field
-                    label={t('admin.servers.disk_limit')}
+                    label={t('ui.admin.servers.disk_limit')}
                     error={errors.disk}
-                    hint={t('admin.servers.disk_limit_hint')}
+                    hint={t('ui.admin.servers.disk_limit_hint')}
                 >
                     <Input.Text type='number' value={values.disk} onChange={(e) => set('disk', e.target.value)} />
                 </Field>
 
                 <Field
-                    label={t('admin.servers.block_io_proportion')}
+                    label={t('ui.admin.servers.block_io_proportion')}
                     error={errors.io}
-                    hint={t('admin.servers.block_io_hint_build')}
+                    hint={t('ui.admin.servers.block_io_hint_build')}
                 >
                     <Input.Text type='number' value={values.io} onChange={(e) => set('io', e.target.value)} />
                 </Field>
 
                 <Field
-                    label={t('admin.servers.oom_killer_label')}
+                    label={t('ui.admin.servers.oom_killer_label')}
                     error={errors.oom_disabled}
-                    hint={t('admin.servers.oom_hint')}
+                    hint={t('ui.admin.servers.oom_hint')}
                 >
                     <Dropdown
                         value={String(values.oom_disabled)}
                         onChange={(value) => set('oom_disabled', value === 'true')}
                         options={[
-                            { value: 'false', label: t('common.enabled') },
-                            { value: 'true', label: t('common.disabled') },
+                            { value: 'false', label: t('ui.common.enabled') },
+                            { value: 'true', label: t('ui.common.disabled') },
                         ]}
                     />
                 </Field>
 
                 <Field
-                    label={t('admin.servers.resource_calculation')}
+                    label={t('ui.admin.servers.resource_calculation')}
                     error={errors.exclude_from_resource_calculation}
-                    hint={t('admin.servers.resource_calculation_hint')}
+                    hint={t('ui.admin.servers.resource_calculation_hint')}
                 >
                     <Dropdown
                         value={String(values.exclude_from_resource_calculation)}
                         onChange={(value) => set('exclude_from_resource_calculation', value === 'true')}
                         options={[
-                            { value: 'false', label: t('admin.servers.included') },
-                            { value: 'true', label: t('admin.servers.excluded') },
+                            { value: 'false', label: t('ui.admin.servers.included') },
+                            { value: 'true', label: t('ui.admin.servers.excluded') },
                         ]}
                     />
                 </Field>
 
                 <Field
-                    label={t('admin.servers.software_page')}
+                    label={t('ui.admin.servers.software_page')}
                     error={errors.software_enabled}
-                    hint={t('admin.servers.software_page_hint')}
+                    hint={t('ui.admin.servers.software_page_hint')}
                 >
                     <Dropdown
                         value={String(values.software_enabled)}
                         onChange={(value) => set('software_enabled', value === 'true')}
                         options={[
-                            { value: 'true', label: t('common.enabled') },
-                            { value: 'false', label: t('common.disabled') },
+                            { value: 'true', label: t('ui.common.enabled') },
+                            { value: 'false', label: t('ui.common.disabled') },
                         ]}
                     />
                 </Field>
@@ -283,12 +283,14 @@ const ServerBuildForm = ({
 
             <div className='flex flex-col gap-4 lg:col-span-7'>
                 <div className='flex flex-col gap-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.feature_limits_title')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>
+                        {t('ui.admin.servers.feature_limits_title')}
+                    </h2>
                     <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
                         <Field
-                            label={t('admin.servers.database_limit')}
+                            label={t('ui.admin.servers.database_limit')}
                             error={errors.database_limit}
-                            hint={t('admin.servers.blank_unlimited_zero')}
+                            hint={t('ui.admin.servers.blank_unlimited_zero')}
                         >
                             <Input.Text
                                 type='number'
@@ -297,9 +299,9 @@ const ServerBuildForm = ({
                             />
                         </Field>
                         <Field
-                            label={t('admin.servers.allocation_limit')}
+                            label={t('ui.admin.servers.allocation_limit')}
                             error={errors.allocation_limit}
-                            hint={t('admin.servers.blank_unlimited_zero')}
+                            hint={t('ui.admin.servers.blank_unlimited_zero')}
                         >
                             <Input.Text
                                 type='number'
@@ -308,9 +310,9 @@ const ServerBuildForm = ({
                             />
                         </Field>
                         <Field
-                            label={t('admin.servers.backup_limit')}
+                            label={t('ui.admin.servers.backup_limit')}
                             error={errors.backup_limit}
-                            hint={t('admin.servers.blank_unlimited_zero')}
+                            hint={t('ui.admin.servers.blank_unlimited_zero')}
                         >
                             <Input.Text
                                 type='number'
@@ -320,9 +322,9 @@ const ServerBuildForm = ({
                         </Field>
                         {isElytra && (
                             <Field
-                                label={t('admin.servers.backup_storage_limit')}
+                                label={t('ui.admin.servers.backup_storage_limit')}
                                 error={errors.backup_storage_limit}
-                                hint={t('admin.servers.backup_storage_hint')}
+                                hint={t('ui.admin.servers.backup_storage_hint')}
                             >
                                 <Input.Text
                                     type='number'
@@ -335,12 +337,12 @@ const ServerBuildForm = ({
                 </div>
 
                 <div className='flex flex-1 flex-col gap-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.servers.allocation_title')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.servers.allocation_title')}</h2>
 
                     <Field
-                        label={t('admin.servers.game_port')}
+                        label={t('ui.admin.servers.game_port')}
                         error={errors.allocation_id}
-                        hint={t('admin.servers.game_port_hint')}
+                        hint={t('ui.admin.servers.game_port_hint')}
                     >
                         <Dropdown
                             value={allocationId}
@@ -354,34 +356,34 @@ const ServerBuildForm = ({
                     </Field>
 
                     <Field
-                        label={t('admin.servers.assign_ports')}
+                        label={t('ui.admin.servers.assign_ports')}
                         error={errors.add_allocations}
-                        hint={t('admin.servers.assign_ports_hint')}
+                        hint={t('ui.admin.servers.assign_ports_hint')}
                     >
                         <AllocationChecklist
                             allocations={unassigned}
                             selected={add}
                             onToggle={toggle('add')}
-                            emptyLabel={t('admin.servers.no_unassigned')}
+                            emptyLabel={t('ui.admin.servers.no_unassigned')}
                         />
                     </Field>
 
                     <Field
-                        label={t('admin.servers.remove_ports')}
+                        label={t('ui.admin.servers.remove_ports')}
                         error={errors.remove_allocations}
-                        hint={t('admin.servers.remove_ports_hint')}
+                        hint={t('ui.admin.servers.remove_ports_hint')}
                     >
                         <AllocationChecklist
                             allocations={assigned}
                             selected={remove}
                             onToggle={toggle('remove')}
-                            emptyLabel={t('admin.servers.no_allocations_remove')}
+                            emptyLabel={t('ui.admin.servers.no_allocations_remove')}
                         />
                     </Field>
 
                     <div className='flex justify-end'>
                         <Button type='submit' disabled={submitting}>
-                            {t('admin.servers.update_build')}
+                            {t('ui.admin.servers.update_build')}
                         </Button>
                     </div>
                 </div>

@@ -264,7 +264,7 @@ const UploadButton = () => {
                                     'flex-1 text-lg font-bold tracking-tight text-center truncate w-full relative px-4'
                                 }
                             >
-                                {t('server.files.upload_to', { name: name ?? '' })}
+                                {t('ui.server.files.upload_to', { name: name ?? '' })}
                             </h1>
                         </div>
                     </div>
@@ -277,35 +277,35 @@ const UploadButton = () => {
                     variant='secondary'
                     className='gap-2 rounded-r-none border-r-0'
                     onClick={() => fileUploadInput.current?.click()}
-                    title={t('server.files.upload_files_to', { directory })}
+                    title={t('ui.server.files.upload_files_to', { directory })}
                 >
                     <ArrowUpFromLine width={16} height={16} fill='currentColor' />
-                    {t('common.upload')}
+                    {t('ui.common.upload')}
                 </Button>
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <Button
                             variant='secondary'
                             className='rounded-l-none px-2'
-                            aria-label={t('server.files.more_upload_options')}
-                            title={t('server.files.more_upload_options')}
+                            aria-label={t('ui.server.files.more_upload_options')}
+                            title={t('ui.server.files.more_upload_options')}
                         >
                             <ChevronDown width={16} height={16} fill='currentColor' />
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align='start' sideOffset={8} className='min-w-[13rem]'>
                         <DropdownMenuLabel className='text-xs font-normal text-neutral-400'>
-                            {t('server.files.upload_to', { name: directory })}
+                            {t('ui.server.files.upload_to', { name: directory })}
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem className='gap-2' onSelect={() => fileUploadInput.current?.click()}>
                             <ArrowUpFromLine width={16} height={16} fill='currentColor' />
-                            {t('server.files.upload_files')}
+                            {t('ui.server.files.upload_files')}
                             <DropdownMenuShortcut>{fileUploadShortcut}</DropdownMenuShortcut>
                         </DropdownMenuItem>
                         <DropdownMenuItem className='gap-2' onSelect={() => folderUploadInput.current?.click()}>
                             <FolderOpen width={16} height={16} fill='currentColor' />
-                            {t('server.files.upload_folder')}
+                            {t('ui.server.files.upload_folder')}
                             <DropdownMenuShortcut>{folderUploadShortcut}</DropdownMenuShortcut>
                         </DropdownMenuItem>
                     </DropdownMenuContent>

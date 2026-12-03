@@ -34,7 +34,7 @@ const MassActionsBar = () => {
     const onClickCompress = () => {
         setLoading(true);
         clearFlashes('files');
-        setLoadingMessage(t('server.files.archiving'));
+        setLoadingMessage(t('ui.server.files.archiving'));
 
         compressFiles(uuid, directory, selectedFiles)
             .then(() => mutate())
@@ -42,7 +42,7 @@ const MassActionsBar = () => {
             .catch((error: { code?: string }) => {
                 clearAndAddHttpError({
                     key: 'files',
-                    error: error?.code === 'ECONNABORTED' ? new Error(t('server.files.archive_timeout')) : error,
+                    error: error?.code === 'ECONNABORTED' ? new Error(t('ui.server.files.archive_timeout')) : error,
                 });
             })
             .then(() => setLoading(false));
@@ -52,7 +52,7 @@ const MassActionsBar = () => {
         setLoading(true);
         setShowConfirm(false);
         clearFlashes('files');
-        setLoadingMessage(t('server.files.deleting'));
+        setLoadingMessage(t('ui.server.files.deleting'));
 
         deleteFiles(uuid, directory, selectedFiles)
             .then(async () => {
@@ -72,26 +72,26 @@ const MassActionsBar = () => {
                 {loadingMessage}
             </SpinnerOverlay>
             <Dialog.Confirm
-                title={t('server.files.delete_files_title')}
+                title={t('ui.server.files.delete_files_title')}
                 open={showConfirm}
-                confirm={t('common.delete')}
+                confirm={t('ui.common.delete')}
                 onClose={() => setShowConfirm(false)}
                 onConfirmed={onClickConfirmDeletion}
                 loading={loading}
             >
                 <p className={'mb-2'}>
-                    {t('server.files.delete_confirm_prefix')}&nbsp;
+                    {t('ui.server.files.delete_confirm_prefix')}&nbsp;
                     <span className={'font-semibold text-zinc-50'}>
-                        {t('server.files.files_count', { count: selectedFiles.length })}
+                        {t('ui.server.files.files_count', { count: selectedFiles.length })}
                     </span>
-                    {t('server.files.delete_confirm_suffix')}
+                    {t('ui.server.files.delete_confirm_suffix')}
                 </p>
                 <ul className={'list-disc space-y-0.5 pl-5'}>
                     {selectedFiles.slice(0, 15).map((file) => (
                         <li key={file}>{file}</li>
                     ))}
                     {selectedFiles.length > 15 && (
-                        <li>{t('server.files.delete_others', { count: selectedFiles.length - 15 })}</li>
+                        <li>{t('ui.server.files.delete_others', { count: selectedFiles.length - 15 })}</li>
                     )}
                 </ul>
             </Dialog.Confirm>
@@ -112,16 +112,16 @@ const MassActionsBar = () => {
                 >
                     <div className='flex items-center space-x-4 pointer-events-auto rounded-sm p-4 bg-bg-raised text-primary'>
                         <Button onClick={() => setShowMove(true)} disabled={loading}>
-                            {loading && loadingMessage === t('server.files.moving') && <Spinner size='small' />}
-                            {t('server.files.move')}
+                            {loading && loadingMessage === t('ui.server.files.moving') && <Spinner size='small' />}
+                            {t('ui.server.files.move')}
                         </Button>
                         <Button onClick={onClickCompress} disabled={loading}>
-                            {loading && loadingMessage === t('server.files.archiving') && <Spinner size='small' />}
-                            {t('server.files.archive')}
+                            {loading && loadingMessage === t('ui.server.files.archiving') && <Spinner size='small' />}
+                            {t('ui.server.files.archive')}
                         </Button>
                         <Button variant='attention' onClick={() => setShowConfirm(true)} disabled={loading}>
-                            {loading && loadingMessage === t('server.files.deleting') && <Spinner size='small' />}
-                            {t('common.delete')}
+                            {loading && loadingMessage === t('ui.server.files.deleting') && <Spinner size='small' />}
+                            {t('ui.common.delete')}
                         </Button>
                     </div>
                 </div>

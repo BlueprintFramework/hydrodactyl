@@ -121,6 +121,9 @@ const ServerRow = ({ server, className, hideGroup, dragHandleProps }: ServerRowP
     return (
         <StatusIndicatorBox
             as={Link}
+            // Firefox starts a native link drag on anchors, which prevents the
+            // parent draggable row from receiving the drag events.
+            draggable={false}
             to={`/server/${server.id}`}
             className={`${className} group bg-mocha-500 hover:bg-mocha-400 border border-[1px] border-mocha-400 hover:border-mocha-400`}
             $status={stats?.status || 'offline'}
@@ -129,7 +132,7 @@ const ServerRow = ({ server, className, hideGroup, dragHandleProps }: ServerRowP
                 <div
                     {...dragHandleProps}
                     className={`opacity-0 group-hover:opacity-100 transition-opacity duration-150 text-cream-400/50 hover:text-cream-200 cursor-grab active:cursor-grabbing p-1 -ml-2 rounded flex items-center justify-center shrink-0 select-none ${dragHandleProps?.className || ''}`}
-                    title={t('dashboard.drag_to_reorder')}
+                    title={t('ui.dashboard.drag_to_reorder')}
                 >
                     <Grip className='w-4 h-4 pointer-events-none' />
                 </div>
@@ -166,31 +169,31 @@ const ServerRow = ({ server, className, hideGroup, dragHandleProps }: ServerRowP
                         <div className={`flex-1 text-center`}>
                             <span className={`text-red-100 text-xs`}>
                                 {server.status === 'suspended'
-                                    ? t('dashboard.server_row.suspended')
-                                    : t('dashboard.server_row.connection_error')}
+                                    ? t('ui.dashboard.server_row.suspended')
+                                    : t('ui.dashboard.server_row.connection_error')}
                             </span>
                         </div>
                     ) : server.isTransferring || server.status ? (
                         <div className={`flex-1 text-center`}>
                             <span className={`text-zinc-100 text-xs`}>
                                 {server.isTransferring
-                                    ? t('dashboard.server_row.transferring')
+                                    ? t('ui.dashboard.server_row.transferring')
                                     : server.status === 'installing'
-                                      ? t('dashboard.server_row.installing')
+                                      ? t('ui.dashboard.server_row.installing')
                                       : server.status === 'restoring_backup'
-                                        ? t('dashboard.server_row.restoring_backup')
-                                        : t('dashboard.server_row.unavailable')}
+                                        ? t('ui.dashboard.server_row.restoring_backup')
+                                        : t('ui.dashboard.server_row.unavailable')}
                             </span>
                         </div>
                     ) : (
-                        <div className='text-xs opacity-25'>{t('dashboard.server_row.sit_tight')}</div>
+                        <div className='text-xs opacity-25'>{t('ui.dashboard.server_row.sit_tight')}</div>
                     )
                 ) : (
                     <Fragment>
                         <div className={`sm:flex hidden`}>
                             <div className={`flex justify-center gap-2 w-fit`}>
                                 <p className='text-sm text-secondary font-bold w-fit whitespace-nowrap'>
-                                    {t('dashboard.server_row.cpu')}
+                                    {t('ui.dashboard.server_row.cpu')}
                                 </p>
                                 <p className='font-bold w-fit whitespace-nowrap'>
                                     {`${formatNumber(stats.cpuUsagePercent, locale, {
@@ -203,7 +206,7 @@ const ServerRow = ({ server, className, hideGroup, dragHandleProps }: ServerRowP
                         <div className={`sm:flex hidden`}>
                             <div className={`flex justify-center gap-2 w-fit`}>
                                 <p className='text-sm text-secondary font-bold w-fit whitespace-nowrap'>
-                                    {t('dashboard.server_row.ram')}
+                                    {t('ui.dashboard.server_row.ram')}
                                 </p>
                                 <p className='font-bold w-fit whitespace-nowrap'>
                                     {bytesToString(stats.memoryUsageInBytes, 0, locale)}
@@ -213,7 +216,7 @@ const ServerRow = ({ server, className, hideGroup, dragHandleProps }: ServerRowP
                         <div className={`sm:flex hidden`}>
                             <div className={`flex justify-center gap-2 w-fit`}>
                                 <p className='text-sm text-secondary font-bold w-fit whitespace-nowrap'>
-                                    {t('dashboard.server_row.storage')}
+                                    {t('ui.dashboard.server_row.storage')}
                                 </p>
                                 <p className='font-bold w-fit whitespace-nowrap'>
                                     {bytesToString(stats.diskUsageInBytes, 0, locale)}

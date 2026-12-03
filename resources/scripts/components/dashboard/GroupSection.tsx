@@ -208,22 +208,24 @@ const GroupSection = ({ servers, displayOption, groupFilterId, filterActive, cur
                     <div className='size-16 rounded-2xl bg-mocha-500/50 flex items-center justify-center mb-4'>
                         <FolderOpen className='size-8 text-cream-200/60' />
                     </div>
-                    <p className='text-sm font-medium text-cream-200 mb-1'>{t('dashboard.groups.empty.title')}</p>
-                    <p className='text-xs text-cream-200/40 mb-5 max-w-xs'>{t('dashboard.groups.empty.description')}</p>
+                    <p className='text-sm font-medium text-cream-200 mb-1'>{t('ui.dashboard.groups.empty.title')}</p>
+                    <p className='text-xs text-cream-200/40 mb-5 max-w-xs'>
+                        {t('ui.dashboard.groups.empty.description')}
+                    </p>
                     <button
                         type='button'
                         onClick={() => setShowCreateModal(true)}
                         className='flex items-center gap-2 px-4 py-2 bg-cream-400 text-mocha-500 hover:bg-cream-500/80 rounded-lg text-sm font-medium transition-colors'
                     >
                         <Plus className='size-4' />
-                        {t('dashboard.groups.create')}
+                        {t('ui.dashboard.groups.create')}
                     </button>
                 </div>
                 {ungroupedServers.length > 0 && (
                     <div className='rounded-xl border border-cream-500/20 bg-mocha-500/30 overflow-hidden'>
                         <div className='px-4 py-3 border-b border-cream-500/20'>
                             <span className='text-xs font-medium text-cream-200/50 uppercase tracking-wider'>
-                                {t('dashboard.groups.ungrouped')}
+                                {t('ui.dashboard.groups.ungrouped')}
                             </span>
                             <span className='text-xs text-cream-200/40 ml-2'>{ungroupedServers.length}</span>
                         </div>
@@ -262,7 +264,7 @@ const GroupSection = ({ servers, displayOption, groupFilterId, filterActive, cur
                 <div className='flex items-center justify-between gap-3 mb-6'>
                     <div className='flex items-center gap-2 min-w-0'>
                         <h3 className='text-xs font-medium text-cream-200/50 uppercase tracking-wider shrink-0'>
-                            {t('dashboard.groups.title')}
+                            {t('ui.dashboard.groups.title')}
                         </h3>
                         <span className='text-xs text-cream-200/40'>{visibleGroups.length}</span>
                     </div>
@@ -272,7 +274,7 @@ const GroupSection = ({ servers, displayOption, groupFilterId, filterActive, cur
                         className='flex items-center gap-1.5 px-3 py-1.5 bg-cream-400 text-mocha-500 hover:bg-cream-500/80 rounded-lg text-xs font-medium transition-colors shrink-0'
                     >
                         <Plus className='size-3.5' />
-                        {t('dashboard.groups.new')}
+                        {t('ui.dashboard.groups.new')}
                     </button>
                 </div>
             )}
@@ -322,7 +324,7 @@ const GroupSection = ({ servers, displayOption, groupFilterId, filterActive, cur
                                         <button
                                             type='button'
                                             className='p-1.5 text-cream-200/50 hover:text-cream-200 hover:bg-cream-500/10 transition-colors rounded-md shrink-0'
-                                            title={t('dashboard.groups.options')}
+                                            title={t('ui.dashboard.groups.options')}
                                         >
                                             <EllipsisVertical className='size-4' />
                                         </button>
@@ -340,14 +342,14 @@ const GroupSection = ({ servers, displayOption, groupFilterId, filterActive, cur
                                             }}
                                         >
                                             <Pencil className='size-3.5 mr-2' />
-                                            {t('common.edit')}
+                                            {t('ui.common.edit')}
                                         </DropdownMenuItem>
                                         <DropdownMenuItem
                                             onSelect={() => setDeletingGroup({ id: group.id, name: group.name })}
                                             className='text-red-400'
                                         >
                                             <TrashBin className='size-3.5 mr-2' />
-                                            {t('common.delete')}
+                                            {t('ui.common.delete')}
                                         </DropdownMenuItem>
                                     </DropdownMenuContent>
                                 </DropdownMenu>
@@ -381,7 +383,7 @@ const GroupSection = ({ servers, displayOption, groupFilterId, filterActive, cur
                                     ) : (
                                         <div className='px-4 pb-5 pt-1'>
                                             <p className='text-xs text-cream-200/40 text-center py-3'>
-                                                {t('dashboard.groups.drag_to_add')}
+                                                {t('ui.dashboard.groups.drag_to_add')}
                                             </p>
                                         </div>
                                     )}
@@ -416,7 +418,7 @@ const GroupSection = ({ servers, displayOption, groupFilterId, filterActive, cur
                             <>
                                 <div className='px-4 py-3 border-b border-cream-500/20 flex items-center gap-2'>
                                     <span className='text-xs font-medium text-cream-200/50 uppercase tracking-wider'>
-                                        {t('dashboard.groups.ungrouped')}
+                                        {t('ui.dashboard.groups.ungrouped')}
                                     </span>
                                     <span className='text-xs text-cream-200/40 tabular-nums'>
                                         {ungroupedServers.length}
@@ -441,8 +443,8 @@ const GroupSection = ({ servers, displayOption, groupFilterId, filterActive, cur
                                 {dragOverUngrouped ? <ArrowDownToLine className='size-5 text-cream-400 mb-3' /> : null}
                                 <p className='text-xs text-cream-200/50'>
                                     {dragOverUngrouped
-                                        ? t('dashboard.groups.drop_to_ungroup')
-                                        : t('dashboard.groups.drag_to_ungroup')}
+                                        ? t('ui.dashboard.groups.drop_to_ungroup')
+                                        : t('ui.dashboard.groups.drag_to_ungroup')}
                                 </p>
                             </div>
                         )}
@@ -461,14 +463,14 @@ const GroupSection = ({ servers, displayOption, groupFilterId, filterActive, cur
             )}
 
             {renamingGroup && (
-                <Dialog open onClose={() => setRenamingGroup(null)} title={t('dashboard.groups.edit_title')}>
+                <Dialog open onClose={() => setRenamingGroup(null)} title={t('ui.dashboard.groups.edit_title')}>
                     <div className='space-y-4 py-1'>
                         <div className='space-y-1.5'>
-                            <Label className='text-sm text-cream-200/50'>{t('dashboard.groups.name_label')}</Label>
+                            <Label className='text-sm text-cream-200/50'>{t('ui.dashboard.groups.name_label')}</Label>
                             <Input
                                 value={renameValue}
                                 onChange={(e) => setRenameValue(e.target.value)}
-                                placeholder={t('dashboard.groups.name_placeholder')}
+                                placeholder={t('ui.dashboard.groups.name_placeholder')}
                                 autoFocus
                                 onKeyDown={(e) => {
                                     if (
@@ -485,21 +487,21 @@ const GroupSection = ({ servers, displayOption, groupFilterId, filterActive, cur
                         </div>
                         <div className='space-y-1.5'>
                             <Label className='text-sm text-cream-200/50'>
-                                {t('dashboard.groups.description_label')}
+                                {t('ui.dashboard.groups.description_label')}
                             </Label>
                             <Textarea
                                 value={renameDescription}
                                 onChange={(e) => setRenameDescription(e.target.value)}
-                                placeholder={t('dashboard.groups.description_placeholder')}
+                                placeholder={t('ui.dashboard.groups.description_placeholder')}
                                 rows={3}
                                 className='w-full'
                             />
                         </div>
-                        <p className='text-xs text-cream-200/40'>{t('dashboard.groups.press_enter')}</p>
+                        <p className='text-xs text-cream-200/40'>{t('ui.dashboard.groups.press_enter')}</p>
                     </div>
                     <Dialog.Footer>
                         <Button variant='secondary' onClick={() => setRenamingGroup(null)}>
-                            {t('common.cancel')}
+                            {t('ui.common.cancel')}
                         </Button>
                         <Button
                             variant='attention'
@@ -510,25 +512,25 @@ const GroupSection = ({ servers, displayOption, groupFilterId, filterActive, cur
                                     renameDescription === (renamingGroup.description ?? ''))
                             }
                         >
-                            {t('common.save')}
+                            {t('ui.common.save')}
                         </Button>
                     </Dialog.Footer>
                 </Dialog>
             )}
 
             {deletingGroup && (
-                <Dialog open onClose={() => setDeletingGroup(null)} title={t('dashboard.groups.delete_title')}>
+                <Dialog open onClose={() => setDeletingGroup(null)} title={t('ui.dashboard.groups.delete_title')}>
                     {(() => {
                         const count = serversByGroup[deletingGroup.id]?.length ?? 0;
 
                         return (
                             <p className='text-sm text-cream-200/70 py-1'>
-                                {t('dashboard.groups.delete_confirm')}{' '}
+                                {t('ui.dashboard.groups.delete_confirm')}{' '}
                                 <strong className='text-cream-200'>{deletingGroup.name}</strong>
                                 {t(
                                     count === 1
-                                        ? 'dashboard.groups.delete_confirm_one'
-                                        : 'dashboard.groups.delete_confirm_other',
+                                        ? 'ui.dashboard.groups.delete_confirm_one'
+                                        : 'ui.dashboard.groups.delete_confirm_other',
                                     { count },
                                 )}
                             </p>
@@ -536,10 +538,10 @@ const GroupSection = ({ servers, displayOption, groupFilterId, filterActive, cur
                     })()}
                     <Dialog.Footer>
                         <Button variant='secondary' onClick={() => setDeletingGroup(null)}>
-                            {t('common.cancel')}
+                            {t('ui.common.cancel')}
                         </Button>
                         <Button variant='destructive' onClick={handleDelete}>
-                            {t('common.delete')}
+                            {t('ui.common.delete')}
                         </Button>
                     </Dialog.Footer>
                 </Dialog>

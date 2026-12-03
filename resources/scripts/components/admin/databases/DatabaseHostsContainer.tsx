@@ -69,7 +69,7 @@ const CreateHostDialog = ({
         } catch (error) {
             setTestResult({
                 success: false,
-                message: errorToMessage(error, t('admin.databases.test_failed')),
+                message: errorToMessage(error, t('ui.admin.databases.test_failed')),
             });
         } finally {
             setTesting(false);
@@ -82,21 +82,21 @@ const CreateHostDialog = ({
 
         try {
             const host = await createDatabaseHost(values);
-            toast.success(t('admin.databases.created'));
+            toast.success(t('ui.admin.databases.created'));
             setValues(emptyValues);
             setTestResult(null);
             onCreated(host);
             onClose();
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.databases.create_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.databases.create_failed')));
         } finally {
             setSubmitting(false);
         }
     };
 
     const nodeOptions = [
-        { value: '', label: t('common.none') },
+        { value: '', label: t('ui.common.none') },
         ...(options?.nodes ?? []).map((node) => ({
             value: String(node.id),
             label: node.name,
@@ -105,7 +105,7 @@ const CreateHostDialog = ({
     ];
 
     return (
-        <Dialog open={open} title={t('admin.databases.create')} onClose={close} preventExternalClose={submitting}>
+        <Dialog open={open} title={t('ui.admin.databases.create')} onClose={close} preventExternalClose={submitting}>
             <div className='mt-4'>
                 <form
                     id='create-database-host-form'
@@ -115,24 +115,28 @@ const CreateHostDialog = ({
                     }}
                     className='flex flex-col gap-4'
                 >
-                    <Field label={t('admin.common.name')} error={errors.name} hint={t('admin.databases.name_hint')}>
+                    <Field
+                        label={t('ui.admin.common.name')}
+                        error={errors.name}
+                        hint={t('ui.admin.databases.name_hint')}
+                    >
                         <Input.Text value={values.name} onChange={(event) => set('name', event.target.value)} />
                     </Field>
 
                     <div className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
                         <div className='sm:col-span-2'>
                             <Field
-                                label={t('admin.databases.host')}
+                                label={t('ui.admin.databases.host')}
                                 error={errors.host}
-                                hint={t('admin.databases.host_hint')}
+                                hint={t('ui.admin.databases.host_hint')}
                             >
                                 <Input.Text value={values.host} onChange={(event) => set('host', event.target.value)} />
                             </Field>
                         </div>
                         <Field
-                            label={t('admin.databases.port')}
+                            label={t('ui.admin.databases.port')}
                             error={errors.port}
-                            hint={t('admin.databases.port_hint')}
+                            hint={t('ui.admin.databases.port_hint')}
                         >
                             <Input.Text
                                 type='number'
@@ -144,9 +148,9 @@ const CreateHostDialog = ({
 
                     <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
                         <Field
-                            label={t('admin.common.username')}
+                            label={t('ui.admin.common.username')}
                             error={errors.username}
-                            hint={t('admin.databases.username_hint')}
+                            hint={t('ui.admin.databases.username_hint')}
                         >
                             <Input.Text
                                 value={values.username}
@@ -154,9 +158,9 @@ const CreateHostDialog = ({
                             />
                         </Field>
                         <Field
-                            label={t('admin.common.password')}
+                            label={t('ui.admin.common.password')}
                             error={errors.password}
-                            hint={t('admin.databases.password_hint')}
+                            hint={t('ui.admin.databases.password_hint')}
                         >
                             <Input.Text
                                 type='password'
@@ -167,21 +171,22 @@ const CreateHostDialog = ({
                     </div>
 
                     <Field
-                        label={t('admin.databases.linked_node')}
+                        label={t('ui.admin.databases.linked_node')}
                         error={errors.node_id}
-                        hint={t('admin.databases.linked_node_hint')}
+                        hint={t('ui.admin.databases.linked_node_hint')}
                     >
                         <Dropdown
                             value={values.node_id}
                             onChange={(value) => set('node_id', value)}
                             options={nodeOptions}
-                            placeholder={t('common.none')}
+                            placeholder={t('ui.common.none')}
                         />
                     </Field>
 
                     <p className='text-xs text-brand-400'>
-                        {t('admin.databases.grant_notice_prefix')} <code className='font-mono'>WITH GRANT OPTION</code>{' '}
-                        {t('admin.databases.grant_notice_suffix')}
+                        {t('ui.admin.databases.grant_notice_prefix')}{' '}
+                        <code className='font-mono'>WITH GRANT OPTION</code>{' '}
+                        {t('ui.admin.databases.grant_notice_suffix')}
                     </p>
 
                     {testResult && (
@@ -204,13 +209,13 @@ const CreateHostDialog = ({
                             onClick={() => void test()}
                             disabled={testing || submitting}
                         >
-                            {testing ? t('admin.databases.testing') : t('admin.databases.test_connection')}
+                            {testing ? t('ui.admin.databases.testing') : t('ui.admin.databases.test_connection')}
                         </Button>
                         <Button type='button' variant='secondary' onClick={close} disabled={submitting}>
-                            {t('common.cancel')}
+                            {t('ui.common.cancel')}
                         </Button>
                         <Button type='submit' form='create-database-host-form' disabled={submitting || testing}>
-                            {t('common.create')}
+                            {t('ui.common.create')}
                         </Button>
                     </Dialog.Footer>
                 </form>
@@ -234,26 +239,26 @@ const DatabaseHostsContainer = () => {
     }
 
     return (
-        <PageContentBlock title={t('admin.databases.title')}>
-            <MainPageHeader direction='column' title={t('admin.databases.title')}>
-                <p className='text-sm text-neutral-400'>{t('admin.databases.description')}</p>
+        <PageContentBlock title={t('ui.admin.databases.title')}>
+            <MainPageHeader direction='column' title={t('ui.admin.databases.title')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.databases.description')}</p>
             </MainPageHeader>
 
             <div className='mb-4 flex justify-end'>
-                <Button onClick={() => setCreateOpen(true)}>{t('admin.databases.create')}</Button>
+                <Button onClick={() => setCreateOpen(true)}>{t('ui.admin.databases.create')}</Button>
             </div>
 
             <div className='overflow-x-auto rounded-xl border border-mocha-400'>
                 <table className='w-full text-sm'>
                     <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                         <tr className='border-b border-mocha-400'>
-                            <th className='px-4 py-3'>{t('admin.common.id')}</th>
-                            <th className='px-4 py-3'>{t('admin.common.name')}</th>
-                            <th className='px-4 py-3'>{t('admin.databases.host')}</th>
-                            <th className='px-4 py-3'>{t('admin.databases.port')}</th>
-                            <th className='px-4 py-3'>{t('admin.common.username')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.databases.databases')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.common.node')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.id')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.name')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.databases.host')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.databases.port')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.username')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.databases.databases')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.common.node')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -279,7 +284,7 @@ const DatabaseHostsContainer = () => {
                                         </Link>
                                     ) : (
                                         <span className='rounded-full bg-mocha-300/60 px-2 py-0.5 text-[10px] uppercase text-cream-400/70'>
-                                            {t('common.none')}
+                                            {t('ui.common.none')}
                                         </span>
                                     )}
                                 </td>
@@ -288,7 +293,7 @@ const DatabaseHostsContainer = () => {
                         {data.length === 0 && (
                             <tr>
                                 <td colSpan={7} className='px-4 py-8 text-center text-cream-400/50'>
-                                    {t('admin.databases.empty')}
+                                    {t('ui.admin.databases.empty')}
                                 </td>
                             </tr>
                         )}

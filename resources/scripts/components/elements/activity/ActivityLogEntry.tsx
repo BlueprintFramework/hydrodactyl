@@ -28,7 +28,7 @@ const ActivityLogEntry = ({ activity, children }: Props) => {
                 {actor?.image ? (
                     <img
                         src={actor.image}
-                        alt={actor.username || t('server.activity.system')}
+                        alt={actor.username || t('ui.server.activity.system')}
                         className='h-full w-full object-cover'
                     />
                 ) : (
@@ -40,7 +40,7 @@ const ActivityLogEntry = ({ activity, children }: Props) => {
 
             <div className='min-w-0 flex-1'>
                 <div className='flex items-center gap-2 text-sm'>
-                    <span className='truncate text-zinc-100'>{actor?.username || t('server.activity.system')}</span>
+                    <span className='truncate text-zinc-100'>{actor?.username || t('ui.server.activity.system')}</span>
                     <Link
                         to={`#${pathTo({ event: activity.event })}`}
                         className='truncate font-mono text-xs text-zinc-400 hover:text-zinc-100'

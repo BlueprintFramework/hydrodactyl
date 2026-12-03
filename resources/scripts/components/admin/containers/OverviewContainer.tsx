@@ -36,7 +36,7 @@ function UsageBar({
     config: ChartConfig;
 }) {
     const { t } = useTranslation();
-    const data = [{ name: t('admin.overview.usage'), used, free: Math.max(0, total - used) }];
+    const data = [{ name: t('ui.admin.overview.usage'), used, free: Math.max(0, total - used) }];
 
     return (
         <div>
@@ -92,29 +92,29 @@ function VersionCard() {
     const { data } = useVersionCheck();
 
     const state = !data
-        ? t('admin.overview.version_checking')
+        ? t('ui.admin.overview.version_checking')
         : data.up_to_date === true
-          ? t('admin.overview.version_up_to_date')
+          ? t('ui.admin.overview.version_up_to_date')
           : data.up_to_date === false
-            ? t('admin.overview.version_update_to', { version: data.latest ?? '' })
-            : t('admin.overview.version_unknown');
+            ? t('ui.admin.overview.version_update_to', { version: data.latest ?? '' })
+            : t('ui.admin.overview.version_unknown');
 
     const stateClass =
         data?.up_to_date === true ? 'text-hydro-400' : data?.up_to_date === false ? 'text-brand-400' : 'text-cream-50';
 
     return (
-        <Card label={t('admin.overview.version')}>
+        <Card label={t('ui.admin.overview.version')}>
             <dl className='space-y-2 text-sm'>
                 {[
-                    [t('admin.overview.version_panel'), data?.current ?? '—'],
-                    [t('admin.overview.version_latest'), data?.latest ?? '—'],
-                    [t('admin.overview.version_status'), state],
+                    [t('ui.admin.overview.version_panel'), data?.current ?? '—'],
+                    [t('ui.admin.overview.version_latest'), data?.latest ?? '—'],
+                    [t('ui.admin.overview.version_status'), state],
                 ].map(([key, value]) => (
                     <div key={key} className='flex justify-between gap-4'>
                         <dt className='text-cream-400/60'>{key}</dt>
                         <dd
                             className={
-                                key === t('admin.overview.version_status') ? stateClass : 'truncate text-cream-50'
+                                key === t('ui.admin.overview.version_status') ? stateClass : 'truncate text-cream-50'
                             }
                         >
                             {value}
@@ -133,16 +133,16 @@ const OverviewContainer = () => {
         () => ({
             used: {
                 used: {
-                    label: t('admin.overview.used'),
+                    label: t('ui.admin.overview.used'),
                     colors: { light: ['var(--color-hydro-500)'], dark: ['var(--color-hydro-500)'] },
                 },
                 free: {
-                    label: t('admin.overview.free'),
+                    label: t('ui.admin.overview.free'),
                     colors: { light: ['var(--color-mocha-300)'], dark: ['var(--color-mocha-300)'] },
                 },
             } satisfies ChartConfig,
             load: {
-                load: { label: t('admin.overview.load'), colors: { light: ['#f1995a'], dark: ['#f1995a'] } },
+                load: { label: t('ui.admin.overview.load'), colors: { light: ['#f1995a'], dark: ['#f1995a'] } },
             } satisfies ChartConfig,
         }),
         [t],
@@ -161,22 +161,22 @@ const OverviewContainer = () => {
     const diskPercent = metrics.disk.total > 0 ? (metrics.disk.used / metrics.disk.total) * 100 : 0;
 
     return (
-        <PageContentBlock title={t('admin.nav.overview')}>
-            <MainPageHeader direction='column' title={t('admin.nav.overview')}>
-                <p className='text-sm text-neutral-400'>{t('admin.overview.description')}</p>
+        <PageContentBlock title={t('ui.admin.nav.overview')}>
+            <MainPageHeader direction='column' title={t('ui.admin.nav.overview')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.overview.description')}</p>
             </MainPageHeader>
 
             <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4'>
-                <Card label={t('admin.overview.cpu')}>
+                <Card label={t('ui.admin.overview.cpu')}>
                     <div className='text-2xl font-semibold text-cream-50'>{metrics.cpu.toFixed(1)}%</div>
                     <div className='mt-1 text-xs text-cream-400/60'>
-                        {t('admin.overview.cores', { count: metrics.cpu_cores })}
+                        {t('ui.admin.overview.cores', { count: metrics.cpu_cores })}
                     </div>
                 </Card>
-                <Card label={t('admin.overview.uptime')}>
+                <Card label={t('ui.admin.overview.uptime')}>
                     <div className='text-2xl font-semibold text-cream-50'>{formatUptime(metrics.uptime)}</div>
                 </Card>
-                <Card label={t('admin.overview.memory')}>
+                <Card label={t('ui.admin.overview.memory')}>
                     <UsageBar
                         used={metrics.memory.used}
                         total={metrics.memory.total}
@@ -184,7 +184,7 @@ const OverviewContainer = () => {
                         config={chartConfigs.used}
                     />
                 </Card>
-                <Card label={t('admin.overview.disk')}>
+                <Card label={t('ui.admin.overview.disk')}>
                     <UsageBar
                         used={metrics.disk.used}
                         total={metrics.disk.total}
@@ -195,12 +195,12 @@ const OverviewContainer = () => {
             </div>
 
             <div className='mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4'>
-                <Card label={t('admin.overview.system')}>
+                <Card label={t('ui.admin.overview.system')}>
                     <dl className='space-y-2 text-sm'>
                         {[
-                            [t('admin.overview.hostname'), system.hostname],
-                            [t('admin.overview.os'), system.os],
-                            [t('admin.overview.php'), system.php_version],
+                            [t('ui.admin.overview.hostname'), system.hostname],
+                            [t('ui.admin.overview.os'), system.os],
+                            [t('ui.admin.overview.php'), system.php_version],
                         ].map(([key, value]) => (
                             <div key={key} className='flex justify-between gap-4'>
                                 <dt className='text-cream-400/60'>{key}</dt>
@@ -210,7 +210,7 @@ const OverviewContainer = () => {
                     </dl>
                 </Card>
                 <VersionCard />
-                <Card label={t('admin.overview.load_average')}>
+                <Card label={t('ui.admin.overview.load_average')}>
                     <LoadGraph loads={system.load_average} config={chartConfigs.load} />
                 </Card>
             </div>

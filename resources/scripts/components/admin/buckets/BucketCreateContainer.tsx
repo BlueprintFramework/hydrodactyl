@@ -20,25 +20,25 @@ const BucketCreateContainer = () => {
 
         try {
             const bucket = await createBucket(values);
-            toast.success(t('admin.buckets.created'));
+            toast.success(t('ui.admin.buckets.created'));
             navigate(`/buckets/${bucket.id}`);
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.buckets.create_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.buckets.create_failed')));
         } finally {
             setSubmitting(false);
         }
     };
 
     return (
-        <PageContentBlock title={t('admin.buckets.create')}>
-            <MainPageHeader direction='column' title={t('admin.buckets.create')}>
-                <p className='text-sm text-neutral-400'>{t('admin.buckets.create_description')}</p>
+        <PageContentBlock title={t('ui.admin.buckets.create')}>
+            <MainPageHeader direction='column' title={t('ui.admin.buckets.create')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.buckets.create_description')}</p>
             </MainPageHeader>
 
             <BucketForm
                 initialValues={emptyBucketValues}
-                submitLabel={t('admin.buckets.create')}
+                submitLabel={t('ui.admin.buckets.create')}
                 submitting={submitting}
                 errors={errors}
                 onSubmit={submit}

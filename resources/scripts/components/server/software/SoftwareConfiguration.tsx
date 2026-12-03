@@ -55,12 +55,12 @@ const SoftwareConfiguration = ({
 
     return (
         <div className='space-y-6'>
-            <SoftwareCard title={t('server.software.configuration.title', { egg: selectedEgg?.attributes.name })}>
+            <SoftwareCard title={t('ui.server.software.configuration.title', { egg: selectedEgg?.attributes.name })}>
                 {eggPreview && (
                     <div className='space-y-6'>
                         <div className='space-y-4'>
                             <h3 className='text-lg font-semibold text-cream-100'>
-                                {t('server.software.configuration.heading')}
+                                {t('ui.server.software.configuration.heading')}
                             </h3>
                             <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
                                 <div>
@@ -68,30 +68,31 @@ const SoftwareConfiguration = ({
                                         htmlFor='startup_command'
                                         className='text-sm font-medium text-cream-400 block mb-2'
                                     >
-                                        {t('server.software.configuration.startup_command')}
+                                        {t('ui.server.software.configuration.startup_command')}
                                     </label>
                                     <textarea
                                         id='startup_command'
                                         value={customStartup}
                                         onChange={(e) => onStartupChange(e.target.value)}
-                                        placeholder={t('server.software.configuration.startup_placeholder')}
+                                        placeholder={t('ui.server.software.configuration.startup_placeholder')}
                                         rows={3}
                                         disabled={!canEditStartupCommand}
                                         className='w-full px-3 py-2 bg-mocha-400/60 border border-mocha-300/60 rounded-lg text-sm text-cream-100 placeholder:text-cream-400/40 focus:outline-none focus:border-brand-400/60 transition-colors font-mono resize-none disabled:cursor-not-allowed disabled:opacity-60'
                                     />
                                     {canEditStartupCommand ? (
                                         <p className='text-xs text-cream-400/70 mt-1'>
-                                            {t('server.software.configuration.use_variables', {
+                                            {t('ui.server.software.configuration.use_variables', {
                                                 variables: eggPreview.variables
                                                     .map((v) => `{{${v.env_variable}}}`)
                                                     .slice(0, 3)
                                                     .join(', '),
                                             })}
-                                            {eggPreview.variables.length > 3 && t('server.software.configuration.etc')}
+                                            {eggPreview.variables.length > 3 &&
+                                                t('ui.server.software.configuration.etc')}
                                         </p>
                                     ) : (
                                         <p className='text-xs text-brand-400 mt-1'>
-                                            {t('server.software.configuration.startup_command_forbidden')}
+                                            {t('ui.server.software.configuration.startup_command_forbidden')}
                                         </p>
                                     )}
                                 </div>
@@ -100,14 +101,14 @@ const SoftwareConfiguration = ({
                                         htmlFor='docker_image_trigger'
                                         className='text-sm font-medium text-cream-400 block mb-2'
                                     >
-                                        {t('server.software.configuration.docker_image')}
+                                        {t('ui.server.software.configuration.docker_image')}
                                     </label>
                                     {eggPreview.docker_images && Object.keys(eggPreview.docker_images).length > 1 ? (
                                         <Dropdown
                                             id='docker_image_trigger'
                                             value={selectedDockerImage}
                                             onChange={onDockerImageChange}
-                                            placeholder={t('server.software.configuration.select_image')}
+                                            placeholder={t('ui.server.software.configuration.select_image')}
                                             triggerClassName='font-mono'
                                             options={Object.keys(eggPreview.docker_images).map((displayName) => ({
                                                 value: displayName,
@@ -117,11 +118,11 @@ const SoftwareConfiguration = ({
                                     ) : (
                                         <div className='w-full px-3 py-2 bg-mocha-400/60 border border-mocha-300/60 rounded-lg text-sm text-cream-100'>
                                             {(eggPreview.docker_images && Object.keys(eggPreview.docker_images)[0]) ||
-                                                t('server.software.configuration.default_image')}
+                                                t('ui.server.software.configuration.default_image')}
                                         </div>
                                     )}
                                     <p className='text-xs text-cream-400/70 mt-1'>
-                                        {t('server.software.configuration.container_runtime')}
+                                        {t('ui.server.software.configuration.container_runtime')}
                                     </p>
                                 </div>
                             </div>
@@ -130,7 +131,7 @@ const SoftwareConfiguration = ({
                         {eggPreview.variables.length > 0 && (
                             <div className='space-y-4'>
                                 <h3 className='text-lg font-semibold text-cream-100'>
-                                    {t('server.software.configuration.env_variables')}
+                                    {t('ui.server.software.configuration.env_variables')}
                                 </h3>
                                 <div className='grid grid-cols-1 lg:grid-cols-2 gap-4'>
                                     {eggPreview.variables.map((variable) => (
@@ -143,17 +144,17 @@ const SoftwareConfiguration = ({
                                                     {variable.name}
                                                     {!variable.user_editable && (
                                                         <span className='ml-2 px-2 py-0.5 text-xs bg-amber-500/20 text-amber-400 rounded'>
-                                                            {t('server.software.configuration.read_only')}
+                                                            {t('ui.server.software.configuration.read_only')}
                                                         </span>
                                                     )}
                                                     {variable.user_editable && variable.rules.includes('required') && (
                                                         <span className='ml-2 px-2 py-0.5 text-xs bg-red-500/20 text-red-400 rounded'>
-                                                            {t('server.software.configuration.required')}
+                                                            {t('ui.server.software.configuration.required')}
                                                         </span>
                                                     )}
                                                     {variable.user_editable && !variable.rules.includes('required') && (
                                                         <span className='ml-2 px-2 py-0.5 text-xs bg-mocha-400/60 text-cream-400/70 rounded'>
-                                                            {t('common.optional')}
+                                                            {t('ui.common.optional')}
                                                         </span>
                                                     )}
                                                 </label>
@@ -175,7 +176,7 @@ const SoftwareConfiguration = ({
                                                         }
                                                         placeholder={
                                                             variable.default_value ||
-                                                            t('server.software.configuration.enter_value')
+                                                            t('ui.server.software.configuration.enter_value')
                                                         }
                                                         className={`w-full px-3 py-2 bg-mocha-400/60 border rounded-lg text-sm text-cream-100 placeholder:text-cream-400/40 focus:outline-none transition-colors ${
                                                             variableErrors[variable.env_variable]
@@ -193,7 +194,7 @@ const SoftwareConfiguration = ({
                                                 <div className='w-full px-3 py-2 bg-mocha-600 border border-mocha-400 rounded-lg text-sm text-cream-400 font-mono'>
                                                     {pendingVariables[variable.env_variable] ||
                                                         variable.default_value ||
-                                                        t('server.software.configuration.not_set')}
+                                                        t('ui.server.software.configuration.not_set')}
                                                 </div>
                                             )}
 
@@ -203,7 +204,7 @@ const SoftwareConfiguration = ({
                                                 </span>
                                                 {variable.rules && (
                                                     <span className='text-cream-400/50'>
-                                                        {t('server.software.configuration.rules', {
+                                                        {t('ui.server.software.configuration.rules', {
                                                             rules: variable.rules,
                                                         })}
                                                     </span>
@@ -217,7 +218,7 @@ const SoftwareConfiguration = ({
 
                         <div className='space-y-4'>
                             <h3 className='text-lg font-semibold text-cream-100'>
-                                {t('server.software.configuration.safety_options')}
+                                {t('ui.server.software.configuration.safety_options')}
                             </h3>
                             <div className='space-y-3'>
                                 <div className='flex items-center justify-between p-4 bg-mocha-400/60 border border-mocha-300/60 rounded-lg hover:border-brand-400/60 transition-colors'>
@@ -226,7 +227,7 @@ const SoftwareConfiguration = ({
                                             htmlFor='create-backup-switch'
                                             className='text-sm font-medium text-cream-100 block mb-1'
                                         >
-                                            {t('server.software.configuration.create_backup')}
+                                            {t('ui.server.software.configuration.create_backup')}
                                         </label>
                                         <p
                                             className={`text-xs leading-relaxed ${
@@ -234,13 +235,13 @@ const SoftwareConfiguration = ({
                                             }`}
                                         >
                                             {!canCreateBackups
-                                                ? t('server.software.configuration.missing_backup_permission')
+                                                ? t('ui.server.software.configuration.missing_backup_permission')
                                                 : backupLimit !== 0 &&
                                                     (backupLimit === null || backupCount < backupLimit)
-                                                  ? t('server.software.configuration.backup_auto')
+                                                  ? t('ui.server.software.configuration.backup_auto')
                                                   : backupLimit === 0
-                                                    ? t('server.software.configuration.backup_disabled')
-                                                    : t('server.software.configuration.backup_limit')}
+                                                    ? t('ui.server.software.configuration.backup_disabled')
+                                                    : t('ui.server.software.configuration.backup_limit')}
                                         </p>
                                     </div>
                                     <div className='flex-shrink-0'>
@@ -263,7 +264,7 @@ const SoftwareConfiguration = ({
                                             htmlFor='wipe-files-switch'
                                             className='text-sm font-medium text-cream-100 block mb-1'
                                         >
-                                            {t('server.software.configuration.wipe_files')}
+                                            {t('ui.server.software.configuration.wipe_files')}
                                         </label>
                                         <p
                                             className={`text-xs leading-relaxed ${
@@ -271,8 +272,8 @@ const SoftwareConfiguration = ({
                                             }`}
                                         >
                                             {canWipeFiles
-                                                ? t('server.software.configuration.delete_files')
-                                                : t('server.software.configuration.missing_file_permission')}
+                                                ? t('ui.server.software.configuration.delete_files')
+                                                : t('ui.server.software.configuration.missing_file_permission')}
                                         </p>
                                     </div>
                                     <div className='flex-shrink-0'>
@@ -291,10 +292,10 @@ const SoftwareConfiguration = ({
 
                 <div className='flex flex-col sm:flex-row justify-center gap-3 pt-4'>
                     <Button variant='secondary' onClick={onBack} className='w-full sm:w-auto'>
-                        {t('server.software.configuration.back_to_software')}
+                        {t('ui.server.software.configuration.back_to_software')}
                     </Button>
                     <Button onClick={onReview} disabled={!eggPreview} className='w-full sm:w-auto'>
-                        {t('server.software.configuration.review_changes')}
+                        {t('ui.server.software.configuration.review_changes')}
                     </Button>
                 </div>
             </SoftwareCard>

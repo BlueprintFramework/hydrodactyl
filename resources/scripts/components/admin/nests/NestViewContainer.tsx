@@ -30,10 +30,10 @@ const NestDetails = ({ nest, onSaved }: { nest: AdminNestDetail; onSaved: () => 
         try {
             await updateNest(nest.id, { name, description });
             await onSaved();
-            toast.success(t('admin.nests.updated'));
+            toast.success(t('ui.admin.nests.updated'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.nests.update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nests.update_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -44,10 +44,10 @@ const NestDetails = ({ nest, onSaved }: { nest: AdminNestDetail; onSaved: () => 
 
         try {
             await deleteNest(nest.id);
-            toast.success(t('admin.nests.deleted'));
+            toast.success(t('ui.admin.nests.deleted'));
             navigate('/nests');
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.nests.delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nests.delete_failed')));
             setDeleting(false);
             setConfirmDelete(false);
         }
@@ -57,7 +57,7 @@ const NestDetails = ({ nest, onSaved }: { nest: AdminNestDetail; onSaved: () => 
         <div className='flex flex-col gap-4'>
             <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
                 <div className='flex flex-col gap-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.nests.details')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.nests.details')}</h2>
                     <form
                         onSubmit={(event) => {
                             event.preventDefault();
@@ -65,10 +65,14 @@ const NestDetails = ({ nest, onSaved }: { nest: AdminNestDetail; onSaved: () => 
                         }}
                         className='flex flex-col gap-4'
                     >
-                        <Field label={t('admin.common.name')} error={errors.name} hint={t('admin.nests.name_hint')}>
+                        <Field
+                            label={t('ui.admin.common.name')}
+                            error={errors.name}
+                            hint={t('ui.admin.nests.name_hint')}
+                        >
                             <Input.Text value={name} onChange={(event) => setName(event.target.value)} />
                         </Field>
-                        <Field label={t('admin.common.description')} error={errors.description}>
+                        <Field label={t('ui.admin.common.description')} error={errors.description}>
                             <Input.Text value={description} onChange={(event) => setDescription(event.target.value)} />
                         </Field>
                         <div className='flex items-center justify-between'>
@@ -78,24 +82,24 @@ const NestDetails = ({ nest, onSaved }: { nest: AdminNestDetail; onSaved: () => 
                                 disabled={deleting}
                                 onClick={() => setConfirmDelete(true)}
                             >
-                                {t('common.delete')}
+                                {t('ui.common.delete')}
                             </Button>
                             <Button type='submit' disabled={submitting}>
-                                {t('common.save')}
+                                {t('ui.common.save')}
                             </Button>
                         </div>
                     </form>
                 </div>
 
                 <div className='flex flex-col gap-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.nests.information')}</h2>
-                    <Field label={t('admin.nests.nest_id')}>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.nests.information')}</h2>
+                    <Field label={t('ui.admin.nests.nest_id')}>
                         <Input.Text readOnly className='opacity-70' value={String(nest.id)} />
                     </Field>
-                    <Field label={t('admin.nests.author')}>
+                    <Field label={t('ui.admin.nests.author')}>
                         <Input.Text readOnly className='opacity-70' value={nest.author} />
                     </Field>
-                    <Field label={t('admin.nests.uuid')}>
+                    <Field label={t('ui.admin.nests.uuid')}>
                         <Input.Text readOnly className='opacity-70' value={nest.uuid} />
                     </Field>
                 </div>
@@ -103,19 +107,19 @@ const NestDetails = ({ nest, onSaved }: { nest: AdminNestDetail; onSaved: () => 
 
             <div className='overflow-hidden rounded-xl border border-mocha-400 bg-mocha-500'>
                 <div className='flex items-center justify-between border-b border-mocha-400 px-4 py-3'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.nests.nest_eggs')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.nests.nest_eggs')}</h2>
                     <Button asChild size='sm'>
-                        <Link to='/eggs/new'>{t('admin.nests.new_egg')}</Link>
+                        <Link to='/eggs/new'>{t('ui.admin.nests.new_egg')}</Link>
                     </Button>
                 </div>
                 <div className='overflow-x-auto'>
                     <table className='w-full text-sm'>
                         <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                             <tr className='border-b border-mocha-400'>
-                                <th className='px-4 py-3'>{t('admin.common.id')}</th>
-                                <th className='px-4 py-3'>{t('admin.common.name')}</th>
-                                <th className='px-4 py-3'>{t('admin.common.description')}</th>
-                                <th className='px-4 py-3 text-center'>{t('admin.common.servers')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.common.id')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.common.name')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.common.description')}</th>
+                                <th className='px-4 py-3 text-center'>{t('ui.admin.common.servers')}</th>
                                 <th className='px-4 py-3' />
                             </tr>
                         </thead>
@@ -135,7 +139,7 @@ const NestDetails = ({ nest, onSaved }: { nest: AdminNestDetail; onSaved: () => 
                                             href={`/admin/eggs/${egg.id}/export`}
                                             className='text-xs text-cream-400/70 hover:text-hydro-400'
                                         >
-                                            {t('admin.nests.export')}
+                                            {t('ui.admin.nests.export')}
                                         </a>
                                     </td>
                                 </tr>
@@ -143,7 +147,7 @@ const NestDetails = ({ nest, onSaved }: { nest: AdminNestDetail; onSaved: () => 
                             {nest.eggs.length === 0 && (
                                 <tr>
                                     <td colSpan={5} className='px-4 py-6 text-center text-cream-400/50'>
-                                        {t('admin.nests.no_eggs')}
+                                        {t('ui.admin.nests.no_eggs')}
                                     </td>
                                 </tr>
                             )}
@@ -154,13 +158,13 @@ const NestDetails = ({ nest, onSaved }: { nest: AdminNestDetail; onSaved: () => 
 
             <Dialog.Confirm
                 open={confirmDelete}
-                title={t('admin.nests.delete_nest')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.nests.delete_nest')}
+                confirm={t('ui.common.delete')}
                 loading={deleting}
                 onClose={() => setConfirmDelete(false)}
                 onConfirmed={remove}
             >
-                {t('admin.nests.delete_nest_confirm')}
+                {t('ui.admin.nests.delete_nest_confirm')}
             </Dialog.Confirm>
         </div>
     );
@@ -181,9 +185,9 @@ const NestViewContainer = () => {
 
     if (error || !nest) {
         return (
-            <PageContentBlock title={t('admin.nests.title_singular')}>
+            <PageContentBlock title={t('ui.admin.nests.title_singular')}>
                 <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-8 text-center text-sm text-cream-400/60'>
-                    {t('admin.nests.not_found')}
+                    {t('ui.admin.nests.not_found')}
                 </div>
             </PageContentBlock>
         );
@@ -192,7 +196,7 @@ const NestViewContainer = () => {
     return (
         <PageContentBlock title={nest.name}>
             <MainPageHeader direction='column' title={nest.name}>
-                <p className='text-sm text-neutral-400'>{nest.description || t('admin.nests.no_description')}</p>
+                <p className='text-sm text-neutral-400'>{nest.description || t('ui.admin.nests.no_description')}</p>
             </MainPageHeader>
 
             <NestDetails key={nest.id} nest={nest} onSaved={mutate} />

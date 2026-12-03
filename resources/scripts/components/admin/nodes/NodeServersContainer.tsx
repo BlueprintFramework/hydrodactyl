@@ -25,10 +25,10 @@ const NodeServersContainer = () => {
                 <table className='w-full text-sm'>
                     <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                         <tr className='border-b border-mocha-400'>
-                            <th className='px-4 py-3'>{t('admin.common.id')}</th>
-                            <th className='px-4 py-3'>{t('admin.servers.server_name')}</th>
-                            <th className='px-4 py-3'>{t('admin.servers.owner')}</th>
-                            <th className='px-4 py-3'>{t('admin.buckets.service')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.id')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.servers.server_name')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.servers.owner')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.buckets.service')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -61,7 +61,7 @@ const NodeServersContainer = () => {
                         {data.items.length === 0 && (
                             <tr>
                                 <td colSpan={4} className='px-4 py-8 text-center text-cream-400/50'>
-                                    {t('admin.nodes.no_servers')}
+                                    {t('ui.admin.nodes.no_servers')}
                                 </td>
                             </tr>
                         )}

@@ -59,8 +59,8 @@ const CreateApiKeyForm = ({ onKeyCreated }: { onKeyCreated: (key: ApiKey) => voi
                     validationSchema={object().shape({
                         allowedIps: string(),
                         description: string()
-                            .required(t('account.api_keys.description_required'))
-                            .min(4, t('account.api_keys.description_min')),
+                            .required(t('ui.account.api_keys.description_required'))
+                            .min(4, t('ui.account.api_keys.description_min')),
                     })}
                 >
                     {({ isSubmitting }) => (
@@ -70,18 +70,18 @@ const CreateApiKeyForm = ({ onKeyCreated }: { onKeyCreated: (key: ApiKey) => voi
 
                             {/* Description Field */}
                             <FormikFieldWrapper
-                                label={t('account.api_keys.description_label')}
+                                label={t('ui.account.api_keys.description_label')}
                                 name='description'
-                                description={t('account.api_keys.description_helper')}
+                                description={t('ui.account.api_keys.description_helper')}
                             >
                                 <Field name='description' as={Input} className='w-full' />
                             </FormikFieldWrapper>
 
                             {/* Allowed IPs Field */}
                             <FormikFieldWrapper
-                                label={t('account.api_keys.allowed_ips_label')}
+                                label={t('ui.account.api_keys.allowed_ips_label')}
                                 name='allowedIps'
-                                description={t('account.api_keys.allowed_ips_description')}
+                                description={t('ui.account.api_keys.allowed_ips_description')}
                             >
                                 <Field name='allowedIps' as={Input} className='w-full' />
                             </FormikFieldWrapper>
@@ -89,7 +89,7 @@ const CreateApiKeyForm = ({ onKeyCreated }: { onKeyCreated: (key: ApiKey) => voi
                             {/* Submit Button below form fields */}
                             <div className='flex justify-end mt-6'>
                                 <Button type='submit' disabled={isSubmitting}>
-                                    {isSubmitting ? t('account.api_keys.creating') : t('account.api_keys.create')}
+                                    {isSubmitting ? t('ui.account.api_keys.creating') : t('ui.account.api_keys.create')}
                                 </Button>
                             </div>
                         </Form>

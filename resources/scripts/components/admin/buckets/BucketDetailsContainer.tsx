@@ -30,10 +30,10 @@ const BucketDetailsContainer = () => {
         try {
             await updateBucket(bucket.id, values);
             await mutate();
-            toast.success(t('admin.buckets.updated'));
+            toast.success(t('ui.admin.buckets.updated'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.buckets.update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.buckets.update_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -53,7 +53,7 @@ const BucketDetailsContainer = () => {
                 use_path_style_endpoint: bucket.use_path_style_endpoint,
                 enabled: bucket.enabled,
             }}
-            submitLabel={t('admin.buckets.update')}
+            submitLabel={t('ui.admin.buckets.update')}
             submitting={submitting}
             errors={errors}
             onSubmit={submit}

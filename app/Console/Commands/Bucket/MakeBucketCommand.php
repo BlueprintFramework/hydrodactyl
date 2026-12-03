@@ -26,16 +26,16 @@ class MakeBucketCommand extends Command
 
     public function handle()
     {
-        $data['name'] = $this->option('name') ?? $this->ask(__('command/messages.bucket.ask_display_name'));
-        $data['description'] = $this->option('description') ?? $this->ask(__('command/messages.bucket.ask_description'), '');
-        $data['access_key'] = $this->option('access-key') ?? $this->ask(__('command/messages.bucket.ask_access_key'));
-        $data['secret_key'] = $this->option('secret-key') ?? $this->ask(__('command/messages.bucket.ask_secret_key'));
-        $data['endpoint'] = $this->option('endpoint') ?? $this->ask(__('command/messages.bucket.ask_endpoint'), '');
-        $data['bucket_name'] = $this->option('bucket-name') ?? $this->ask(__('command/messages.bucket.ask_bucket_name'));
-        $data['use_path_style_endpoint'] = $this->option('use-path-style-endpoint') ?? $this->confirm(__('command/messages.bucket.ask_path_style'), false);
-        $data['enabled'] = $this->option('enabled') ?? $this->confirm(__('command/messages.bucket.ask_enabled'), true);
+        $data['name'] = $this->option('name') ?? $this->ask(__('command.messages.bucket.ask_display_name'));
+        $data['description'] = $this->option('description') ?? $this->ask(__('command.messages.bucket.ask_description'), '');
+        $data['access_key'] = $this->option('access-key') ?? $this->ask(__('command.messages.bucket.ask_access_key'));
+        $data['secret_key'] = $this->option('secret-key') ?? $this->ask(__('command.messages.bucket.ask_secret_key'));
+        $data['endpoint'] = $this->option('endpoint') ?? $this->ask(__('command.messages.bucket.ask_endpoint'), '');
+        $data['bucket_name'] = $this->option('bucket-name') ?? $this->ask(__('command.messages.bucket.ask_bucket_name'));
+        $data['use_path_style_endpoint'] = $this->option('use-path-style-endpoint') ?? $this->confirm(__('command.messages.bucket.ask_path_style'), false);
+        $data['enabled'] = $this->option('enabled') ?? $this->confirm(__('command.messages.bucket.ask_enabled'), true);
 
         $bucket = $this->creationService->handle($data);
-        $this->line(__('command/messages.bucket.created', ['name' => $data['name'], 'id' => $bucket->id]));
+        $this->line(__('command.messages.bucket.created', ['name' => $data['name'], 'id' => $bucket->id]));
     }
 }

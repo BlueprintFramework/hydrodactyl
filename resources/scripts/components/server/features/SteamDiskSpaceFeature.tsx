@@ -47,21 +47,21 @@ const SteamDiskSpaceFeature = () => {
             dismissable={false}
             closeOnBackground={false}
             closeButton={true}
-            title={t('server.features.steam_disk_space.title')}
+            title={t('ui.server.features.steam_disk_space.title')}
         >
             <FlashMessageRender key={'feature:steamDiskSpace'} />
             <div className={`flex-col`}>
                 {isAdmin ? (
                     <>
-                        <p>{t('server.features.steam_disk_space.description')}</p>
+                        <p>{t('ui.server.features.steam_disk_space.description')}</p>
                         <p className='mt-3'>
-                            {t('server.features.steam_disk_space.admin_prefix')}{' '}
+                            {t('ui.server.features.steam_disk_space.admin_prefix')}{' '}
                             <code className={`font-mono bg-zinc-900 rounded-sm py-1 px-2`}>df -h</code>{' '}
-                            {t('server.features.steam_disk_space.admin_suffix')}
+                            {t('ui.server.features.steam_disk_space.admin_suffix')}
                         </p>
                     </>
                 ) : (
-                    <p className={`mt-4`}>{t('server.features.steam_disk_space.user_description')}</p>
+                    <p className={`mt-4`}>{t('ui.server.features.steam_disk_space.user_description')}</p>
                 )}
             </div>
         </Modal>

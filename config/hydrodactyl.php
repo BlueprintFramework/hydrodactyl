@@ -17,6 +17,53 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Translations
+    |--------------------------------------------------------------------------
+    |
+    | Admin -> Settings -> Translations pulls translations from the public
+    | Tolgee Content Delivery URL (<cdn_url>/<locale>.json); no API key is
+    | needed for that. The CDN has no index of languages, so when a Tolgee API
+    | key is set the project's languages are listed through the API (the key
+    | is only used for that); otherwise the languages below are pulled.
+    | Folders already present in resources/lang are always pulled too, and
+    | English keys that are not in Tolgee yet are kept.
+    |
+    | Each setting comes from .env first (the same variables
+    | bin/pullTranslations.sh reads), then from the admin panel ("stored_*",
+    | filled in from the database), then from "defaults". A value set in .env
+    | cannot be changed from the panel.
+    |
+    */
+
+    'translations' => [
+        'cdn_url' => env('TRANSLATIONS_CDN_URL'),
+        'timeout' => env('TRANSLATIONS_CDN_TIMEOUT'),
+        'api_key' => env('TOLGEE_API_KEY'),
+        'api_url' => env('TOLGEE_API_URL'),
+        'project_id' => env('TOLGEE_PROJECT_ID'),
+
+        'stored_cdn_url' => '',
+        'stored_timeout' => '',
+        'stored_api_key' => '',
+        'stored_api_url' => '',
+        'stored_project_id' => '',
+
+        'defaults' => [
+            'cdn_url' => 'https://cdn.tolg.ee/6f3147f1793d86f7b981c8b676991549',
+            'timeout' => '15',
+            'api_url' => 'https://app.tolgee.io',
+            'project_id' => '37001',
+            'api_key' => '',
+        ],
+
+        'languages' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('TRANSLATIONS_CDN_LANGUAGES', 'ca-ES,de-DE,en-US,es-ES,la-VA,nl-NL,pt-BR,ru-RU')),
+        ))),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Marketplace (Plugin & Mod Installer)
     |--------------------------------------------------------------------------
     |

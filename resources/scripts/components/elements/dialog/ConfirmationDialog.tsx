@@ -19,12 +19,12 @@ const ConfirmationDialog = ({ confirm, children, onConfirmed, loading, ...props 
             {typeof children !== 'string' && children}
             <Dialog.Footer>
                 <Button variant='secondary' onClick={props.onClose}>
-                    {t('common.cancel')}
+                    {t('ui.common.cancel')}
                 </Button>
                 <Button variant='attention' onClick={onConfirmed} disabled={loading}>
                     <div className='flex items-center gap-2'>
                         {loading && <Spinner size='small' />}
-                        <span>{confirm ?? t('common.okay')}</span>
+                        <span>{confirm ?? t('ui.common.okay')}</span>
                     </div>
                 </Button>
             </Dialog.Footer>

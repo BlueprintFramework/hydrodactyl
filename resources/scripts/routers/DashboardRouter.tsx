@@ -135,14 +135,14 @@ const DashboardRouter = () => {
                             <DropdownMenuContent className='z-99999' sideOffset={8}>
                                 {rootAdmin && (
                                     <DropdownMenuItem onSelect={onSelectAdminPanel}>
-                                        {t('panel.admin_panel')}
+                                        {t('ui.panel.admin_panel')}
                                         <span className='ml-2 z-10 rounded-full bg-brand px-2 py-1 text-xs text-white'>
-                                            {t('panel.staff')}
+                                            {t('ui.panel.staff')}
                                         </span>
                                     </DropdownMenuItem>
                                 )}
                                 <DropdownMenuSeparator />
-                                <DropdownMenuItem onSelect={onTriggerLogout}>{t('panel.log_out')}</DropdownMenuItem>
+                                <DropdownMenuItem onSelect={onTriggerLogout}>{t('ui.panel.log_out')}</DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
@@ -150,19 +150,19 @@ const DashboardRouter = () => {
                     <ul data-hydrodactyl-subnav-routes-wrapper='' className='hydrodactyl-subnav-routes-wrapper'>
                         <NavLink to={'/'} end className='flex flex-row items-center' ref={NavigationHome}>
                             <House width={22} height={22} fill='currentColor' />
-                            <p>{t('navigation.servers')}</p>
+                            <p>{t('ui.navigation.servers')}</p>
                         </NavLink>
                         <NavLink to={'/account/api'} end className='flex flex-row items-center' ref={NavigationApi}>
                             <Lock width={22} height={22} fill='currentColor' />
-                            <p>{t('navigation.api_keys')}</p>
+                            <p>{t('ui.navigation.api_keys')}</p>
                         </NavLink>
                         <NavLink to={'/account/ssh'} end className='flex flex-row items-center' ref={NavigationSSH}>
                             <Key width={22} height={22} fill='currentColor' />
-                            <p>{t('navigation.ssh_keys')}</p>
+                            <p>{t('ui.navigation.ssh_keys')}</p>
                         </NavLink>
                         <NavLink to={'/account'} end className='flex flex-row items-center' ref={NavigationSettings}>
                             <Gear width={22} height={22} fill='currentColor' />
-                            <p>{t('navigation.settings')}</p>
+                            <p>{t('ui.navigation.settings')}</p>
                         </NavLink>
                     </ul>
                 </MainSidebar>

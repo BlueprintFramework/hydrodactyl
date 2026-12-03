@@ -58,11 +58,11 @@ const GameSelection = ({ nests, isLoading, selectedEggUuid, onSelectNest, onSele
     const hasResults = matchingNests.length > 0 || matchingSoftware.length > 0;
 
     return (
-        <SoftwareCard title={t('server.software.game.title')}>
+        <SoftwareCard title={t('ui.server.software.game.title')}>
             <div className='space-y-4'>
                 <div className='flex justify-start'>
                     <Button variant='secondary' onClick={onBack} className='w-full sm:w-auto'>
-                        {t('server.software.game.back_to_overview')}
+                        {t('ui.server.software.game.back_to_overview')}
                     </Button>
                 </div>
 
@@ -70,18 +70,18 @@ const GameSelection = ({ nests, isLoading, selectedEggUuid, onSelectNest, onSele
                     id='software-category-search'
                     value={query}
                     onChange={setQuery}
-                    placeholder={t('server.software.game.search_placeholder')}
+                    placeholder={t('ui.server.software.game.search_placeholder')}
                 />
 
                 {!normalizedQuery && (
-                    <p className='text-sm text-cream-400/70'>{t('server.software.game.description')}</p>
+                    <p className='text-sm text-cream-400/70'>{t('ui.server.software.game.description')}</p>
                 )}
 
                 {normalizedQuery && !hasResults && (
                     <div className='flex flex-col items-center justify-center py-12 text-center'>
-                        <p className='text-cream-400 font-medium'>{t('server.software.game.no_results')}</p>
+                        <p className='text-cream-400 font-medium'>{t('ui.server.software.game.no_results')}</p>
                         <p className='text-sm text-cream-400/50 mt-1'>
-                            {t('server.software.game.no_results_hint', { query: query.trim() })}
+                            {t('ui.server.software.game.no_results_hint', { query: query.trim() })}
                         </p>
                     </div>
                 )}
@@ -90,7 +90,7 @@ const GameSelection = ({ nests, isLoading, selectedEggUuid, onSelectNest, onSele
                     <div className='space-y-3'>
                         {normalizedQuery && (
                             <h3 className='text-sm font-semibold text-cream-400 uppercase tracking-wide'>
-                                {t('server.software.game.categories')}
+                                {t('ui.server.software.game.categories')}
                             </h3>
                         )}
                         <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4'>
@@ -117,7 +117,7 @@ const GameSelection = ({ nests, isLoading, selectedEggUuid, onSelectNest, onSele
                 {matchingSoftware.length > 0 && (
                     <div className='space-y-3'>
                         <h3 className='text-sm font-semibold text-cream-400 uppercase tracking-wide'>
-                            {t('server.software.game.software')}
+                            {t('ui.server.software.game.software')}
                         </h3>
                         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4'>
                             {matchingSoftware.map(({ nest, egg }) => (
@@ -137,7 +137,7 @@ const GameSelection = ({ nests, isLoading, selectedEggUuid, onSelectNest, onSele
                                         </h3>
                                     </div>
                                     <p className='text-xs text-cream-400/50 mb-2'>
-                                        {t('server.software.game.in_category', { nest: nest.attributes.name })}
+                                        {t('ui.server.software.game.in_category', { nest: nest.attributes.name })}
                                     </p>
                                     <DescriptionText
                                         description={egg?.attributes?.description || ''}

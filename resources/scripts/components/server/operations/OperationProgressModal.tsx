@@ -21,11 +21,11 @@ import {
 import { ServerContext } from '@/state/server';
 
 const STATUS_LABEL_KEYS: Record<OperationStatus, TranslationKey> = {
-    pending: 'server.operations.status_pending',
-    running: 'server.operations.status_running',
-    completed: 'server.operations.status_completed',
-    failed: 'server.operations.status_failed',
-    cancelled: 'server.operations.status_cancelled',
+    pending: 'ui.server.operations.status_pending',
+    running: 'ui.server.operations.status_running',
+    completed: 'ui.server.operations.status_completed',
+    failed: 'ui.server.operations.status_failed',
+    cancelled: 'ui.server.operations.status_cancelled',
 };
 
 interface Props {
@@ -153,7 +153,7 @@ const OperationProgressModal: React.FC<Props> = ({
                     <div className='flex justify-center'>
                         <div className='px-3 py-1.5 bg-[#ffffff11] border border-[#ffffff12] rounded-lg'>
                             <p className='text-xs text-zinc-400 font-mono'>
-                                {t('server.operations.id')} {formatOperationId(operationId)}
+                                {t('ui.server.operations.id')} {formatOperationId(operationId)}
                             </p>
                         </div>
                     </div>
@@ -169,7 +169,7 @@ const OperationProgressModal: React.FC<Props> = ({
                                 fill='currentColor'
                                 className='w-6 h-6 text-red-400'
                             />
-                            <span className='text-red-400 font-semibold text-lg'>{t('common.error')}</span>
+                            <span className='text-red-400 font-semibold text-lg'>{t('ui.common.error')}</span>
                         </div>
                         <div className='p-4 bg-red-500/10 border border-red-500/20 rounded-lg'>
                             <p className='text-sm text-red-300'>{error}</p>
@@ -189,7 +189,7 @@ const OperationProgressModal: React.FC<Props> = ({
                         {/* Message Box */}
                         <div className='p-4 bg-[#ffffff11] border border-[#ffffff12] rounded-lg'>
                             <p className='text-sm text-zinc-300 text-center'>
-                                {operation.message || t('server.operations.processing')}
+                                {operation.message || t('ui.server.operations.processing')}
                             </p>
                         </div>
 
@@ -203,7 +203,7 @@ const OperationProgressModal: React.FC<Props> = ({
                                     />
                                 </div>
                                 <p className='text-xs text-zinc-500 text-center'>
-                                    {t('server.operations.auto_close_notice')}
+                                    {t('ui.server.operations.auto_close_notice')}
                                 </p>
                             </div>
                         )}
@@ -216,12 +216,12 @@ const OperationProgressModal: React.FC<Props> = ({
                                         <div className='w-2 h-2 rounded-full bg-white' />
                                     </div>
                                     <p className='text-sm text-green-300 font-medium'>
-                                        {t('server.operations.completed')}
+                                        {t('ui.server.operations.completed')}
                                     </p>
                                 </div>
                                 {autoCloseTimer && (
                                     <p className='text-xs text-green-200 text-center'>
-                                        {t('server.operations.closing_automatically')}
+                                        {t('ui.server.operations.closing_automatically')}
                                     </p>
                                 )}
                             </div>
@@ -237,7 +237,9 @@ const OperationProgressModal: React.FC<Props> = ({
                                         fill='currentColor'
                                         className='w-5 h-5 text-red-400'
                                     />
-                                    <p className='text-sm text-red-300 font-medium'>{t('server.operations.failed')}</p>
+                                    <p className='text-sm text-red-300 font-medium'>
+                                        {t('ui.server.operations.failed')}
+                                    </p>
                                 </div>
                                 {operation.message && (
                                     <p className='text-xs text-red-200 text-center'>{operation.message}</p>
@@ -249,7 +251,7 @@ const OperationProgressModal: React.FC<Props> = ({
                     /* Loading State */
                     <div className='flex items-center justify-center space-x-3 py-4'>
                         <Spinner size={'small'} />
-                        <span className='text-zinc-400 font-medium'>{t('server.operations.initializing')}</span>
+                        <span className='text-zinc-400 font-medium'>{t('ui.server.operations.initializing')}</span>
                     </div>
                 )}
             </div>
@@ -257,10 +259,10 @@ const OperationProgressModal: React.FC<Props> = ({
             {canClose && (
                 <Dialog.Footer>
                     <Button onClick={handleClose} variant='secondary'>
-                        {t('common.cancel')}
+                        {t('ui.common.cancel')}
                     </Button>
                     <Button onClick={handleClose} variant='attention'>
-                        {operation?.is_completed ? t('common.done') : t('common.close')}
+                        {operation?.is_completed ? t('ui.common.done') : t('ui.common.close')}
                     </Button>
                 </Dialog.Footer>
             )}

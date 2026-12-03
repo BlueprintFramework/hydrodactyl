@@ -1,0 +1,71 @@
+{
+    "activity": {
+        "auth": {
+            "fail": "Inloggen mislukt",
+            "password-reset": "Wachtwoord opnieuw instellen",
+            "sftp": {
+                "fail": "Mislukte SFTP-aanmelding"
+            },
+            "success": "Ingelogd"
+        }
+    },
+    "admin": {
+        "api": {
+            "new": {
+                "none": "Geen",
+                "read": "Lezen",
+                "select_permissions": "Machtigingen selecteren"
+            },
+            "permissions": {
+                "locations": "Locaties",
+                "users": "Gebruikers"
+            }
+        },
+        "domains": {
+            "created_column": "Aangemaakt",
+            "create_first": "Eerste Domein Aanmaken",
+            "create_new": "Nieuw Domein Aanmaken",
+            "create": {
+                "title": "Domein Aanmaken"
+            },
+            "default": "Standaard",
+            "default_domain": "Standaarddomein",
+            "schema": {
+                "bunny": {
+                    "api_key_label": "API sleutel"
+                },
+                "cloudflare": {
+                    "api_token": "Cloudflare API Sleutel met Zone:Edit machtigingen",
+                    "api_token_label": "API sleutel"
+                },
+                "dnsimple": {
+                    "api_token_label": "API sleutel"
+                },
+                "hetzner": {
+                    "api_token_label": "API sleutel"
+                },
+                "spaceship": {
+                    "api_key_label": "API sleutel"
+                }
+            }
+        }
+    },
+    "ui": {
+        "account": {
+            "api_keys": {
+                "heading": "API Sleutels",
+                "title": "API Sleutel"
+            }
+        },
+        "navigation": {
+            "api_keys": "API Sleutels"
+        }
+    },
+    "validation": {
+        "attributes": {
+            "dns_config": {
+                "api_token": "API sleutel"
+            }
+        }
+    }
+}

@@ -24,7 +24,7 @@ class PruneOrphanedBackupsCommand extends Command
     {
         $since = $this->option('prune-age') ?? config('backups.prune_age', 360);
         if (!$since || !is_digit($since)) {
-            throw new \InvalidArgumentException(__('command/messages.maintenance.prune_age_invalid'));
+            throw new \InvalidArgumentException(__('command.messages.maintenance.prune_age_invalid'));
         }
 
         $query = Backup::query()
@@ -33,12 +33,12 @@ class PruneOrphanedBackupsCommand extends Command
 
         $count = $query->count();
         if (!$count) {
-            $this->info(__('command/messages.maintenance.no_orphaned_backups_to_fail'));
+            $this->info(__('command.messages.maintenance.no_orphaned_backups_to_fail'));
 
             return;
         }
 
-        $this->warn(__('command/messages.maintenance.marking_orphaned_backups', ['count' => $count, 'minutes' => $since]));
+        $this->warn(__('command.messages.maintenance.marking_orphaned_backups', ['count' => $count, 'minutes' => $since]));
 
         $query->update([
             'is_successful' => false,

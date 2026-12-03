@@ -55,19 +55,19 @@ const ScheduleRow = ({ schedule, onDeleted }: Props) => {
                                 <p className='truncate'>{schedule.name}</p>
                             </div>
                             <p className='text-xs text-zinc-400'>
-                                {t('server.schedules.last_run_at')}{' '}
+                                {t('ui.server.schedules.last_run_at')}{' '}
                                 {schedule.lastRunAt
                                     ? formatDateTime(schedule.lastRunAt, locale, 'long')
-                                    : t('common.not_available')}
+                                    : t('ui.common.not_available')}
                             </p>
                         </div>
                         <div className='flex-none w-20 sm:ml-2 flex items-center align-middle justify-center ml-auto'>
                             <p className='rounded-full px-2 py-px text-xs uppercase bg-neutral-600 text-primary'>
                                 {schedule.isProcessing
-                                    ? t('server.schedules.processing')
+                                    ? t('ui.server.schedules.processing')
                                     : schedule.isActive
-                                      ? t('common.active')
-                                      : t('common.inactive')}
+                                      ? t('ui.common.active')
+                                      : t('ui.common.inactive')}
                             </p>
                         </div>
                     </div>
@@ -77,7 +77,7 @@ const ScheduleRow = ({ schedule, onDeleted }: Props) => {
                                 variant='secondary'
                                 size='sm'
                                 className={`p-2 border transition-colors`}
-                                title={t('server.schedules.edit_tooltip')}
+                                title={t('ui.server.schedules.edit_tooltip')}
                                 onClick={() => navigate(`/server/${serverId}/schedules/${schedule.id}`)}
                             >
                                 <Pencil width={22} height={22} fill='currentColor' />
@@ -88,7 +88,7 @@ const ScheduleRow = ({ schedule, onDeleted }: Props) => {
                                 variant='attention'
                                 size='sm'
                                 className={`p-2 border transition-colors`}
-                                title={t('server.schedules.delete_title')}
+                                title={t('ui.server.schedules.delete_title')}
                                 onClick={() => setVisible(true)}
                             >
                                 <TrashBin width={22} height={22} fill='currentColor' />
@@ -102,12 +102,12 @@ const ScheduleRow = ({ schedule, onDeleted }: Props) => {
             <Dialog.Confirm
                 open={visible}
                 onClose={() => setVisible(false)}
-                title={t('server.schedules.delete_title')}
-                confirm={t('common.delete')}
+                title={t('ui.server.schedules.delete_title')}
+                confirm={t('ui.common.delete')}
                 onConfirmed={onDelete}
                 loading={isLoading}
             >
-                {t('server.schedules.delete_confirm')}
+                {t('ui.server.schedules.delete_confirm')}
             </Dialog.Confirm>
         </>
     );

@@ -39,10 +39,10 @@ const UserViewContainer = () => {
         try {
             await updateUser(user.id, values);
             await mutate();
-            toast.success(t('admin.users.updated'));
+            toast.success(t('ui.admin.users.updated'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.users.update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.users.update_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -53,10 +53,10 @@ const UserViewContainer = () => {
 
         try {
             await deleteUser(user.id);
-            toast.success(t('admin.users.deleted'));
+            toast.success(t('ui.admin.users.deleted'));
             navigate('/users');
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.users.delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.users.delete_failed')));
             setDeleting(false);
             setConfirmDelete(false);
         }
@@ -80,7 +80,7 @@ const UserViewContainer = () => {
                     language: user.language,
                     root_admin: user.root_admin,
                 }}
-                submitLabel={t('admin.users.update')}
+                submitLabel={t('ui.admin.users.update')}
                 submitting={submitting}
                 errors={errors}
                 onSubmit={handleSubmit}
@@ -88,27 +88,27 @@ const UserViewContainer = () => {
             />
 
             <div className='mt-6 rounded-xl border border-brand-400/40 bg-brand-400/5 p-4'>
-                <h2 className='text-sm font-semibold text-brand-400'>{t('admin.users.delete')}</h2>
-                <p className='mt-1 text-sm text-cream-400/70'>{t('admin.users.delete_description')}</p>
+                <h2 className='text-sm font-semibold text-brand-400'>{t('ui.admin.users.delete')}</h2>
+                <p className='mt-1 text-sm text-cream-400/70'>{t('ui.admin.users.delete_description')}</p>
                 <Button
                     variant='attention'
                     className='mt-3'
                     disabled={user.servers_count > 0}
                     onClick={() => setConfirmDelete(true)}
                 >
-                    {t('admin.users.delete')}
+                    {t('ui.admin.users.delete')}
                 </Button>
             </div>
 
             <Dialog.Confirm
                 open={confirmDelete}
-                title={t('admin.users.delete')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.users.delete')}
+                confirm={t('ui.common.delete')}
                 onClose={() => setConfirmDelete(false)}
                 onConfirmed={handleDelete}
                 loading={deleting}
             >
-                {t('admin.users.delete_confirm')}
+                {t('ui.admin.users.delete_confirm')}
             </Dialog.Confirm>
         </PageContentBlock>
     );

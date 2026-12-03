@@ -31,7 +31,7 @@ class DeleteOrphanedBackupsCommand extends Command
             ->get();
 
         if ($orphanedBackups->isEmpty()) {
-            $this->info(__('command/messages.maintenance.no_orphaned_backups'));
+            $this->info(__('command.messages.maintenance.no_orphaned_backups'));
             return;
         }
 
@@ -39,18 +39,18 @@ class DeleteOrphanedBackupsCommand extends Command
         $totalSize = $orphanedBackups->sum('bytes');
         
         if ($isDryRun) {
-            $this->warn(__('command/messages.maintenance.dry_run_found', ['count' => $count, 'size' => $this->formatBytes($totalSize)]));
+            $this->warn(__('command.messages.maintenance.dry_run_found', ['count' => $count, 'size' => $this->formatBytes($totalSize)]));
             
             $this->table(
                 [
-                    __('command/messages.maintenance.table_id'),
-                    __('command/messages.maintenance.table_uuid'),
-                    __('command/messages.maintenance.table_name'),
-                    __('command/messages.maintenance.table_server_id'),
-                    __('command/messages.maintenance.table_disk'),
-                    __('command/messages.maintenance.table_size'),
-                    __('command/messages.maintenance.table_status'),
-                    __('command/messages.maintenance.table_created_at'),
+                    __('command.messages.maintenance.table_id'),
+                    __('command.messages.maintenance.table_uuid'),
+                    __('command.messages.maintenance.table_name'),
+                    __('command.messages.maintenance.table_server_id'),
+                    __('command.messages.maintenance.table_disk'),
+                    __('command.messages.maintenance.table_size'),
+                    __('command.messages.maintenance.table_status'),
+                    __('command.messages.maintenance.table_created_at'),
                 ],
                 $orphanedBackups->map(function (Backup $backup) {
                     return [
@@ -60,22 +60,22 @@ class DeleteOrphanedBackupsCommand extends Command
                         $backup->server_id,
                         $backup->disk,
                         $this->formatBytes($backup->bytes),
-                        $backup->trashed() ? __('command/messages.maintenance.status_soft_deleted') : __('command/messages.maintenance.status_active'),
+                        $backup->trashed() ? __('command.messages.maintenance.status_soft_deleted') : __('command.messages.maintenance.status_active'),
                         $backup->created_at->format('Y-m-d H:i:s'),
                     ];
                 })->toArray()
             );
             
-            $this->info(__('command/messages.maintenance.dry_run_notice'));
+            $this->info(__('command.messages.maintenance.dry_run_notice'));
             return;
         }
 
-        if (!$this->confirm(__('command/messages.maintenance.delete_confirm', ['count' => $count, 'size' => $this->formatBytes($totalSize)]))) {
-            $this->info(__('command/messages.maintenance.operation_cancelled'));
+        if (!$this->confirm(__('command.messages.maintenance.delete_confirm', ['count' => $count, 'size' => $this->formatBytes($totalSize)]))) {
+            $this->info(__('command.messages.maintenance.operation_cancelled'));
             return;
         }
 
-        $this->warn(__('command/messages.maintenance.deleting_count', ['count' => $count, 'size' => $this->formatBytes($totalSize)]));
+        $this->warn(__('command.messages.maintenance.deleting_count', ['count' => $count, 'size' => $this->formatBytes($totalSize)]));
 
         $deletedCount = 0;
         $failedCount = 0;
@@ -86,33 +86,33 @@ class DeleteOrphanedBackupsCommand extends Command
                 if ($backup->trashed()) {
                     $backup->forceDelete();
                     $deletedCount++;
-                    $this->info(__('command/messages.maintenance.force_deleted', ['uuid' => $backup->uuid, 'name' => $backup->name, 'size' => $this->formatBytes($backup->bytes)]));
+                    $this->info(__('command.messages.maintenance.force_deleted', ['uuid' => $backup->uuid, 'name' => $backup->name, 'size' => $this->formatBytes($backup->bytes)]));
                 } else {
                     // Delete the orphaned backup from the database
                     $backup->forceDelete();
                     $deletedCount++;
-                    $this->info(__('command/messages.maintenance.deleted', ['uuid' => $backup->uuid, 'name' => $backup->name, 'size' => $this->formatBytes($backup->bytes)]));
+                    $this->info(__('command.messages.maintenance.deleted', ['uuid' => $backup->uuid, 'name' => $backup->name, 'size' => $this->formatBytes($backup->bytes)]));
                 }
             } catch (\Exception $exception) {
                 $failedCount++;
-                $this->error(__('command/messages.maintenance.delete_failed', ['uuid' => $backup->uuid, 'error' => $exception->getMessage()]));
+                $this->error(__('command.messages.maintenance.delete_failed', ['uuid' => $backup->uuid, 'error' => $exception->getMessage()]));
                 
                 // If we can't delete from storage, at least remove the database record
                 try {
                     if ($backup->trashed()) {
                         $backup->forceDelete();
-                        $this->warn(__('command/messages.maintenance.force_deleted_storage_failed', ['uuid' => $backup->uuid]));
+                        $this->warn(__('command.messages.maintenance.force_deleted_storage_failed', ['uuid' => $backup->uuid]));
                     } else {
                         $backup->delete();
-                        $this->warn(__('command/messages.maintenance.record_removed_storage_failed', ['uuid' => $backup->uuid]));
+                        $this->warn(__('command.messages.maintenance.record_removed_storage_failed', ['uuid' => $backup->uuid]));
                     }
                 } catch (\Exception $dbException) {
-                    $this->error(__('command/messages.maintenance.record_removal_failed', ['uuid' => $backup->uuid, 'error' => $dbException->getMessage()]));
+                    $this->error(__('command.messages.maintenance.record_removal_failed', ['uuid' => $backup->uuid, 'error' => $dbException->getMessage()]));
                 }
             }
         }
 
-        $this->info(__('command/messages.maintenance.cleanup_completed', ['deleted' => $deletedCount, 'failed' => $failedCount]));
+        $this->info(__('command.messages.maintenance.cleanup_completed', ['deleted' => $deletedCount, 'failed' => $failedCount]));
     }
 
     /**

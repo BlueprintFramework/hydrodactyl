@@ -36,13 +36,13 @@ const RotatePasswordButton = ({
         rotateDatabasePassword(server.uuid, databaseId)
             .then((database) => {
                 onUpdate(database);
-                toast.success(t('server.databases.password_rotated'));
+                toast.success(t('ui.server.databases.password_rotated'));
             })
             .catch((error) => {
                 console.error(error);
                 addFlash({
                     type: 'error',
-                    title: t('common.error'),
+                    title: t('ui.common.error'),
                     message: httpErrorToHuman(error),
                     key: 'database-connection-modal',
                 });

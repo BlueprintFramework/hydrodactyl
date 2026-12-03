@@ -46,32 +46,32 @@ class MakeNodeCommand extends Command
      */
     public function handle()
     {
-        $data['name'] = $this->option('name') ?? $this->ask(__('command/messages.node.ask_short'));
-        $data['description'] = $this->option('description') ?? $this->ask(__('command/messages.node.ask_description'));
-        $data['location_id'] = $this->option('locationId') ?? $this->ask(__('command/messages.node.ask_location_id'));
+        $data['name'] = $this->option('name') ?? $this->ask(__('command.messages.node.ask_short'));
+        $data['description'] = $this->option('description') ?? $this->ask(__('command.messages.node.ask_description'));
+        $data['location_id'] = $this->option('locationId') ?? $this->ask(__('command.messages.node.ask_location_id'));
         $data['scheme'] = $this->option('scheme') ?? $this->anticipate(
-            __('command/messages.node.ask_scheme'),
+            __('command.messages.node.ask_scheme'),
             ['https', 'http'],
             'https'
         );
-        $data['fqdn'] = $this->option('fqdn') ?? $this->ask(__('command/messages.node.ask_fqdn'));
-        $data['internal_fqdn'] = $this->option('internal-fqdn') ?? $this->ask(__('command/messages.node.ask_internal_fqdn'), '');
-        $data['public'] = $this->option('public') ?? $this->confirm(__('command/messages.node.ask_public'), true);
-        $data['behind_proxy'] = $this->option('proxy') ?? $this->confirm(__('command/messages.node.ask_behind_proxy'));
-        $data['maintenance_mode'] = $this->option('maintenance') ?? $this->confirm(__('command/messages.node.ask_maintenance'));
-        $data['memory'] = $this->option('maxMemory') ?? $this->ask(__('command/messages.node.ask_memory'));
-        $data['memory_overallocate'] = $this->option('overallocateMemory') ?? $this->ask(__('command/messages.node.ask_memory_overallocate'));
-        $data['disk'] = $this->option('maxDisk') ?? $this->ask(__('command/messages.node.ask_disk'));
-        $data['disk_overallocate'] = $this->option('overallocateDisk') ?? $this->ask(__('command/messages.node.ask_disk_overallocate'));
-        $data['upload_size'] = $this->option('uploadSize') ?? $this->ask(__('command/messages.node.ask_upload_size'), '100');
-        $data['daemonListen'] = $this->option('daemonListeningPort') ?? $this->ask(__('command/messages.node.ask_daemon_port'), '8080');
-        $data['daemonSFTP'] = $this->option('daemonSFTPPort') ?? $this->ask(__('command/messages.node.ask_daemon_sftp_port'), '2022');
-        $data['daemonBase'] = $this->option('daemonBase') ?? $this->ask(__('command/messages.node.ask_daemon_base'), '/var/lib/pterodactyl/volumes');
-        $data['daemonType'] = $this->option('daemonType') ?? $this->ask(__('command/messages.node.ask_daemon_type'), 'wings');
-        $data['backupDisk'] = $this->option('backupDisk') ?? $this->ask(__('command/messages.node.ask_backup_disk'), 'wings');
+        $data['fqdn'] = $this->option('fqdn') ?? $this->ask(__('command.messages.node.ask_fqdn'));
+        $data['internal_fqdn'] = $this->option('internal-fqdn') ?? $this->ask(__('command.messages.node.ask_internal_fqdn'), '');
+        $data['public'] = $this->option('public') ?? $this->confirm(__('command.messages.node.ask_public'), true);
+        $data['behind_proxy'] = $this->option('proxy') ?? $this->confirm(__('command.messages.node.ask_behind_proxy'));
+        $data['maintenance_mode'] = $this->option('maintenance') ?? $this->confirm(__('command.messages.node.ask_maintenance'));
+        $data['memory'] = $this->option('maxMemory') ?? $this->ask(__('command.messages.node.ask_memory'));
+        $data['memory_overallocate'] = $this->option('overallocateMemory') ?? $this->ask(__('command.messages.node.ask_memory_overallocate'));
+        $data['disk'] = $this->option('maxDisk') ?? $this->ask(__('command.messages.node.ask_disk'));
+        $data['disk_overallocate'] = $this->option('overallocateDisk') ?? $this->ask(__('command.messages.node.ask_disk_overallocate'));
+        $data['upload_size'] = $this->option('uploadSize') ?? $this->ask(__('command.messages.node.ask_upload_size'), '100');
+        $data['daemonListen'] = $this->option('daemonListeningPort') ?? $this->ask(__('command.messages.node.ask_daemon_port'), '8080');
+        $data['daemonSFTP'] = $this->option('daemonSFTPPort') ?? $this->ask(__('command.messages.node.ask_daemon_sftp_port'), '2022');
+        $data['daemonBase'] = $this->option('daemonBase') ?? $this->ask(__('command.messages.node.ask_daemon_base'), '/var/lib/pterodactyl/volumes');
+        $data['daemonType'] = $this->option('daemonType') ?? $this->ask(__('command.messages.node.ask_daemon_type'), 'wings');
+        $data['backupDisk'] = $this->option('backupDisk') ?? $this->ask(__('command.messages.node.ask_backup_disk'), 'wings');
         $data['bucket'] = $this->option('bucket') ?: null;
 
         $node = $this->creationService->handle($data);
-        $this->line(__('command/messages.node.created', ['location' => $data['location_id'], 'name' => $data['name'], 'id' => $node->id]));
+        $this->line(__('command.messages.node.created', ['location' => $data['location_id'], 'name' => $data['name'], 'id' => $node->id]));
     }
 }

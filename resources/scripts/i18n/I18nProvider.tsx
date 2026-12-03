@@ -1,8 +1,8 @@
-import enUSDictionary from '@lang/en-US/ui.json';
 import type { Locale } from 'date-fns';
 import { enUS } from 'date-fns/locale/en-US';
 import { useStoreState } from 'easy-peasy';
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { defaultDictionary } from '@/i18n/dictionary';
 import { interpolate } from '@/i18n/interpolate';
 import { DEFAULT_LOCALE, loadDateFnsLocale, loadLocale, localeLabel, matchLocale } from '@/i18n/loader';
 import type {
@@ -112,7 +112,7 @@ const I18nProvider = ({ children }: I18nProviderProps) => {
         }
     }, [userLanguage, codes, setPersistedLocale]);
 
-    const [dictionary, setDictionary] = useState<Translations>(enUSDictionary);
+    const [dictionary, setDictionary] = useState<Translations>(defaultDictionary);
     const [ready, setReady] = useState(locale === DEFAULT_LOCALE);
 
     const [dateFnsLocale, setDateFnsLocale] = useState<Locale>(enUS);
@@ -121,8 +121,15 @@ const I18nProvider = ({ children }: I18nProviderProps) => {
         let cancelled = false;
 
         if (locale === DEFAULT_LOCALE) {
-            setDictionary(enUSDictionary);
+            // Render straight away with the bundled English, then switch to the
+            // server's copy, which may hold strings pulled since the build.
+            setDictionary(defaultDictionary);
             setReady(true);
+            loadLocale(locale).then((translations) => {
+                if (!cancelled) {
+                    setDictionary(translations);
+                }
+            });
         } else {
             setReady(false);
             loadLocale(locale).then((translations) => {
@@ -155,7 +162,7 @@ const I18nProvider = ({ children }: I18nProviderProps) => {
     );
 
     const t = useCallback<Translate>(
-        (key, params) => interpolate(lookup(dictionary, key) ?? lookup(enUSDictionary, key) ?? key, params),
+        (key, params) => interpolate(lookup(dictionary, key) ?? lookup(defaultDictionary, key) ?? key, params),
         [dictionary],
     );
 

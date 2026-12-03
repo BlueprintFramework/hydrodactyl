@@ -25,7 +25,7 @@ const CopyOnClick = ({ text, children, showInNotification }: CopyOnClickProps) =
 
     useEffect(() => {
         if (!copied) return;
-        toast(t('common.copied_with_text', { text: truncatedText }));
+        toast(t('ui.common.copied_with_text', { text: truncatedText }));
 
         const timeout = setTimeout(() => {
             setCopied(false);

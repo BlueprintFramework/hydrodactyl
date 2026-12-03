@@ -50,13 +50,13 @@ const formatBytes = (bytes: number | null | undefined, locale: string): string =
 };
 
 const TYPE_BADGE: Record<string, { label: TranslationKey; className: string }> = {
-    release: { label: 'server.installer.version_type_release', className: 'bg-brand-400/20 text-brand-400' },
-    beta: { label: 'server.installer.version_type_beta', className: 'bg-amber-500/20 text-amber-400' },
-    alpha: { label: 'server.installer.version_type_alpha', className: 'bg-red-500/20 text-red-400' },
+    release: { label: 'ui.server.installer.version_type_release', className: 'bg-brand-400/20 text-brand-400' },
+    beta: { label: 'ui.server.installer.version_type_beta', className: 'bg-amber-500/20 text-amber-400' },
+    alpha: { label: 'ui.server.installer.version_type_alpha', className: 'bg-red-500/20 text-red-400' },
 };
 
 const BADGE_FALLBACK: { label: TranslationKey; className: string } = {
-    label: 'server.installer.version_type_other',
+    label: 'ui.server.installer.version_type_other',
     className: 'bg-mocha-300/40 text-cream-400/60',
 };
 
@@ -142,12 +142,12 @@ const VersionPicker = ({
             }
 
             toast.success(
-                t('server.installer.install_success', { filename: resolved.filename, directory: targetDirectory }),
+                t('ui.server.installer.install_success', { filename: resolved.filename, directory: targetDirectory }),
             );
             onInstalled?.(resolved.filename, targetDirectory);
             onClose();
         } catch (err) {
-            toast.error(httpErrorToHuman(err) || t('server.installer.error_install'));
+            toast.error(httpErrorToHuman(err) || t('ui.server.installer.error_install'));
         } finally {
             setInstallingId(null);
         }
@@ -159,16 +159,16 @@ const VersionPicker = ({
         <Dialog
             open={open}
             onClose={onClose}
-            title={`${installedEntry ? t('server.installer.manage') : t('server.installer.install')} ${project.title}`}
-            description={`${SOURCE_LABELS[source] ?? source} · ${project.author || t('server.installer.unknown_author')}`}
+            title={`${installedEntry ? t('ui.server.installer.manage') : t('ui.server.installer.install')} ${project.title}`}
+            description={`${SOURCE_LABELS[source] ?? source} · ${project.author || t('ui.server.installer.unknown_author')}`}
         >
             <div className='space-y-3'>
                 {installedEntry && (
                     <div className='flex items-center gap-2 rounded-lg border border-brand-400/30 bg-brand-400/10 p-2 text-xs text-brand-400'>
                         <Check width={14} height={14} fill='currentColor' />
                         <span>
-                            {t('server.installer.currently_installed')} <strong>{installedEntry.version_name}</strong> (
-                            {installedEntry.filename})
+                            {t('ui.server.installer.currently_installed')}{' '}
+                            <strong>{installedEntry.version_name}</strong> ({installedEntry.filename})
                         </span>
                     </div>
                 )}
@@ -176,7 +176,7 @@ const VersionPicker = ({
                 {loading && (
                     <div className='flex items-center justify-center gap-2 py-10 text-cream-400/70'>
                         <Spinner size='small' />
-                        <span className='text-sm'>{t('server.installer.loading_versions')}</span>
+                        <span className='text-sm'>{t('ui.server.installer.loading_versions')}</span>
                     </div>
                 )}
 
@@ -185,8 +185,8 @@ const VersionPicker = ({
                 {!loading && !error && versions.length === 0 && (
                     <p className='py-10 text-center text-sm text-cream-400/60'>
                         {loader
-                            ? t('server.installer.no_versions_loader', { loader })
-                            : t('server.installer.no_versions')}
+                            ? t('ui.server.installer.no_versions_loader', { loader })
+                            : t('ui.server.installer.no_versions')}
                     </p>
                 )}
 
@@ -215,7 +215,7 @@ const VersionPicker = ({
                                             {isInstalledVersion && (
                                                 <span className='flex items-center gap-1 rounded bg-brand-400/20 px-1.5 py-0.5 text-[10px] font-medium text-brand-400'>
                                                     <Check width={10} height={10} fill='currentColor' />
-                                                    {t('server.installer.installed')}
+                                                    {t('ui.server.installer.installed')}
                                                 </span>
                                             )}
                                         </div>
@@ -245,10 +245,10 @@ const VersionPicker = ({
                                             <ArrowDownToLine width={16} height={16} fill='currentColor' />
                                         )}
                                         {installing
-                                            ? t('server.installer.installing')
+                                            ? t('ui.server.installer.installing')
                                             : isInstalledVersion
-                                              ? t('server.installer.reinstall')
-                                              : t('server.installer.install')}
+                                              ? t('ui.server.installer.reinstall')
+                                              : t('ui.server.installer.install')}
                                     </Button>
                                 </div>
                             );

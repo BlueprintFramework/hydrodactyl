@@ -30,10 +30,10 @@ const BucketDeleteContainer = () => {
 
         try {
             await deleteBucket(bucket.id);
-            toast.success(t('admin.buckets.deleted'));
+            toast.success(t('ui.admin.buckets.deleted'));
             navigate('/buckets');
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.buckets.delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.buckets.delete_failed')));
             setDeleting(false);
             setConfirm(false);
         }
@@ -41,16 +41,16 @@ const BucketDeleteContainer = () => {
 
     return (
         <div className='max-w-2xl rounded-xl border border-brand-400/40 bg-brand-400/5 p-4'>
-            <h2 className='text-sm font-semibold text-brand-400'>{t('admin.buckets.delete')}</h2>
-            <p className='mt-1 text-sm text-cream-400/70'>{t('admin.buckets.delete_description')}</p>
+            <h2 className='text-sm font-semibold text-brand-400'>{t('ui.admin.buckets.delete')}</h2>
+            <p className='mt-1 text-sm text-cream-400/70'>{t('ui.admin.buckets.delete_description')}</p>
 
             {bucket.servers_count > 0 ? (
                 <p className='mt-3 text-sm text-brand-400'>
-                    <strong>{t('admin.buckets.delete_in_use_bold', { count: bucket.servers_count })}</strong>{' '}
-                    {t('admin.buckets.delete_in_use_suffix')}
+                    <strong>{t('ui.admin.buckets.delete_in_use_bold', { count: bucket.servers_count })}</strong>{' '}
+                    {t('ui.admin.buckets.delete_in_use_suffix')}
                 </p>
             ) : (
-                <p className='mt-3 text-xs text-brand-400'>{t('admin.buckets.delete_warning')}</p>
+                <p className='mt-3 text-xs text-brand-400'>{t('ui.admin.buckets.delete_warning')}</p>
             )}
 
             <Button
@@ -59,18 +59,18 @@ const BucketDeleteContainer = () => {
                 disabled={bucket.servers_count > 0}
                 onClick={() => setConfirm(true)}
             >
-                {t('admin.buckets.delete_button')}
+                {t('ui.admin.buckets.delete_button')}
             </Button>
 
             <Dialog.Confirm
                 open={confirm}
-                title={t('admin.buckets.delete')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.buckets.delete')}
+                confirm={t('ui.common.delete')}
                 loading={deleting}
                 onClose={() => setConfirm(false)}
                 onConfirmed={remove}
             >
-                {t('admin.buckets.delete_confirm')}
+                {t('ui.admin.buckets.delete_confirm')}
             </Dialog.Confirm>
         </div>
     );

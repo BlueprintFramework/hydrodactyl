@@ -86,17 +86,17 @@ const AccountSSHContainer = () => {
     };
 
     return (
-        <PageContentBlock title={t('account.ssh.title')}>
+        <PageContentBlock title={t('ui.account.ssh.title')}>
             <FlashMessageRender byKey='account:ssh-keys' />
-            <ServerHeader title={t('account.ssh.title')} />
+            <ServerHeader title={t('ui.account.ssh.title')} />
 
             {/* Create SSH Key Modal */}
             {showCreateModal && (
                 <Dialog.Confirm
                     open={showCreateModal}
                     onClose={() => setShowCreateModal(false)}
-                    title={t('account.ssh.add')}
-                    confirm={t('account.ssh.add_confirm')}
+                    title={t('ui.account.ssh.add')}
+                    confirm={t('ui.account.ssh.add_confirm')}
                     onConfirmed={() => {
                         const form = document.getElementById('create-ssh-form') as HTMLFormElement;
                         if (form) {
@@ -109,8 +109,8 @@ const AccountSSHContainer = () => {
                         onSubmit={submitCreate}
                         initialValues={{ name: '', publicKey: '' }}
                         validationSchema={object().shape({
-                            name: string().required(t('account.ssh.name_required')),
-                            publicKey: string().required(t('account.ssh.public_key_required')),
+                            name: string().required(t('ui.account.ssh.name_required')),
+                            publicKey: string().required(t('ui.account.ssh.public_key_required')),
                         })}
                     >
                         {({ isSubmitting }) => (
@@ -118,17 +118,17 @@ const AccountSSHContainer = () => {
                                 <SpinnerOverlay visible={isSubmitting} />
 
                                 <FormikFieldWrapper
-                                    label={t('account.ssh.name_label')}
+                                    label={t('ui.account.ssh.name_label')}
                                     name='name'
-                                    description={t('account.ssh.name_helper')}
+                                    description={t('ui.account.ssh.name_helper')}
                                 >
                                     <Field name='name' as={Input} className='w-full' />
                                 </FormikFieldWrapper>
 
                                 <FormikFieldWrapper
-                                    label={t('account.ssh.public_key_label')}
+                                    label={t('ui.account.ssh.public_key_label')}
                                     name='publicKey'
-                                    description={t('account.ssh.public_key_helper')}
+                                    description={t('ui.account.ssh.public_key_helper')}
                                 >
                                     <Field name='publicKey' as={Input} className='w-full' />
                                 </FormikFieldWrapper>
@@ -161,14 +161,14 @@ const AccountSSHContainer = () => {
                     <div className='rounded-xl p-6 md:p-4 shadow-sm'>
                         <SpinnerOverlay visible={!data && isValidating} />
                         <Dialog.Confirm
-                            title={t('account.ssh.delete_title')}
-                            confirm={t('account.ssh.delete_confirm')}
+                            title={t('ui.account.ssh.delete_title')}
+                            confirm={t('ui.account.ssh.delete_confirm')}
                             open={!!deleteKey}
                             onClose={() => setDeleteKey(null)}
                             onConfirmed={doDeletion}
                         >
-                            {t('account.ssh.delete_message_prefix')} <Code>{deleteKey?.name}</Code>{' '}
-                            {t('account.ssh.delete_message_suffix')}
+                            {t('ui.account.ssh.delete_message_prefix')} <Code>{deleteKey?.name}</Code>{' '}
+                            {t('ui.account.ssh.delete_message_suffix')}
                         </Dialog.Confirm>
                         <div className='mb-4'>
                             <Button
@@ -177,7 +177,7 @@ const AccountSSHContainer = () => {
                                 className='flex items-center gap-2'
                             >
                                 <Plus width={22} height={22} fill='currentColor' />
-                                {t('account.ssh.add')}
+                                {t('ui.account.ssh.add')}
                             </Button>
                         </div>
 
@@ -187,10 +187,10 @@ const AccountSSHContainer = () => {
                                     <Key width={22} height={22} className='text-zinc-400' fill='currentColor' />
                                 </div>
                                 <h3 className='text-lg font-medium text-zinc-200 mb-2'>
-                                    {t('account.ssh.empty_title')}
+                                    {t('ui.account.ssh.empty_title')}
                                 </h3>
                                 <p className='text-sm text-zinc-400 max-w-sm mx-auto'>
-                                    {!data ? t('account.ssh.loading') : t('account.ssh.empty_description')}
+                                    {!data ? t('ui.account.ssh.loading') : t('ui.account.ssh.empty_description')}
                                 </p>
                             </div>
                         ) : (
@@ -215,11 +215,11 @@ const AccountSSHContainer = () => {
                                                     </div>
                                                     <div className='flex items-center gap-4 text-xs text-zinc-400'>
                                                         <span>
-                                                            {t('account.ssh.added')}{' '}
+                                                            {t('ui.account.ssh.added')}{' '}
                                                             {formatDateTime(key.createdAt, locale, 'medium')}
                                                         </span>
                                                         <div className='flex items-center gap-2'>
-                                                            <span>{t('account.ssh.fingerprint')}</span>
+                                                            <span>{t('ui.account.ssh.fingerprint')}</span>
                                                             <code className='flex gap-1 font-mono px-2 py-1 bg-mocha-400 border border-mocha-200 rounded text-zinc-300'>
                                                                 {showKeys[key.fingerprint] ? (
                                                                     <EyeSlash

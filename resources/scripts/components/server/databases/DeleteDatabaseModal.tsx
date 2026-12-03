@@ -55,8 +55,11 @@ const DeleteDatabaseModal = ({ database, onDeleted, visible, onDismissed, ...pro
             initialValues={{ confirm: '' }}
             validationSchema={object().shape({
                 confirm: string()
-                    .required(t('server.databases.name_required'))
-                    .oneOf([database.name.split('_', 2)[1] || '', database.name], t('server.databases.name_required')),
+                    .required(t('ui.server.databases.name_required'))
+                    .oneOf(
+                        [database.name.split('_', 2)[1] || '', database.name],
+                        t('ui.server.databases.name_required'),
+                    ),
             })}
             isInitialValid={false}
         >
@@ -70,21 +73,21 @@ const DeleteDatabaseModal = ({ database, onDeleted, visible, onDismissed, ...pro
                     {...props}
                     dismissable={!isSubmitting}
                     showSpinnerOverlay={isSubmitting}
-                    title={t('server.databases.delete_confirm_title')}
+                    title={t('ui.server.databases.delete_confirm_title')}
                 >
                     <FlashMessageRender byKey={'database:delete'} />
                     <div className='flex flex-col'>
                         <p>
-                            {t('server.databases.delete_message_prefix')} <strong>{database.name}</strong>{' '}
-                            {t('server.databases.delete_message_suffix')}
+                            {t('ui.server.databases.delete_message_prefix')} <strong>{database.name}</strong>{' '}
+                            {t('ui.server.databases.delete_message_suffix')}
                         </p>
                         <Form className='mt-6'>
                             <Field
                                 type={'text'}
                                 id={'confirm_name'}
                                 name={'confirm'}
-                                label={t('server.databases.confirm_name_label')}
-                                description={t('server.databases.confirm_name_description')}
+                                label={t('ui.server.databases.confirm_name_label')}
+                                description={t('ui.server.databases.confirm_name_description')}
                             />
                             <Button
                                 variant='attention'
@@ -93,7 +96,9 @@ const DeleteDatabaseModal = ({ database, onDeleted, visible, onDismissed, ...pro
                                 disabled={!isValid || isSubmitting}
                             >
                                 {isSubmitting && <Spinner size='small' />}
-                                {isSubmitting ? t('server.databases.deleting') : t('server.databases.delete_confirm')}
+                                {isSubmitting
+                                    ? t('ui.server.databases.deleting')
+                                    : t('ui.server.databases.delete_confirm')}
                             </Button>
                         </Form>
                     </div>

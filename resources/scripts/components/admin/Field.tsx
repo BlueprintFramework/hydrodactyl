@@ -21,7 +21,7 @@ export const Field = ({
                 {label}
                 {optional && (
                     <span className='rounded-full bg-mocha-300/60 px-2 py-0.5 text-[10px] font-normal uppercase tracking-wide text-cream-400/60'>
-                        {t('common.optional')}
+                        {t('ui.common.optional')}
                     </span>
                 )}
                 {error && <span className='text-[11px] font-normal text-brand-600'>{error}</span>}

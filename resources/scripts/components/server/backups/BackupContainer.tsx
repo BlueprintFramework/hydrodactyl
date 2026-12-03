@@ -95,11 +95,11 @@ const BackupContainer = () => {
 
         try {
             await deleteAllServerBackups(uuid, password, hasTwoFactor, totpCode || '');
-            toast.success(t('server.backups.delete_all_success'));
+            toast.success(t('ui.server.backups.delete_all_success'));
             setDeleteAllModalVisible(false);
             await refresh();
         } catch (error) {
-            toast.error(httpErrorToHuman(error) || t('server.backups.delete_failed'));
+            toast.error(httpErrorToHuman(error) || t('ui.server.backups.delete_failed'));
         } finally {
             setIsDeleting(false);
         }
@@ -123,8 +123,8 @@ const BackupContainer = () => {
                 type: 'success',
                 message:
                     selectedBackups.size > 1
-                        ? t('server.backups.bulk_delete_success_other', { count: selectedBackups.size })
-                        : t('server.backups.bulk_delete_success_one', { count: selectedBackups.size }),
+                        ? t('ui.server.backups.bulk_delete_success_other', { count: selectedBackups.size })
+                        : t('ui.server.backups.bulk_delete_success_one', { count: selectedBackups.size }),
             });
 
             setBulkDeleteModalVisible(false);
@@ -177,7 +177,7 @@ const BackupContainer = () => {
     const isLoading = !backups || (error && isValidating);
 
     return (
-        <ServerContentBlock className='p-0!' title={t('server.backups.title')}>
+        <ServerContentBlock className='p-0!' title={t('ui.server.backups.title')}>
             <ServerHeader />
             <FlashMessageRender byKey={'backups'} />
             {isLoading ? (
@@ -201,7 +201,7 @@ const BackupContainer = () => {
                                             viewBox='0 0 24 24'
                                             stroke='currentColor'
                                             role='img'
-                                            aria-label={t('common.delete')}
+                                            aria-label={t('ui.common.delete')}
                                         >
                                             <path
                                                 strokeLinecap='round'
@@ -210,7 +210,7 @@ const BackupContainer = () => {
                                                 d='M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16'
                                             />
                                         </svg>
-                                        {t('server.backups.delete_all')}
+                                        {t('ui.server.backups.delete_all')}
                                     </Button>
                                 )}
                                 {(backupLimit === null || backupLimit > backupCount) &&
@@ -222,7 +222,7 @@ const BackupContainer = () => {
                                             disabled={hasActiveOperation}
                                         >
                                             <Plus width={22} height={22} className='w-4 h-4' fill='currentColor' />
-                                            {t('server.backups.new_backup')}
+                                            {t('ui.server.backups.new_backup')}
                                         </Button>
                                     )}
                             </div>
@@ -247,41 +247,41 @@ const BackupContainer = () => {
                         open={deleteAllModalVisible}
                         onClose={() => setDeleteAllModalVisible(false)}
                         onConfirmed={handleDeleteAll}
-                        title={t('server.backups.delete_all_title')}
+                        title={t('ui.server.backups.delete_all_title')}
                         flashKey='backups'
                         loading={isDeleting}
                         description={
                             backupCount === 1
-                                ? t('server.backups.delete_all_description_one', { count: backupCount })
-                                : t('server.backups.delete_all_description_other', { count: backupCount })
+                                ? t('ui.server.backups.delete_all_description_one', { count: backupCount })
+                                : t('ui.server.backups.delete_all_description_other', { count: backupCount })
                         }
                         warningItems={[
-                            t('server.backups.delete_all_warning_data'),
-                            t('server.backups.delete_all_warning_locked'),
-                            t('server.backups.delete_all_warning_repository'),
-                            t('server.backups.delete_all_warning_duration'),
-                            t('server.backups.delete_all_warning_restore'),
+                            t('ui.server.backups.delete_all_warning_data'),
+                            t('ui.server.backups.delete_all_warning_locked'),
+                            t('ui.server.backups.delete_all_warning_repository'),
+                            t('ui.server.backups.delete_all_warning_duration'),
+                            t('ui.server.backups.delete_all_warning_restore'),
                         ]}
-                        confirmText={t('server.backups.delete_all_confirm')}
+                        confirmText={t('ui.server.backups.delete_all_confirm')}
                     />
 
                     <ConfirmPasswordModal
                         open={bulkDeleteModalVisible}
                         onClose={() => setBulkDeleteModalVisible(false)}
                         onConfirmed={handleBulkDelete}
-                        title={t('server.backups.bulk_delete_title')}
+                        title={t('ui.server.backups.bulk_delete_title')}
                         flashKey='backups:bulk_delete'
                         loading={isBulkDeleting}
                         description={
                             selectedBackups.size > 1
-                                ? t('server.backups.bulk_delete_description_other', { count: selectedBackups.size })
-                                : t('server.backups.bulk_delete_description_one', { count: selectedBackups.size })
+                                ? t('ui.server.backups.bulk_delete_description_other', { count: selectedBackups.size })
+                                : t('ui.server.backups.bulk_delete_description_one', { count: selectedBackups.size })
                         }
-                        warningItems={[t('server.backups.bulk_delete_warning')]}
+                        warningItems={[t('ui.server.backups.bulk_delete_warning')]}
                         confirmText={
                             selectedBackups.size > 1
-                                ? t('server.backups.bulk_delete_confirm_other', { count: selectedBackups.size })
-                                : t('server.backups.bulk_delete_confirm_one', { count: selectedBackups.size })
+                                ? t('ui.server.backups.bulk_delete_confirm_other', { count: selectedBackups.size })
+                                : t('ui.server.backups.bulk_delete_confirm_one', { count: selectedBackups.size })
                         }
                     />
 
@@ -299,13 +299,13 @@ const BackupContainer = () => {
                                     </div>
                                     <h3 className='text-lg font-medium text-zinc-200 mb-2'>
                                         {backupLimit === 0
-                                            ? t('server.backups.unavailable_title')
-                                            : t('server.backups.empty_title')}
+                                            ? t('ui.server.backups.unavailable_title')
+                                            : t('ui.server.backups.empty_title')}
                                     </h3>
                                     <p className='text-sm text-zinc-400 max-w-sm'>
                                         {backupLimit === 0
-                                            ? t('server.backups.unavailable_description')
-                                            : t('server.backups.empty_description')}
+                                            ? t('ui.server.backups.unavailable_description')
+                                            : t('ui.server.backups.empty_description')}
                                     </p>
                                 </div>
                             </div>
@@ -391,7 +391,7 @@ const BackupContainerWrapper = () => {
                 const newProgress = progress || 0;
                 const isCompleted = status === 'completed' && newProgress === 100;
                 const displayMessage = errorMsg
-                    ? `${message || t('server.backups.operation_failed')}: ${errorMsg}`
+                    ? `${message || t('ui.server.backups.operation_failed')}: ${errorMsg}`
                     : message || '';
 
                 if (currentState?.completed && !isCompleted) {

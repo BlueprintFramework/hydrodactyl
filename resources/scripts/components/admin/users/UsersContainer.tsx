@@ -20,14 +20,14 @@ const UsersContainer = () => {
     const users = data?.items ?? [];
 
     return (
-        <PageContentBlock title={t('admin.nav.users')}>
-            <MainPageHeader direction='column' title={t('admin.nav.users')}>
-                <p className='text-sm text-neutral-400'>{t('admin.users.description')}</p>
+        <PageContentBlock title={t('ui.admin.nav.users')}>
+            <MainPageHeader direction='column' title={t('ui.admin.nav.users')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.users.description')}</p>
             </MainPageHeader>
 
             <div className='mb-4 flex flex-col gap-3 sm:flex-row sm:items-center'>
                 <Input.Text
-                    placeholder={t('admin.users.search_placeholder')}
+                    placeholder={t('ui.admin.users.search_placeholder')}
                     value={searchTerm}
                     onChange={(e) => {
                         setSearchTerm(e.target.value);
@@ -36,7 +36,7 @@ const UsersContainer = () => {
                     className='w-full sm:max-w-sm'
                 />
                 <Button asChild className='sm:ml-auto'>
-                    <Link to='/users/new'>{t('admin.users.create')}</Link>
+                    <Link to='/users/new'>{t('ui.admin.users.create')}</Link>
                 </Button>
             </div>
 
@@ -44,12 +44,12 @@ const UsersContainer = () => {
                 <table className='w-full text-sm'>
                     <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                         <tr className='border-b border-mocha-300'>
-                            <th className='px-4 py-3'>{t('admin.users.id')}</th>
-                            <th className='px-4 py-3'>{t('admin.users.email')}</th>
-                            <th className='px-4 py-3'>{t('admin.users.username')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.users.two_factor')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.users.servers_owned')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.users.can_access')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.users.id')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.users.email')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.users.username')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.users.two_factor')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.users.servers_owned')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.users.can_access')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -62,13 +62,13 @@ const UsersContainer = () => {
                                     </Link>
                                     {user.root_admin && (
                                         <span className='ml-2 rounded-full bg-hydro-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase text-hydro-400'>
-                                            {t('admin.users.admin_badge')}
+                                            {t('ui.admin.users.admin_badge')}
                                         </span>
                                     )}
                                 </td>
                                 <td className='px-4 py-3 text-cream-100'>{user.username}</td>
                                 <td className='px-4 py-3 text-center text-cream-400/70'>
-                                    {user.use_totp ? t('common.enabled') : '—'}
+                                    {user.use_totp ? t('ui.common.enabled') : '—'}
                                 </td>
                                 <td className='px-4 py-3 text-center text-cream-100'>{user.servers_count}</td>
                                 <td className='px-4 py-3 text-center text-cream-100'>{user.subuser_of_count}</td>
@@ -77,7 +77,7 @@ const UsersContainer = () => {
                         {!isValidating && users.length === 0 && (
                             <tr>
                                 <td colSpan={6} className='px-4 py-8 text-center text-cream-400/50'>
-                                    {t('admin.users.empty')}
+                                    {t('ui.admin.users.empty')}
                                 </td>
                             </tr>
                         )}

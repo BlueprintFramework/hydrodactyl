@@ -36,12 +36,12 @@ const NotFound = () => {
         <div className='w-full h-full flex gap-12 items-center p-8 max-w-3xl mx-auto'>
             <div className='flex flex-col gap-8 max-w-sm text-left'>
                 <h1 className='text-[32px] font-extrabold leading-[98%] tracking-[-0.11rem]'>
-                    {t('errors.not_found.title')}
+                    {t('ui.errors.not_found.title')}
                 </h1>
-                <p className=''>{t('errors.not_found.description')}</p>
+                <p className=''>{t('ui.errors.not_found.description')}</p>
                 <div className='flex flex-col gap-2'>
                     <Link to={'/'} className='text-brand'>
-                        {t('errors.not_found.your_servers')}
+                        {t('ui.errors.not_found.your_servers')}
                     </Link>
                 </div>
             </div>

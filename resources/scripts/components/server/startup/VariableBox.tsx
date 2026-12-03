@@ -85,11 +85,11 @@ const VariableBox = ({ variable }: Props) => {
                             <span className='text-sm text-zinc-300'>
                                 {isStringSwitch
                                     ? variable.serverValue === 'true'
-                                        ? t('common.enabled')
-                                        : t('common.disabled')
+                                        ? t('ui.common.enabled')
+                                        : t('ui.common.disabled')
                                     : variable.serverValue === '1'
-                                      ? t('server.startup.variables.on')
-                                      : t('server.startup.variables.off')}
+                                      ? t('ui.server.startup.variables.on')
+                                      : t('ui.server.startup.variables.off')}
                             </span>
                             <Switch
                                 disabled={!canEdit || !variable.isEditable}
@@ -130,7 +130,7 @@ const VariableBox = ({ variable }: Props) => {
                             readOnly={!canEdit || !variable.isEditable}
                             name={variable.envVariable}
                             defaultValue={variable.serverValue ?? ''}
-                            placeholder={variable.defaultValue || t('server.startup.variables.placeholder')}
+                            placeholder={variable.defaultValue || t('ui.server.startup.variables.placeholder')}
                             disabled={!canEdit || !variable.isEditable}
                         />
                     )}

@@ -4,7 +4,7 @@ on:
   pull_request:
 jobs:
   quality:
-    runs-on:  blacksmith-2vcpu-ubuntu-2404
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     timeout-minutes: 15
     permissions:
       contents: write
@@ -21,4 +21,3 @@ jobs:
 
       - name: Run Biome
         run: biome check .
-

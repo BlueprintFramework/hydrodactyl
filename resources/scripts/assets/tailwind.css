@@ -212,20 +212,20 @@
 
 /* Legacy alpha text can lose contrast when the surface palette changes. */
 :root:is([data-theme="light"], :not([data-palette="mocha"]))
-:is(
-    [class~="text-cream-200/40"],
-    [class~="text-cream-200/50"],
-    [class~="text-cream-200/60"],
-    [class~="text-cream-200/70"],
-    [class~="text-cream-400/30"],
-    [class~="text-cream-400/40"],
-    [class~="text-cream-400/50"],
-    [class~="text-cream-400/60"],
-    [class~="text-cream-400/70"],
-    [class~="text-cream-400/80"],
-    [class~="text-cream-500/30"],
-    [class~="text-primary/40"]
-) {
+    :is(
+        [class~="text-cream-200/40"],
+        [class~="text-cream-200/50"],
+        [class~="text-cream-200/60"],
+        [class~="text-cream-200/70"],
+        [class~="text-cream-400/30"],
+        [class~="text-cream-400/40"],
+        [class~="text-cream-400/50"],
+        [class~="text-cream-400/60"],
+        [class~="text-cream-400/70"],
+        [class~="text-cream-400/80"],
+        [class~="text-cream-500/30"],
+        [class~="text-primary/40"]
+    ) {
     color: var(--color-secondary);
 }
 

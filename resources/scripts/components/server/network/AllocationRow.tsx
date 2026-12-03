@@ -79,7 +79,7 @@ const AllocationRow = ({ allocation }: Props) => {
         mutate((data) => data?.map((a) => ({ ...a, isDefault: a.id === allocation.id })), false);
 
         setPrimaryServerAllocation(uuid, allocation.id)
-            .then(() => toast.success(t('server.network.primary_set')))
+            .then(() => toast.success(t('ui.server.network.primary_set')))
             .catch((error) => {
                 clearAndAddHttpError(error);
                 mutate();
@@ -118,7 +118,7 @@ const AllocationRow = ({ allocation }: Props) => {
                         {allocation.isDefault && (
                             <span className='flex items-center gap-1 text-xs text-brand font-medium bg-brand/10 px-2 py-0.5 rounded'>
                                 <CrownDiamond width={14} height={14} fill='currentColor' />
-                                {t('server.network.primary')}
+                                {t('ui.server.network.primary')}
                             </span>
                         )}
                     </div>
@@ -129,7 +129,7 @@ const AllocationRow = ({ allocation }: Props) => {
                                 <Textarea
                                     ref={textareaRef}
                                     className='w-full bg-[#ffffff06] border border-[#ffffff08] rounded-lg p-3 text-sm text-zinc-300 placeholder-zinc-500 resize-none focus:ring-1 focus:ring-[#ffffff20] focus:border-[#ffffff20] transition-all'
-                                    placeholder={t('server.network.notes_placeholder')}
+                                    placeholder={t('ui.server.network.notes_placeholder')}
                                     value={notesValue}
                                     onChange={(e) => setNotesValue(e.currentTarget.value)}
                                     rows={2}
@@ -142,11 +142,11 @@ const AllocationRow = ({ allocation }: Props) => {
                                     ) : (
                                         <Check fill='currentColor' className='w-3 h-3 mr-1' />
                                     )}
-                                    {t('common.save')}
+                                    {t('ui.common.save')}
                                 </Button>
                                 <Button variant='secondary' size='sm' onClick={cancelEdit} disabled={loading}>
                                     <Xmark width={22} height={22} fill='currentColor' className='mr-1' />
-                                    {t('common.cancel')}
+                                    {t('ui.common.cancel')}
                                 </Button>
                             </div>
                         </div>
@@ -157,7 +157,7 @@ const AllocationRow = ({ allocation }: Props) => {
                                 onClick={startEdit}
                                 className='w-full text-left text-xs text-zinc-500 truncate hover:text-zinc-300 transition-colors'
                             >
-                                {allocation.notes || t('server.network.notes_empty')}
+                                {allocation.notes || t('ui.server.network.notes_empty')}
                             </button>
                         </Can>
                     )}
@@ -174,8 +174,8 @@ const AllocationRow = ({ allocation }: Props) => {
                             }`}
                             title={
                                 allocation.isDefault
-                                    ? t('server.network.primary_tooltip')
-                                    : t('server.network.make_primary_tooltip')
+                                    ? t('ui.server.network.primary_tooltip')
+                                    : t('ui.server.network.make_primary_tooltip')
                             }
                         >
                             <CrownDiamond width={22} height={22} fill='currentColor' />
@@ -189,8 +189,8 @@ const AllocationRow = ({ allocation }: Props) => {
                             className={`p-2 border transition-colors`}
                             title={
                                 allocation.isDefault
-                                    ? t('server.network.cannot_delete_primary_tooltip')
-                                    : t('server.network.delete_tooltip')
+                                    ? t('ui.server.network.cannot_delete_primary_tooltip')
+                                    : t('ui.server.network.delete_tooltip')
                             }
                         >
                             {deleteLoading ? (
@@ -205,11 +205,11 @@ const AllocationRow = ({ allocation }: Props) => {
             <Dialog.Confirm
                 open={showDeleteDialog}
                 onClose={() => setShowDeleteDialog(false)}
-                title={t('server.network.delete_title')}
-                confirm={t('common.delete')}
+                title={t('ui.server.network.delete_title')}
+                confirm={t('ui.common.delete')}
                 onConfirmed={deleteAllocation}
             >
-                {t('server.network.delete_confirm')}
+                {t('ui.server.network.delete_confirm')}
             </Dialog.Confirm>
         </>
     );

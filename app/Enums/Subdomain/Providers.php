@@ -2,13 +2,16 @@
 
 namespace Pterodactyl\Enums\Subdomain;
 
+use Pterodactyl\Services\Dns\Providers\OvhProvider;
 use Pterodactyl\Services\Dns\Providers\BunnyProvider;
 use Pterodactyl\Services\Dns\Providers\MarqueProvider;
 use Pterodactyl\Services\Dns\Providers\HetznerProvider;
+use Pterodactyl\Services\Dns\Providers\PorkbunProvider;
 use Pterodactyl\Services\Dns\Providers\Route53Provider;
 use Pterodactyl\Services\Dns\Providers\DNSimpleProvider;
 use Pterodactyl\Services\Dns\Providers\SpaceshipProvider;
 use Pterodactyl\Services\Dns\Providers\CloudflareProvider;
+use Pterodactyl\Services\Dns\Providers\InfomaniakProvider;
 
 enum Providers: string
 {
@@ -19,6 +22,9 @@ enum Providers: string
     case BUNNY = 'bunny';
     case SPACESHIP = 'spaceship';
     case MARQUE = 'marque';
+    case INFOMANIAK = 'infomaniak';
+    case PORKBUN = 'porkbun';
+    case OVH = 'ovh';
 
     private const CLASS_MAP = [
         self::CLOUDFLARE->value => CloudflareProvider::class,
@@ -28,6 +34,9 @@ enum Providers: string
         self::BUNNY->value => BunnyProvider::class,
         self::SPACESHIP->value => SpaceshipProvider::class,
         self::MARQUE->value => MarqueProvider::class,
+        self::INFOMANIAK->value => InfomaniakProvider::class,
+        self::PORKBUN->value => PorkbunProvider::class,
+        self::OVH->value => OvhProvider::class,
     ];
 
     public static function all(): array
@@ -48,8 +57,8 @@ enum Providers: string
         $result = [];
         foreach (self::cases() as $case) {
             $result[$case->value] = [
-                'name' => __("admin/domains.providers.{$case->value}"),
-                'description' => __("admin/domains.providers.{$case->value}"),
+                'name' => __("admin.domains.providers.{$case->value}"),
+                'description' => __("admin.domains.providers.{$case->value}"),
             ];
         }
 

@@ -2,7 +2,7 @@ import type { Translate } from '@/i18n/types';
 
 export function formatUptime(uptime: number, t: Translate): string {
     if (uptime <= 0) {
-        return t('server.status.offline');
+        return t('ui.server.status.offline');
     }
 
     const secondsTotal = Math.floor(uptime / 1000);

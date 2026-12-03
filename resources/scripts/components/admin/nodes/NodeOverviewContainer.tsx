@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import { useNode, useNodeStatus } from '@/api/admin/useNodes';
 import Spinner from '@/components/elements/Spinner';
 import { useTranslation } from '@/i18n/I18nProvider';
+import { regionLabel } from '@/lib/regions';
 import { cn } from '@/lib/utils';
 import CalagopusNodePanel from './CalagopusNodePanel';
 
@@ -42,7 +43,7 @@ const Resource = ({
                 />
             </div>
             <p className='mt-2 text-xs text-cream-400/60'>
-                {t('admin.nodes.of_allocated', { used: formatBytes(allocated), total: formatBytes(total) })}
+                {t('ui.admin.nodes.of_allocated', { used: formatBytes(allocated), total: formatBytes(total) })}
             </p>
         </div>
     );
@@ -56,7 +57,7 @@ const Stat = ({ label, value }: { label: string; value: string }) => (
 );
 
 const NodeOverviewContainer = () => {
-    const { t } = useTranslation();
+    const { t, locale } = useTranslation();
     const { id } = useParams<'id'>();
     const { data: node } = useNode(id);
     const { data: status } = useNodeStatus(id);
@@ -70,30 +71,30 @@ const NodeOverviewContainer = () => {
     }
 
     const daemonVersion = !status
-        ? t('admin.nodes.daemon_checking')
+        ? t('ui.admin.nodes.daemon_checking')
         : !status.up
-          ? t('admin.nodes.daemon_unreachable')
+          ? t('ui.admin.nodes.daemon_unreachable')
           : !status.version
-            ? t('admin.nodes.daemon_unknown')
+            ? t('ui.admin.nodes.daemon_unknown')
             : `v${status.version} (${
                   status.up_to_date === true
-                      ? t('admin.nodes.daemon_up_to_date')
+                      ? t('ui.admin.nodes.daemon_up_to_date')
                       : status.up_to_date === false
-                        ? t('admin.nodes.daemon_update_to', { version: status.latest ?? '' })
-                        : t('admin.nodes.daemon_status_unknown')
+                        ? t('ui.admin.nodes.daemon_update_to', { version: status.latest ?? '' })
+                        : t('ui.admin.nodes.daemon_status_unknown')
               })`;
 
     return (
         <div className='space-y-4'>
             <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
                 <Resource
-                    title={t('admin.common.memory')}
+                    title={t('ui.admin.common.memory')}
                     percent={node.memory_percent}
                     allocated={node.allocated_memory}
                     total={node.total_memory}
                 />
                 <Resource
-                    title={t('admin.common.disk')}
+                    title={t('ui.admin.common.disk')}
                     percent={node.disk_percent}
                     allocated={node.allocated_disk}
                     total={node.total_disk}
@@ -101,17 +102,18 @@ const NodeOverviewContainer = () => {
             </div>
 
             <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-                <Stat label={t('admin.nodes.daemon_version')} value={daemonVersion} />
-                <Stat label={t('admin.common.fqdn')} value={node.fqdn} />
-                <Stat label={t('admin.nodes.internal_fqdn')} value={node.internal_fqdn || '—'} />
-                <Stat label={t('admin.nodes.scheme')} value={node.scheme.toUpperCase()} />
-                <Stat label={t('admin.nodes.location')} value={node.location?.short ?? '—'} />
-                <Stat label={t('admin.nodes.daemon')} value={node.daemonType} />
-                <Stat label={t('admin.nodes.backup_storage')} value={node.backupDisk.replace(/_/g, ' ')} />
-                <Stat label={t('common.server')} value={String(node.servers_count)} />
+                <Stat label={t('ui.admin.nodes.daemon_version')} value={daemonVersion} />
+                <Stat label={t('ui.admin.common.fqdn')} value={node.fqdn} />
+                <Stat label={t('ui.admin.nodes.internal_fqdn')} value={node.internal_fqdn || '—'} />
+                <Stat label={t('ui.admin.nodes.scheme')} value={node.scheme.toUpperCase()} />
+                <Stat label={t('ui.admin.nodes.location')} value={node.location?.short ?? '—'} />
+                <Stat label={t('ui.admin.locations.region')} value={regionLabel(node.region, locale) || '—'} />
+                <Stat label={t('ui.admin.nodes.daemon')} value={node.daemonType} />
+                <Stat label={t('ui.admin.nodes.backup_storage')} value={node.backupDisk.replace(/_/g, ' ')} />
+                <Stat label={t('ui.common.server')} value={String(node.servers_count)} />
                 <Stat
-                    label={t('admin.nodes.maintenance_mode')}
-                    value={node.maintenance_mode ? t('common.enabled') : t('common.disabled')}
+                    label={t('ui.admin.nodes.maintenance_mode')}
+                    value={node.maintenance_mode ? t('ui.common.enabled') : t('ui.common.disabled')}
                 />
             </div>
 

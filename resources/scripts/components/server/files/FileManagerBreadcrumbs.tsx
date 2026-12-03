@@ -54,7 +54,7 @@ const FileManagerBreadcrumbs = ({ renderLeft, withinFileEditor, isNewFile }: Pro
         <div className={`group select-none flex grow-0 items-center text-sm overflow-x-hidden`}>
             {renderLeft || <div className={`w-12`} />}
             <NavLink to={`/server/${id}/files`} className={`px-1 text-zinc-200 no-underline hover:text-zinc-100`}>
-                {t('server.files.root')}
+                {t('ui.server.files.root')}
             </NavLink>
             <svg
                 xmlns='http://www.w3.org/2000/svg'

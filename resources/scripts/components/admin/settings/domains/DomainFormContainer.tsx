@@ -64,7 +64,7 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
 
         if (session) {
             setConfig((current) => ({ ...current, session_id: session }));
-            toast.success(t('admin.settings.atproto_connected'));
+            toast.success(t('ui.admin.settings.atproto_connected'));
         }
 
         if (error) {
@@ -105,16 +105,16 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
             if (domain) {
                 await updateDomain(domain.id, payload());
                 await onSaved();
-                toast.success(t('admin.settings.domain_updated'));
+                toast.success(t('ui.admin.settings.domain_updated'));
             } else {
                 const created = await createDomain(payload());
                 await onSaved();
-                toast.success(t('admin.settings.domain_created'));
+                toast.success(t('ui.admin.settings.domain_created'));
                 navigate(`/settings/domains/${created.id}`);
             }
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.settings.domain_save_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.domain_save_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -125,9 +125,9 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
 
         try {
             await testDomainConnection({ dns_provider: provider, dns_config: mergeConfig(schema, config) });
-            toast.success(t('admin.settings.connection_successful'));
+            toast.success(t('ui.admin.settings.connection_successful'));
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.buckets.connection_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.buckets.connection_failed')));
         } finally {
             setTesting(false);
         }
@@ -136,7 +136,7 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
     const connectAtproto = () => {
         const identifier = atprotoIdentifier.trim();
         if (!identifier) {
-            toast.error(t('admin.settings.atproto_required'));
+            toast.error(t('ui.admin.settings.atproto_required'));
             return;
         }
 
@@ -155,10 +155,10 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
         try {
             await deleteDomain(domain.id);
             await onSaved();
-            toast.success(t('admin.settings.domain_deleted'));
+            toast.success(t('ui.admin.settings.domain_deleted'));
             navigate('/settings/domains');
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.settings.domain_delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.settings.domain_delete_failed')));
             setDeleting(false);
             setConfirmDelete(false);
         }
@@ -175,7 +175,7 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
             >
                 <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
                     <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-                        <Field label={t('admin.settings.domain_name')} error={errors.name}>
+                        <Field label={t('ui.admin.settings.domain_name')} error={errors.name}>
                             <Input.Text
                                 autoComplete='off'
                                 placeholder='example.com'
@@ -183,7 +183,7 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
                                 onChange={(e) => setName(e.target.value)}
                             />
                         </Field>
-                        <Field label={t('admin.settings.dns_provider')} error={errors.dns_provider}>
+                        <Field label={t('ui.admin.settings.dns_provider')} error={errors.dns_provider}>
                             <Dropdown
                                 value={provider}
                                 onChange={(value) => {
@@ -201,20 +201,20 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
                 </div>
 
                 <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.settings.provider_config')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.settings.provider_config')}</h2>
                     {errors.dns_config && <p className='text-xs text-brand-600'>{errors.dns_config}</p>}
 
                     {isMarque ? (
                         <div className='space-y-4'>
                             <Field
-                                label={t('admin.settings.atproto_account')}
-                                hint={t('admin.settings.atproto_account_hint')}
+                                label={t('ui.admin.settings.atproto_account')}
+                                hint={t('ui.admin.settings.atproto_account_hint')}
                                 error={errors['dns_config.session_id']}
                             >
                                 <Dropdown
                                     value={config.session_id ?? ''}
                                     onChange={(value) => setConfig({ ...config, session_id: value })}
-                                    placeholder={t('admin.settings.no_account_connected')}
+                                    placeholder={t('ui.admin.settings.no_account_connected')}
                                     options={atprotoSessions.map((session) => ({
                                         value: session.id,
                                         label: session.handle ?? session.did,
@@ -224,8 +224,8 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
                             </Field>
                             <div className='grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2 items-center'>
                                 <Field
-                                    label={t('admin.settings.connect_new_account')}
-                                    hint={t('admin.settings.connect_new_account_hint')}
+                                    label={t('ui.admin.settings.connect_new_account')}
+                                    hint={t('ui.admin.settings.connect_new_account_hint')}
                                 >
                                     <Input.Text
                                         autoComplete='off'
@@ -235,15 +235,17 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
                                     />
                                 </Field>
                                 <Button type='button' variant='secondary' onClick={connectAtproto}>
-                                    {t('admin.settings.connect_atproto')}
+                                    {t('ui.admin.settings.connect_atproto')}
                                 </Button>
                             </div>
 
                             <div className='space-y-4 border-t border-mocha-400 pt-4'>
-                                <p className='text-xs text-cream-400/60'>{t('admin.settings.app_password_notice')}</p>
+                                <p className='text-xs text-cream-400/60'>
+                                    {t('ui.admin.settings.app_password_notice')}
+                                </p>
                                 <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                                     <Field
-                                        label={t('admin.settings.handle_or_did')}
+                                        label={t('ui.admin.settings.handle_or_did')}
                                         error={errors['dns_config.identifier']}
                                     >
                                         <Input.Text
@@ -254,7 +256,7 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
                                         />
                                     </Field>
                                     <Field
-                                        label={t('admin.settings.app_password')}
+                                        label={t('ui.admin.settings.app_password')}
                                         error={errors['dns_config.app_password']}
                                     >
                                         <Input.Text
@@ -265,8 +267,8 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
                                         />
                                     </Field>
                                     <Field
-                                        label={t('admin.settings.pds_url')}
-                                        hint={t('admin.settings.pds_url_hint')}
+                                        label={t('ui.admin.settings.pds_url')}
+                                        hint={t('ui.admin.settings.pds_url_hint')}
                                         error={errors['dns_config.pds_url']}
                                     >
                                         <Input.Text
@@ -288,50 +290,63 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
                                     hint={field.description}
                                     error={errors[`dns_config.${key}`]}
                                 >
-                                    <Input.Text
-                                        type={field.sensitive ? 'password' : 'text'}
-                                        autoComplete='off'
-                                        value={config[key] ?? field.default ?? ''}
-                                        onChange={(e) => setConfig({ ...config, [key]: e.target.value })}
-                                    />
+                                    {field.options ? (
+                                        <Dropdown
+                                            value={config[key] ?? field.default ?? ''}
+                                            onChange={(value) => setConfig({ ...config, [key]: value })}
+                                            options={Object.entries(field.options).map(([value, label]) => ({
+                                                value,
+                                                label,
+                                            }))}
+                                        />
+                                    ) : (
+                                        <Input.Text
+                                            type={field.sensitive ? 'password' : 'text'}
+                                            autoComplete='off'
+                                            value={config[key] ?? field.default ?? ''}
+                                            onChange={(e) => setConfig({ ...config, [key]: e.target.value })}
+                                        />
+                                    )}
                                 </Field>
                             ))}
                             {schema && Object.keys(schema).length === 0 && (
-                                <p className='text-xs text-cream-400/60'>{t('admin.settings.no_provider_options')}</p>
+                                <p className='text-xs text-cream-400/60'>
+                                    {t('ui.admin.settings.no_provider_options')}
+                                </p>
                             )}
                         </div>
                     )}
 
                     <div>
                         <Button type='button' variant='secondary' onClick={test} disabled={testing}>
-                            {t('admin.buckets.test_connection')}
+                            {t('ui.admin.buckets.test_connection')}
                         </Button>
                     </div>
                 </div>
 
                 <div className='space-y-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
                     <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-                        <Field label={t('admin.common.status')} error={errors.is_active}>
+                        <Field label={t('ui.admin.common.status')} error={errors.is_active}>
                             <Dropdown
                                 value={isActive ? 'true' : 'false'}
                                 onChange={(value) => setIsActive(value === 'true')}
                                 options={[
-                                    { value: 'true', label: t('common.active') },
-                                    { value: 'false', label: t('common.inactive') },
+                                    { value: 'true', label: t('ui.common.active') },
+                                    { value: 'false', label: t('ui.common.inactive') },
                                 ]}
                             />
                         </Field>
                         <Field
-                            label={t('admin.settings.default_domain')}
+                            label={t('ui.admin.settings.default_domain')}
                             error={errors.is_default}
-                            hint={t('admin.settings.default_domain_hint')}
+                            hint={t('ui.admin.settings.default_domain_hint')}
                         >
                             <Dropdown
                                 value={isDefault ? 'true' : 'false'}
                                 onChange={(value) => setIsDefault(value === 'true')}
                                 options={[
-                                    { value: 'false', label: t('common.no') },
-                                    { value: 'true', label: t('common.yes') },
+                                    { value: 'false', label: t('ui.common.no') },
+                                    { value: 'true', label: t('ui.common.yes') },
                                 ]}
                             />
                         </Field>
@@ -345,38 +360,38 @@ const DomainForm = ({ providers, domain, onSaved }: Props) => {
                         onClick={() => navigate('/settings/domains')}
                         disabled={submitting}
                     >
-                        {t('common.cancel')}
+                        {t('ui.common.cancel')}
                     </Button>
                     <Button type='submit' disabled={submitting}>
-                        {domain ? t('admin.settings.update_domain') : t('admin.settings.create_domain')}
+                        {domain ? t('ui.admin.settings.update_domain') : t('ui.admin.settings.create_domain')}
                     </Button>
                 </div>
             </form>
 
             {domain && (
                 <div className='rounded-xl border border-brand-400/40 bg-brand-400/5 p-4'>
-                    <h2 className='text-sm font-semibold text-brand-400'>{t('admin.settings.delete_domain')}</h2>
-                    <p className='mt-1 text-sm text-cream-400/70'>{t('admin.settings.delete_domain_description')}</p>
+                    <h2 className='text-sm font-semibold text-brand-400'>{t('ui.admin.settings.delete_domain')}</h2>
+                    <p className='mt-1 text-sm text-cream-400/70'>{t('ui.admin.settings.delete_domain_description')}</p>
                     <Button
                         variant='attention'
                         className='mt-3'
                         disabled={domain.active_subdomains_count > 0}
                         onClick={() => setConfirmDelete(true)}
                     >
-                        {t('admin.settings.delete_domain')}
+                        {t('ui.admin.settings.delete_domain')}
                     </Button>
                 </div>
             )}
 
             <Dialog.Confirm
                 open={confirmDelete}
-                title={t('admin.settings.delete_domain')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.settings.delete_domain')}
+                confirm={t('ui.common.delete')}
                 onClose={() => setConfirmDelete(false)}
                 onConfirmed={remove}
                 loading={deleting}
             >
-                {t('admin.settings.delete_domain_confirm')}
+                {t('ui.admin.settings.delete_domain_confirm')}
             </Dialog.Confirm>
         </div>
     );
@@ -400,7 +415,7 @@ const DomainFormContainer = () => {
     if (id && !domain) {
         return (
             <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-8 text-center text-sm text-cream-400/60'>
-                {t('admin.settings.domain_not_found')}
+                {t('ui.admin.settings.domain_not_found')}
             </div>
         );
     }

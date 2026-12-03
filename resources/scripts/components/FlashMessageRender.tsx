@@ -46,7 +46,7 @@ const FlashMessageRender = ({ byKey }: Props) => {
         <div className='space-y-3'>
             {flashes.map((flash) => {
                 const styles = getFlashStyles(flash.type);
-                const flashTitle = flash.title ?? (flash.type === 'error' ? t('common.error') : undefined);
+                const flashTitle = flash.title ?? (flash.type === 'error' ? t('ui.common.error') : undefined);
 
                 return (
                     <Fragment key={flash.id || flash.type + flash.message}>

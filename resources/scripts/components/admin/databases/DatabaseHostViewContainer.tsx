@@ -51,7 +51,7 @@ const DatabaseHostDetails = ({
         setValues((current) => ({ ...current, [key]: value }));
 
     const nodeOptions = [
-        { value: '', label: t('common.none') },
+        { value: '', label: t('ui.common.none') },
         ...(options?.nodes ?? []).map((node) => ({
             value: String(node.id),
             label: node.name,
@@ -67,10 +67,10 @@ const DatabaseHostDetails = ({
             await updateDatabaseHost(host.id, values);
             await onSaved();
             set('password', '');
-            toast.success(t('admin.databases.updated'));
+            toast.success(t('ui.admin.databases.updated'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.databases.update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.databases.update_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -81,10 +81,10 @@ const DatabaseHostDetails = ({
 
         try {
             await deleteDatabaseHost(host.id);
-            toast.success(t('admin.databases.deleted'));
+            toast.success(t('ui.admin.databases.deleted'));
             navigate('/databases');
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.databases.delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.databases.delete_failed')));
             setDeleting(false);
             setConfirmDelete(false);
         }
@@ -100,26 +100,26 @@ const DatabaseHostDetails = ({
                     }}
                     className={cardClass}
                 >
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.databases.details')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.databases.details')}</h2>
 
-                    <Field label={t('admin.common.name')} error={errors.name}>
+                    <Field label={t('ui.admin.common.name')} error={errors.name}>
                         <Input.Text value={values.name} onChange={(event) => set('name', event.target.value)} />
                     </Field>
 
                     <div className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
                         <div className='sm:col-span-2'>
                             <Field
-                                label={t('admin.databases.host')}
+                                label={t('ui.admin.databases.host')}
                                 error={errors.host}
-                                hint={t('admin.databases.host_hint_short')}
+                                hint={t('ui.admin.databases.host_hint_short')}
                             >
                                 <Input.Text value={values.host} onChange={(event) => set('host', event.target.value)} />
                             </Field>
                         </div>
                         <Field
-                            label={t('admin.databases.port')}
+                            label={t('ui.admin.databases.port')}
                             error={errors.port}
-                            hint={t('admin.databases.port_hint')}
+                            hint={t('ui.admin.databases.port_hint')}
                         >
                             <Input.Text
                                 type='number'
@@ -130,16 +130,16 @@ const DatabaseHostDetails = ({
                     </div>
 
                     <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
-                        <Field label={t('admin.common.username')} error={errors.username}>
+                        <Field label={t('ui.admin.common.username')} error={errors.username}>
                             <Input.Text
                                 value={values.username}
                                 onChange={(event) => set('username', event.target.value)}
                             />
                         </Field>
                         <Field
-                            label={t('admin.common.password')}
+                            label={t('ui.admin.common.password')}
                             error={errors.password}
-                            hint={t('admin.databases.password_keep_hint')}
+                            hint={t('ui.admin.databases.password_keep_hint')}
                         >
                             <Input.Text
                                 type='password'
@@ -150,59 +150,60 @@ const DatabaseHostDetails = ({
                     </div>
 
                     <Field
-                        label={t('admin.databases.linked_node')}
+                        label={t('ui.admin.databases.linked_node')}
                         error={errors.node_id}
-                        hint={t('admin.databases.linked_node_hint')}
+                        hint={t('ui.admin.databases.linked_node_hint')}
                     >
                         <Dropdown
                             value={values.node_id}
                             onChange={(value) => set('node_id', value)}
                             options={nodeOptions}
-                            placeholder={t('common.none')}
+                            placeholder={t('ui.common.none')}
                         />
                     </Field>
 
                     <div className='flex justify-end'>
                         <Button type='submit' disabled={submitting}>
-                            {t('common.save')}
+                            {t('ui.common.save')}
                         </Button>
                     </div>
                 </form>
 
                 <div className={cardClass}>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.databases.connection')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.databases.connection')}</h2>
 
                     <dl className='grid grid-cols-1 gap-x-4 gap-y-2 text-sm sm:grid-cols-2'>
-                        <dt className='text-cream-400/60'>{t('admin.common.address')}</dt>
+                        <dt className='text-cream-400/60'>{t('ui.admin.common.address')}</dt>
                         <dd className='font-mono text-cream-100'>
                             {host.host}:{host.port}
                         </dd>
-                        <dt className='text-cream-400/60'>{t('admin.common.username')}</dt>
+                        <dt className='text-cream-400/60'>{t('ui.admin.common.username')}</dt>
                         <dd className='text-cream-100'>{host.username}</dd>
-                        <dt className='text-cream-400/60'>{t('admin.databases.databases')}</dt>
+                        <dt className='text-cream-400/60'>{t('ui.admin.databases.databases')}</dt>
                         <dd className='text-cream-100'>{host.databases.pagination.total}</dd>
                     </dl>
 
                     <p className='text-xs text-brand-400'>
-                        {t('admin.databases.grant_notice_prefix')} <code className='font-mono'>WITH GRANT OPTION</code>{' '}
-                        {t('admin.databases.grant_notice_suffix')}
+                        {t('ui.admin.databases.grant_notice_prefix')}{' '}
+                        <code className='font-mono'>WITH GRANT OPTION</code>{' '}
+                        {t('ui.admin.databases.grant_notice_suffix')}
                     </p>
                 </div>
             </div>
 
             <div className='overflow-hidden rounded-xl border border-mocha-400'>
                 <div className='border-b border-mocha-400 px-4 py-3'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.databases.databases')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.databases.databases')}</h2>
                 </div>
                 <div className='overflow-x-auto'>
                     <table className='w-full text-sm'>
                         <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                             <tr className='border-b border-mocha-400'>
-                                <th className='px-4 py-3'>{t('common.server')}</th>
-                                <th className='px-4 py-3'>{t('admin.databases.database_name')}</th>
-                                <th className='px-4 py-3'>{t('admin.common.username')}</th>
-                                <th className='px-4 py-3'>{t('admin.databases.connections_from')}</th>
-                                <th className='px-4 py-3'>{t('admin.databases.max_connections')}</th>
+                                <th className='px-4 py-3'>{t('ui.common.server')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.databases.database_name')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.common.username')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.databases.connections_from')}</th>
+                                <th className='px-4 py-3'>{t('ui.admin.databases.max_connections')}</th>
                                 <th className='px-4 py-3' />
                             </tr>
                         </thead>
@@ -225,13 +226,13 @@ const DatabaseHostDetails = ({
                                     <td className='px-4 py-3 text-cream-400/70'>{database.username}</td>
                                     <td className='px-4 py-3 font-mono text-cream-400/70'>{database.remote}</td>
                                     <td className='px-4 py-3 text-cream-100'>
-                                        {database.max_connections ?? t('admin.databases.unlimited')}
+                                        {database.max_connections ?? t('ui.admin.databases.unlimited')}
                                     </td>
                                     <td className='px-4 py-3 text-right'>
                                         {database.server && (
                                             <Button asChild size='sm' variant='secondary'>
                                                 <Link to={`/servers/${database.server.id}/database`}>
-                                                    {t('admin.common.manage')}
+                                                    {t('ui.admin.common.manage')}
                                                 </Link>
                                             </Button>
                                         )}
@@ -241,7 +242,7 @@ const DatabaseHostDetails = ({
                             {host.databases.items.length === 0 && (
                                 <tr>
                                     <td colSpan={6} className='px-4 py-6 text-center text-cream-400/50'>
-                                        {t('admin.databases.no_databases')}
+                                        {t('ui.admin.databases.no_databases')}
                                     </td>
                                 </tr>
                             )}
@@ -256,27 +257,27 @@ const DatabaseHostDetails = ({
             </div>
 
             <div className='rounded-xl border border-brand-400/40 bg-brand-400/5 p-4'>
-                <h2 className='text-sm font-semibold text-brand-400'>{t('admin.databases.delete')}</h2>
-                <p className='mt-1 text-sm text-cream-400/70'>{t('admin.databases.delete_description')}</p>
+                <h2 className='text-sm font-semibold text-brand-400'>{t('ui.admin.databases.delete')}</h2>
+                <p className='mt-1 text-sm text-cream-400/70'>{t('ui.admin.databases.delete_description')}</p>
                 <Button
                     variant='attention'
                     className='mt-3'
                     disabled={host.databases.pagination.total > 0}
                     onClick={() => setConfirmDelete(true)}
                 >
-                    {t('admin.databases.delete')}
+                    {t('ui.admin.databases.delete')}
                 </Button>
             </div>
 
             <Dialog.Confirm
                 open={confirmDelete}
-                title={t('admin.databases.delete')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.databases.delete')}
+                confirm={t('ui.common.delete')}
                 loading={deleting}
                 onClose={() => setConfirmDelete(false)}
                 onConfirmed={remove}
             >
-                {t('admin.databases.delete_confirm')}
+                {t('ui.admin.databases.delete_confirm')}
             </Dialog.Confirm>
         </div>
     );
@@ -298,9 +299,9 @@ const DatabaseHostViewContainer = () => {
 
     if (error || !host) {
         return (
-            <PageContentBlock title={t('admin.databases.title_singular')}>
+            <PageContentBlock title={t('ui.admin.databases.title_singular')}>
                 <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-8 text-center text-sm text-cream-400/60'>
-                    {t('admin.databases.not_found')}
+                    {t('ui.admin.databases.not_found')}
                 </div>
             </PageContentBlock>
         );
@@ -309,7 +310,7 @@ const DatabaseHostViewContainer = () => {
     return (
         <PageContentBlock title={host.name}>
             <MainPageHeader direction='column' title={host.name}>
-                <p className='text-sm text-neutral-400'>{t('admin.databases.view_description')}</p>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.databases.view_description')}</p>
             </MainPageHeader>
 
             <DatabaseHostDetails key={host.id} host={host} onSaved={mutate} onPageSelect={setPage} />

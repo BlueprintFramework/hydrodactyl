@@ -64,7 +64,7 @@ const ConfirmPasswordModal = ({
                                 className='text-red-400 mt-0.5 flex-shrink-0'
                             />
                             <div className='text-sm'>
-                                <p className='font-medium text-red-300'>{t('common.warning')}</p>
+                                <p className='font-medium text-red-300'>{t('ui.common.warning')}</p>
                                 <ul className='text-red-400 mt-2 space-y-1 list-disc list-inside'>
                                     {warningItems.map((item, i) => (
                                         <li key={i}>{item}</li>
@@ -81,13 +81,13 @@ const ConfirmPasswordModal = ({
                             htmlFor={`${flashKey}-password`}
                             className='block text-sm font-medium text-zinc-300 mb-1'
                         >
-                            {t('server.backups.password_label')}
+                            {t('ui.server.backups.password_label')}
                         </label>
                         <input
                             id={`${flashKey}-password`}
                             type='password'
                             className='w-full px-4 py-2 rounded-lg outline-hidden bg-[#ffffff17] text-sm border border-zinc-700 focus:border-brand'
-                            placeholder={t('server.backups.password_placeholder')}
+                            placeholder={t('ui.server.backups.password_placeholder')}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             disabled={loading}
@@ -100,13 +100,13 @@ const ConfirmPasswordModal = ({
                                 htmlFor={`${flashKey}-totp`}
                                 className='block text-sm font-medium text-zinc-300 mb-1'
                             >
-                                {t('server.backups.totp_label')}
+                                {t('ui.server.backups.totp_label')}
                             </label>
                             <input
                                 id={`${flashKey}-totp`}
                                 type='text'
                                 className='w-full px-4 py-2 rounded-lg outline-hidden bg-[#ffffff17] text-sm border border-zinc-700 focus:border-brand'
-                                placeholder={t('server.backups.totp_placeholder')}
+                                placeholder={t('ui.server.backups.totp_placeholder')}
                                 maxLength={6}
                                 value={totpCode}
                                 onChange={(e) => setTotpCode(e.target.value.replace(/[^0-9]/g, ''))}
@@ -119,11 +119,11 @@ const ConfirmPasswordModal = ({
 
             <Dialog.Footer>
                 <Button onClick={handleClose} variant='secondary' disabled={loading}>
-                    {t('common.cancel')}
+                    {t('ui.common.cancel')}
                 </Button>
                 <Button onClick={handleConfirm} variant='attention' disabled={loading || !password}>
                     {loading && <Spinner size='small' />}
-                    {loading ? t('server.backups.processing') : (confirmText ?? t('common.confirm'))}
+                    {loading ? t('ui.server.backups.processing') : (confirmText ?? t('ui.common.confirm'))}
                 </Button>
             </Dialog.Footer>
         </Dialog>

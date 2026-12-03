@@ -25,9 +25,9 @@ const EggLayout = () => {
 
     if (error || !egg) {
         return (
-            <PageContentBlock title={t('admin.nests.title_singular')}>
+            <PageContentBlock title={t('ui.admin.nests.title_singular')}>
                 <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-8 text-center text-sm text-cream-400/60'>
-                    {t('admin.nests.not_found')}
+                    {t('ui.admin.nests.not_found')}
                 </div>
             </PageContentBlock>
         );
@@ -35,9 +35,9 @@ const EggLayout = () => {
 
     const base = `/eggs/${egg.id}`;
     const tabs = [
-        { label: t('admin.nests.tab_configuration'), to: base, end: true },
-        { label: t('admin.nests.tab_variables'), to: `${base}/variables`, end: false },
-        { label: t('admin.nests.tab_scripts'), to: `${base}/scripts`, end: false },
+        { label: t('ui.admin.nests.tab_configuration'), to: base, end: true },
+        { label: t('ui.admin.nests.tab_variables'), to: `${base}/variables`, end: false },
+        { label: t('ui.admin.nests.tab_scripts'), to: `${base}/scripts`, end: false },
     ];
 
     const classes = ({ isActive }: { isActive: boolean }) =>
@@ -52,7 +52,7 @@ const EggLayout = () => {
         <PageContentBlock title={egg.name}>
             <MainPageHeader direction='column' title={egg.name}>
                 <p className='text-sm text-neutral-400'>
-                    {egg.description || egg.nest?.name || t('admin.nests.title_singular')}
+                    {egg.description || egg.nest?.name || t('ui.admin.nests.title_singular')}
                 </p>
             </MainPageHeader>
 

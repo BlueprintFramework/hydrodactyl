@@ -22,7 +22,9 @@ function PermissionRoute({ children, permission }: Props): JSX.Element {
         return <>{children}</>;
     }
 
-    return <ServerError title={t('errors.access_denied.title')} message={t('errors.access_denied.description')} />;
+    return (
+        <ServerError title={t('ui.errors.access_denied.title')} message={t('ui.errors.access_denied.description')} />
+    );
 }
 
 export default PermissionRoute;

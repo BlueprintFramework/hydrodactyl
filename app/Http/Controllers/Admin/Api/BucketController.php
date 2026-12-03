@@ -186,7 +186,7 @@ class BucketController extends Controller
 
             $bucket = $request->input('bucket_name');
             $key = '_hydrodactyl_test_' . time();
-            $message = __('admin/s3.new.test_file_content');
+            $message = __('admin.s3.new.test_file_content');
             $content = str_repeat($message . "\n", (int) (10 * 1024 * 1024 / (strlen($message) + 1)));
 
             $client->putObject([
@@ -198,17 +198,17 @@ class BucketController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => __('admin/s3.view.details.test_connection_success', ['key' => $key]),
+                'message' => __('admin.s3.view.details.test_connection_success', ['key' => $key]),
             ]);
         } catch (AwsException $exception) {
             return response()->json([
                 'success' => false,
-                'message' => __('admin/s3.view.details.test_connection_s3_error', ['error' => $exception->getAwsErrorMessage() ?: $exception->getMessage()]),
+                'message' => __('admin.s3.view.details.test_connection_s3_error', ['error' => $exception->getAwsErrorMessage() ?: $exception->getMessage()]),
             ], 400);
         } catch (\Exception $exception) {
             return response()->json([
                 'success' => false,
-                'message' => __('admin/s3.view.details.test_connection_failed_error', ['error' => $exception->getMessage()]),
+                'message' => __('admin.s3.view.details.test_connection_failed_error', ['error' => $exception->getMessage()]),
             ], 400);
         }
     }

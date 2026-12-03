@@ -54,7 +54,7 @@ const EditUserContainer = () => {
     const isLoading = fetching || (!subuser && subusers.length === 0);
 
     return (
-        <ServerContentBlock title={t('server.users.edit_title')} className='p-0!'>
+        <ServerContentBlock title={t('ui.server.users.edit_title')} className='p-0!'>
             {subuser && <ServerHeader />}
 
             {isLoading ? (
@@ -63,8 +63,8 @@ const EditUserContainer = () => {
                 </div>
             ) : !subuser ? (
                 <div className='px-4 py-16 text-center sm:px-14'>
-                    <h1 className='text-sm font-medium text-zinc-100'>{t('server.users.not_found_title')}</h1>
-                    <p className='mt-1 text-sm text-zinc-400'>{t('server.users.not_found_description')}</p>
+                    <h1 className='text-sm font-medium text-zinc-100'>{t('ui.server.users.not_found_title')}</h1>
+                    <p className='mt-1 text-sm text-zinc-400'>{t('ui.server.users.not_found_description')}</p>
                 </div>
             ) : (
                 <div className='flex flex-col gap-12 px-4 py-8 sm:px-14 sm:py-14'>
@@ -87,8 +87,8 @@ const EditUserContainer = () => {
                                     }`}
                                 >
                                     {subuser.twoFactorEnabled
-                                        ? t('server.users.mfa_enabled')
-                                        : t('server.users.mfa_disabled')}
+                                        ? t('ui.server.users.mfa_enabled')
+                                        : t('ui.server.users.mfa_disabled')}
                                 </span>
                             </div>
                             <p className='mt-1 truncate text-xs text-zinc-400'>{subuser.email}</p>

@@ -28,14 +28,14 @@ const AliasInput = ({ nodeId, allocation }: { nodeId: string; allocation: NodeAl
 
     const save = useDebouncedCallback((alias: string) => {
         void setAllocationAlias(nodeId, allocation.id, alias).catch((error) =>
-            toast.error(errorToMessage(error, t('admin.nodes.alias_save_failed'))),
+            toast.error(errorToMessage(error, t('ui.admin.nodes.alias_save_failed'))),
         );
     }, 500);
 
     return (
         <Input.Text
             value={value}
-            placeholder={t('common.none')}
+            placeholder={t('ui.common.none')}
             onChange={(event) => {
                 setValue(event.target.value);
                 save(event.target.value);
@@ -99,14 +99,14 @@ const NodeAllocationContainer = () => {
                     .map((port) => port.trim())
                     .filter(Boolean),
             });
-            toast.success(t('admin.nodes.allocations_added'));
+            toast.success(t('ui.admin.nodes.allocations_added'));
             setIp('');
             setAlias('');
             setPorts('');
             await mutate();
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.nodes.allocations_add_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nodes.allocations_add_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -121,11 +121,11 @@ const NodeAllocationContainer = () => {
 
         try {
             await deleteAllocation(nodeId, confirmSingle.id);
-            toast.success(t('admin.nodes.allocation_deleted'));
+            toast.success(t('ui.admin.nodes.allocation_deleted'));
             await mutate();
             setConfirmSingle(undefined);
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.nodes.allocation_delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nodes.allocation_delete_failed')));
         } finally {
             setBusy(false);
         }
@@ -136,12 +136,12 @@ const NodeAllocationContainer = () => {
 
         try {
             await deleteAllocations(nodeId, selected);
-            toast.success(t('admin.nodes.allocations_deleted'));
+            toast.success(t('ui.admin.nodes.allocations_deleted'));
             setSelected([]);
             await mutate();
             setConfirmMultiple(false);
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.nodes.allocations_delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nodes.allocations_delete_failed')));
         } finally {
             setBusy(false);
         }
@@ -152,12 +152,12 @@ const NodeAllocationContainer = () => {
 
         try {
             await deleteAllocationBlock(nodeId, blockIp);
-            toast.success(t('admin.nodes.block_deleted', { ip: blockIp }));
+            toast.success(t('ui.admin.nodes.block_deleted', { ip: blockIp }));
             setBlockIp('');
             await mutate();
             setConfirmBlock(false);
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.nodes.allocations_delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nodes.allocations_delete_failed')));
         } finally {
             setBusy(false);
         }
@@ -168,12 +168,12 @@ const NodeAllocationContainer = () => {
 
         try {
             const updated = await updateAllocationAliases(nodeId, bulkIp || null, bulkAlias);
-            toast.success(t('admin.nodes.aliases_updated', { count: updated }));
+            toast.success(t('ui.admin.nodes.aliases_updated', { count: updated }));
             setBulkAlias('');
             await mutate();
             setConfirmBulkAlias(false);
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.nodes.aliases_update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nodes.aliases_update_failed')));
         } finally {
             setBusy(false);
         }
@@ -184,9 +184,9 @@ const NodeAllocationContainer = () => {
             <div className='flex flex-col gap-4 lg:col-span-2'>
                 {selected.length > 0 && (
                     <div className='flex items-center justify-between rounded-lg bg-brand-400/10 px-3 py-2 text-sm text-brand-400'>
-                        <span>{t('admin.nodes.selected_count', { count: selected.length })}</span>
+                        <span>{t('ui.admin.nodes.selected_count', { count: selected.length })}</span>
                         <Button variant='attention' size='sm' onClick={() => setConfirmMultiple(true)}>
-                            {t('admin.nodes.delete_selected')}
+                            {t('ui.admin.nodes.delete_selected')}
                         </Button>
                     </div>
                 )}
@@ -204,10 +204,10 @@ const NodeAllocationContainer = () => {
                                         }
                                     />
                                 </th>
-                                <th className='px-3 py-3'>{t('admin.nodes.ip_address')}</th>
-                                <th className='px-3 py-3'>{t('admin.nodes.ip_alias')}</th>
-                                <th className='px-3 py-3'>{t('admin.common.port')}</th>
-                                <th className='px-3 py-3'>{t('admin.nodes.assigned_to')}</th>
+                                <th className='px-3 py-3'>{t('ui.admin.nodes.ip_address')}</th>
+                                <th className='px-3 py-3'>{t('ui.admin.nodes.ip_alias')}</th>
+                                <th className='px-3 py-3'>{t('ui.admin.common.port')}</th>
+                                <th className='px-3 py-3'>{t('ui.admin.nodes.assigned_to')}</th>
                                 <th className='px-3 py-3' />
                             </tr>
                         </thead>
@@ -247,7 +247,7 @@ const NodeAllocationContainer = () => {
                                                 size='sm'
                                                 onClick={() => setConfirmSingle(allocation)}
                                             >
-                                                {t('common.delete')}
+                                                {t('ui.common.delete')}
                                             </Button>
                                         )}
                                     </td>
@@ -256,7 +256,7 @@ const NodeAllocationContainer = () => {
                             {allocations.length === 0 && (
                                 <tr>
                                     <td colSpan={6} className='px-3 py-8 text-center text-cream-400/50'>
-                                        {t('admin.nodes.allocations_empty')}
+                                        {t('ui.admin.nodes.allocations_empty')}
                                     </td>
                                 </tr>
                             )}
@@ -275,9 +275,9 @@ const NodeAllocationContainer = () => {
                     }}
                     className='flex flex-col gap-4 rounded-xl border border-mocha-400 bg-mocha-500 p-4'
                 >
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.nodes.assign_title')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.nodes.assign_title')}</h2>
 
-                    <Field label={t('admin.nodes.ip_address')} error={errors.allocation_ip}>
+                    <Field label={t('ui.admin.nodes.ip_address')} error={errors.allocation_ip}>
                         <Input.Text
                             list='node-allocation-ips'
                             value={ip}
@@ -292,9 +292,9 @@ const NodeAllocationContainer = () => {
                     </Field>
 
                     <Field
-                        label={t('admin.nodes.ip_alias')}
+                        label={t('ui.admin.nodes.ip_alias')}
                         error={errors.allocation_alias}
-                        hint={t('admin.nodes.ip_alias_hint')}
+                        hint={t('ui.admin.nodes.ip_alias_hint')}
                     >
                         <Input.Text
                             value={alias}
@@ -304,9 +304,9 @@ const NodeAllocationContainer = () => {
                     </Field>
 
                     <Field
-                        label={t('admin.nodes.ports')}
+                        label={t('ui.admin.nodes.ports')}
                         error={errors.allocation_ports ?? errors['allocation_ports.0']}
-                        hint={t('admin.nodes.ports_hint')}
+                        hint={t('ui.admin.nodes.ports_hint')}
                     >
                         <Input.Text
                             value={ports}
@@ -317,46 +317,46 @@ const NodeAllocationContainer = () => {
 
                     <div className='flex justify-end'>
                         <Button type='submit' disabled={submitting}>
-                            {t('common.submit')}
+                            {t('ui.common.submit')}
                         </Button>
                     </div>
                 </form>
 
                 <div className='rounded-xl border border-mocha-400 bg-mocha-500 p-4'>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.nodes.bulk_alias_title')}</h2>
-                    <p className='mt-1 text-xs text-cream-400/60'>{t('admin.nodes.bulk_alias_description')}</p>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.nodes.bulk_alias_title')}</h2>
+                    <p className='mt-1 text-xs text-cream-400/60'>{t('ui.admin.nodes.bulk_alias_description')}</p>
                     <div className='mt-3 space-y-4'>
-                        <Field label={t('admin.nodes.ip_address')}>
+                        <Field label={t('ui.admin.nodes.ip_address')}>
                             <Dropdown
                                 value={bulkIp}
                                 onChange={setBulkIp}
                                 options={[
-                                    { value: '', label: t('admin.nodes.all_ips') },
+                                    { value: '', label: t('ui.admin.nodes.all_ips') },
                                     ...data.ips.map((value) => ({ value, label: value })),
                                 ]}
                             />
                         </Field>
-                        <Field label={t('admin.nodes.alias')} hint={t('admin.nodes.alias_clear_hint')}>
+                        <Field label={t('ui.admin.nodes.alias')} hint={t('ui.admin.nodes.alias_clear_hint')}>
                             <Input.Text
                                 value={bulkAlias}
-                                placeholder={t('common.none')}
+                                placeholder={t('ui.common.none')}
                                 onChange={(event) => setBulkAlias(event.target.value)}
                             />
                         </Field>
                     </div>
                     <Button className='mt-3' onClick={() => setConfirmBulkAlias(true)}>
-                        {t('admin.nodes.apply_alias')}
+                        {t('ui.admin.nodes.apply_alias')}
                     </Button>
                 </div>
 
                 <div className='rounded-xl border border-brand-400/40 bg-brand-400/5 p-4'>
-                    <h2 className='text-sm font-semibold text-brand-400'>{t('admin.nodes.delete_block_title')}</h2>
-                    <p className='mt-1 text-xs text-cream-400/70'>{t('admin.nodes.delete_block_description')}</p>
+                    <h2 className='text-sm font-semibold text-brand-400'>{t('ui.admin.nodes.delete_block_title')}</h2>
+                    <p className='mt-1 text-xs text-cream-400/70'>{t('ui.admin.nodes.delete_block_description')}</p>
                     <div className='mt-3'>
                         <Dropdown
                             value={blockIp}
                             onChange={setBlockIp}
-                            placeholder={t('admin.nodes.select_ip')}
+                            placeholder={t('ui.admin.nodes.select_ip')}
                             options={data.ips.map((value) => ({ value, label: value }))}
                         />
                     </div>
@@ -366,20 +366,20 @@ const NodeAllocationContainer = () => {
                         disabled={!blockIp}
                         onClick={() => setConfirmBlock(true)}
                     >
-                        {t('admin.nodes.delete_allocations')}
+                        {t('ui.admin.nodes.delete_allocations')}
                     </Button>
                 </div>
             </div>
 
             <Dialog.Confirm
                 open={!!confirmSingle}
-                title={t('admin.nodes.delete_allocation_title')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.nodes.delete_allocation_title')}
+                confirm={t('ui.common.delete')}
                 loading={busy}
                 onClose={() => setConfirmSingle(undefined)}
                 onConfirmed={removeSingle}
             >
-                {t('admin.nodes.delete_allocation_confirm', {
+                {t('ui.admin.nodes.delete_allocation_confirm', {
                     ip: confirmSingle?.ip ?? '',
                     port: confirmSingle?.port ?? '',
                 })}
@@ -387,37 +387,39 @@ const NodeAllocationContainer = () => {
 
             <Dialog.Confirm
                 open={confirmMultiple}
-                title={t('admin.nodes.delete_allocations')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.nodes.delete_allocations')}
+                confirm={t('ui.common.delete')}
                 loading={busy}
                 onClose={() => setConfirmMultiple(false)}
                 onConfirmed={removeSelected}
             >
-                {t('admin.nodes.delete_allocations_confirm', { count: selected.length })}
+                {t('ui.admin.nodes.delete_allocations_confirm', { count: selected.length })}
             </Dialog.Confirm>
 
             <Dialog.Confirm
                 open={confirmBlock}
-                title={t('admin.nodes.delete_block_title')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.nodes.delete_block_title')}
+                confirm={t('ui.common.delete')}
                 loading={busy}
                 onClose={() => setConfirmBlock(false)}
                 onConfirmed={removeBlock}
             >
-                {t('admin.nodes.delete_block_confirm', { ip: blockIp })}
+                {t('ui.admin.nodes.delete_block_confirm', { ip: blockIp })}
             </Dialog.Confirm>
 
             <Dialog.Confirm
                 open={confirmBulkAlias}
-                title={t('admin.nodes.update_alias_title')}
-                confirm={t('common.apply')}
+                title={t('ui.admin.nodes.update_alias_title')}
+                confirm={t('ui.common.apply')}
                 loading={busy}
                 onClose={() => setConfirmBulkAlias(false)}
                 onConfirmed={applyBulkAlias}
             >
-                {t('admin.nodes.update_alias_confirm', {
-                    alias: bulkAlias ? `"${bulkAlias}"` : t('admin.nodes.alias_blank'),
-                    target: bulkIp ? t('admin.nodes.target_ip', { ip: bulkIp }) : t('admin.nodes.target_every_ip'),
+                {t('ui.admin.nodes.update_alias_confirm', {
+                    alias: bulkAlias ? `"${bulkAlias}"` : t('ui.admin.nodes.alias_blank'),
+                    target: bulkIp
+                        ? t('ui.admin.nodes.target_ip', { ip: bulkIp })
+                        : t('ui.admin.nodes.target_every_ip'),
                 })}
             </Dialog.Confirm>
         </div>

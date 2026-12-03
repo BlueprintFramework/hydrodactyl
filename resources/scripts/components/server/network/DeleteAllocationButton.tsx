@@ -44,15 +44,15 @@ const DeleteAllocationButton = ({ allocation }: Props) => {
             <Dialog.Confirm
                 open={confirm}
                 onClose={() => setConfirm(false)}
-                title={t('server.network.remove_title')}
-                confirm={t('common.delete')}
+                title={t('ui.server.network.remove_title')}
+                confirm={t('ui.common.delete')}
                 onConfirmed={deleteAllocation}
             >
-                {t('server.network.remove_confirm')}
+                {t('ui.server.network.remove_confirm')}
             </Dialog.Confirm>
             <Button variant='attention' size='sm' onClick={() => setConfirm(true)} className='flex items-center gap-2'>
                 <TrashBin width={22} height={22} fill='currentColor' />
-                <span className='hidden sm:inline'>{t('common.delete')}</span>
+                <span className='hidden sm:inline'>{t('ui.common.delete')}</span>
             </Button>
         </>
     );

@@ -74,8 +74,8 @@ const Console = () => {
     const scrollDownHelperAddon = useMemo(
         () =>
             new ScrollDownHelperAddon(() => ({
-                ariaLabel: latestT.current('server.console.scroll_aria'),
-                title: latestT.current('server.console.scroll_title'),
+                ariaLabel: latestT.current('ui.server.console.scroll_aria'),
+                title: latestT.current('ui.server.console.scroll_title'),
             })),
         [],
     );
@@ -162,7 +162,7 @@ const Console = () => {
             switch (status) {
                 // Sent by either the source or target node if a failure occurs.
                 case 'failure':
-                    terminal.writeln(`${TERMINAL_PRELUDE}${t('server.console.transfer_failed')}\u001b[0m`);
+                    terminal.writeln(`${TERMINAL_PRELUDE}${t('ui.server.console.transfer_failed')}\u001b[0m`);
                     return;
             }
         },
@@ -177,7 +177,7 @@ const Console = () => {
 
     const handlePowerChangeEvent = useCallback(
         (state: string) =>
-            terminal.writeln(`${TERMINAL_PRELUDE}${t('server.console.server_marked_as', { state })}\u001b[0m`),
+            terminal.writeln(`${TERMINAL_PRELUDE}${t('ui.server.console.server_marked_as', { state })}\u001b[0m`),
         [terminal, t],
     );
 
@@ -261,12 +261,12 @@ const Console = () => {
         const content = getTerminalBufferText(terminal.buffer.active);
 
         if (!content) {
-            toast.error(t('server.console.nothing_to_copy'));
+            toast.error(t('ui.server.console.nothing_to_copy'));
             return;
         }
 
         if (!navigator.clipboard) {
-            toast.error(t('server.console.clipboard_unavailable'));
+            toast.error(t('ui.server.console.clipboard_unavailable'));
             return;
         }
 
@@ -274,14 +274,14 @@ const Console = () => {
             .writeText(content)
             .then(() => {
                 setCopiedConsole(true);
-                toast.success(t('server.console.copied_to_clipboard'));
+                toast.success(t('ui.server.console.copied_to_clipboard'));
 
                 if (copyResetTimerRef.current) {
                     clearTimeout(copyResetTimerRef.current);
                 }
                 copyResetTimerRef.current = setTimeout(() => setCopiedConsole(false), 2000);
             })
-            .catch(() => toast.error(t('server.console.copy_failed')));
+            .catch(() => toast.error(t('ui.server.console.copy_failed')));
     }, [terminal, t]);
 
     useEffect(
@@ -441,8 +441,8 @@ const Console = () => {
                         shape='round'
                         className='absolute top-4 right-4 z-20 gap-1.5 bg-mocha-400/90 backdrop-blur'
                         onClick={handleCopyConsole}
-                        aria-label={t('server.console.copy_full_output')}
-                        title={t('server.console.copy_full_output')}
+                        aria-label={t('ui.server.console.copy_full_output')}
+                        title={t('ui.server.console.copy_full_output')}
                     >
                         <HugeiconsIcon
                             size={16}
@@ -450,7 +450,7 @@ const Console = () => {
                             icon={copiedConsole ? Tick02Icon : Copy01Icon}
                             className='size-4'
                         />
-                        {copiedConsole ? t('server.console.copied') : t('server.console.copy')}
+                        {copiedConsole ? t('ui.server.console.copied') : t('ui.server.console.copy')}
                     </Button>
                 </div>
 
@@ -460,8 +460,8 @@ const Console = () => {
                             ref={inputRef}
                             className='w-full'
                             type={'text'}
-                            placeholder={t('server.console.enter_command')}
-                            aria-label={t('server.console.command_input_aria')}
+                            placeholder={t('ui.server.console.enter_command')}
+                            aria-label={t('ui.server.console.command_input_aria')}
                             disabled={!instance || !connected}
                             onKeyDown={handleCommandKeyDown}
                             autoCorrect={'off'}

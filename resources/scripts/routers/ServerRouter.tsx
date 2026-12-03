@@ -251,7 +251,7 @@ const ServerRouter = () => {
         <Fragment key={'server-router'}>
             {!uuid || !id ? (
                 error ? (
-                    <ServerError title={t('errors.something_went_wrong')} message={error} />
+                    <ServerError title={t('ui.errors.something_went_wrong')} message={error} />
                 ) : null
             ) : (
                 <>
@@ -293,15 +293,15 @@ const ServerRouter = () => {
                                     <DropdownMenuContent className='z-99999 select-none relative' sideOffset={8}>
                                         {rootAdmin && (
                                             <DropdownMenuItem onSelect={onSelectManageServer}>
-                                                {t('panel.manage_server')}
+                                                {t('ui.panel.manage_server')}
                                                 <span className='ml-2 z-10 rounded-full bg-brand px-2 py-1 text-xs select-none'>
-                                                    {t('panel.staff')}
+                                                    {t('ui.panel.staff')}
                                                 </span>
                                             </DropdownMenuItem>
                                         )}
                                         <DropdownMenuSeparator />
                                         <DropdownMenuItem onSelect={onTriggerLogout}>
-                                            {t('panel.log_out')}
+                                            {t('ui.panel.log_out')}
                                         </DropdownMenuItem>
                                     </DropdownMenuContent>
                                 </DropdownMenu>
@@ -348,7 +348,7 @@ const ServerRouter = () => {
                             <div className='shrink-0'>
                                 <div aria-hidden className='mt-8 mb-4 bg-[#ffffff33] min-h-[1px] w-full'></div>
                                 <StatBlock
-                                    title={t('server.console.sidebar_label')}
+                                    title={t('ui.server.console.sidebar_label')}
                                     className='p-4 bg-[#ffffff09] border-[1px] border-[#ffffff11] shadow-xs rounded-xl text-center hover:cursor-default'
                                 >
                                     {serverName}

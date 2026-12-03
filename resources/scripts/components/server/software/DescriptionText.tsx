@@ -38,7 +38,7 @@ const DescriptionText = ({ description, id: _id }: Props) => {
             {isLong && !showFull ? (
                 <>
                     {description.slice(0, MAX_DESCRIPTION_LENGTH)}...{' '}
-                    <span {...toggleProps}>{t('server.software.show_more')}</span>
+                    <span {...toggleProps}>{t('ui.server.software.show_more')}</span>
                 </>
             ) : (
                 <>
@@ -46,7 +46,7 @@ const DescriptionText = ({ description, id: _id }: Props) => {
                     {isLong && (
                         <>
                             {' '}
-                            <span {...toggleProps}>{t('server.software.show_less')}</span>
+                            <span {...toggleProps}>{t('ui.server.software.show_less')}</span>
                         </>
                     )}
                 </>

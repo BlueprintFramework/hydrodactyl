@@ -50,15 +50,15 @@ const PermissionsField = ({
     const { t } = useTranslation();
 
     return (
-        <Field label={t('admin.nests.permissions')}>
+        <Field label={t('ui.admin.nests.permissions')}>
             <div className='flex flex-col gap-2'>
                 <div className='flex items-center gap-2'>
                     <Checkbox checked={viewable} onCheckedChange={(checked) => onViewableChange(checked === true)} />
-                    <span className='text-sm text-cream-100'>{t('admin.nests.users_can_view')}</span>
+                    <span className='text-sm text-cream-100'>{t('ui.admin.nests.users_can_view')}</span>
                 </div>
                 <div className='flex items-center gap-2'>
                     <Checkbox checked={editable} onCheckedChange={(checked) => onEditableChange(checked === true)} />
-                    <span className='text-sm text-cream-100'>{t('admin.nests.users_can_edit')}</span>
+                    <span className='text-sm text-cream-100'>{t('ui.admin.nests.users_can_edit')}</span>
                 </div>
             </div>
         </Field>
@@ -107,7 +107,7 @@ const CreateVariableDialog = ({
                 rules,
             });
             await onCreated();
-            toast.success(t('admin.nests.variable_created'));
+            toast.success(t('ui.admin.nests.variable_created'));
             setName('');
             setDescription('');
             setEnvVariable('');
@@ -118,14 +118,19 @@ const CreateVariableDialog = ({
             onClose();
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.nests.variable_create_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nests.variable_create_failed')));
         } finally {
             setSubmitting(false);
         }
     };
 
     return (
-        <Dialog open={open} title={t('admin.nests.create_variable')} onClose={close} preventExternalClose={submitting}>
+        <Dialog
+            open={open}
+            title={t('ui.admin.nests.create_variable')}
+            onClose={close}
+            preventExternalClose={submitting}
+        >
             <div className='mt-4'>
                 <form
                     id='create-variable-form'
@@ -135,27 +140,31 @@ const CreateVariableDialog = ({
                     }}
                     className='flex flex-col gap-4'
                 >
-                    <Field label={t('admin.common.name')} error={errors.name} hint={t('admin.nests.var_name_hint')}>
+                    <Field
+                        label={t('ui.admin.common.name')}
+                        error={errors.name}
+                        hint={t('ui.admin.nests.var_name_hint')}
+                    >
                         <Input.Text value={name} onChange={(event) => setName(event.target.value)} />
                     </Field>
                     <Field
-                        label={t('admin.common.description')}
+                        label={t('ui.admin.common.description')}
                         error={errors.description}
-                        hint={t('admin.nests.var_description_hint')}
+                        hint={t('ui.admin.nests.var_description_hint')}
                     >
                         <Input.Text value={description} onChange={(event) => setDescription(event.target.value)} />
                     </Field>
                     <Field
-                        label={t('admin.nests.env_variable')}
+                        label={t('ui.admin.nests.env_variable')}
                         error={errors.env_variable}
-                        hint={t('admin.nests.env_variable_hint')}
+                        hint={t('ui.admin.nests.env_variable_hint')}
                     >
                         <Input.Text value={envVariable} onChange={(event) => setEnvVariable(event.target.value)} />
                     </Field>
                     <Field
-                        label={t('admin.nests.default_value')}
+                        label={t('ui.admin.nests.default_value')}
                         error={errors.default_value}
-                        hint={t('admin.nests.default_value_hint')}
+                        hint={t('ui.admin.nests.default_value_hint')}
                     >
                         <Input.Text value={defaultValue} onChange={(event) => setDefaultValue(event.target.value)} />
                     </Field>
@@ -166,18 +175,18 @@ const CreateVariableDialog = ({
                         onEditableChange={setEditable}
                     />
                     <Field
-                        label={t('admin.nests.input_rules_field')}
+                        label={t('ui.admin.nests.input_rules_field')}
                         error={errors.rules}
-                        hint={t('admin.nests.input_rules_hint')}
+                        hint={t('ui.admin.nests.input_rules_hint')}
                     >
                         <Input.Text value={rules} onChange={(event) => setRules(event.target.value)} />
                     </Field>
                     <Dialog.Footer>
                         <Button type='button' variant='secondary' onClick={close} disabled={submitting}>
-                            {t('common.cancel')}
+                            {t('ui.common.cancel')}
                         </Button>
                         <Button type='submit' form='create-variable-form' disabled={submitting}>
-                            {t('common.create')}
+                            {t('ui.common.create')}
                         </Button>
                     </Dialog.Footer>
                 </form>
@@ -227,10 +236,10 @@ const VariableCard = ({
         try {
             await updateEggVariable(eggId, variable.id, values);
             await onChanged();
-            toast.success(t('admin.nests.variable_updated'));
+            toast.success(t('ui.admin.nests.variable_updated'));
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.nests.variable_update_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nests.variable_update_failed')));
         } finally {
             setSubmitting(false);
         }
@@ -242,9 +251,9 @@ const VariableCard = ({
         try {
             await deleteEggVariable(eggId, variable.id);
             await onChanged();
-            toast.success(t('admin.nests.variable_deleted'));
+            toast.success(t('ui.admin.nests.variable_deleted'));
         } catch (error) {
-            toast.error(errorToMessage(error, t('admin.nests.variable_delete_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nests.variable_delete_failed')));
             setDeleting(false);
             setConfirmDelete(false);
         }
@@ -261,22 +270,22 @@ const VariableCard = ({
             <h2 className='text-sm font-semibold text-cream-50'>
                 {variable.required && (
                     <span className='mr-2 rounded-full bg-brand-400/20 px-2 py-0.5 text-[10px] uppercase text-brand-400'>
-                        {t('admin.nests.required_badge')}
+                        {t('ui.admin.nests.required_badge')}
                     </span>
                 )}
                 {values.name || variable.name}
             </h2>
 
-            <Field label={t('admin.common.name')} error={errors.name}>
+            <Field label={t('ui.admin.common.name')} error={errors.name}>
                 <Input.Text value={values.name} onChange={(event) => set('name', event.target.value)} />
             </Field>
-            <Field label={t('admin.common.description')} error={errors.description}>
+            <Field label={t('ui.admin.common.description')} error={errors.description}>
                 <Input.Text value={values.description} onChange={(event) => set('description', event.target.value)} />
             </Field>
-            <Field label={t('admin.nests.env_variable')} error={errors.env_variable}>
+            <Field label={t('ui.admin.nests.env_variable')} error={errors.env_variable}>
                 <Input.Text value={values.env_variable} onChange={(event) => set('env_variable', event.target.value)} />
             </Field>
-            <Field label={t('admin.nests.default_value')} error={errors.default_value}>
+            <Field label={t('ui.admin.nests.default_value')} error={errors.default_value}>
                 <Input.Text
                     value={values.default_value}
                     onChange={(event) => set('default_value', event.target.value)}
@@ -288,28 +297,28 @@ const VariableCard = ({
                 onViewableChange={(checked) => toggleOption('user_viewable', checked)}
                 onEditableChange={(checked) => toggleOption('user_editable', checked)}
             />
-            <Field label={t('admin.nests.input_rules_field')} error={errors.rules}>
+            <Field label={t('ui.admin.nests.input_rules_field')} error={errors.rules}>
                 <Input.Text value={values.rules} onChange={(event) => set('rules', event.target.value)} />
             </Field>
 
             <div className='flex items-center justify-between'>
                 <Button type='button' variant='attention' onClick={() => setConfirmDelete(true)}>
-                    {t('common.delete')}
+                    {t('ui.common.delete')}
                 </Button>
                 <Button type='submit' disabled={submitting}>
-                    {t('common.save')}
+                    {t('ui.common.save')}
                 </Button>
             </div>
 
             <Dialog.Confirm
                 open={confirmDelete}
-                title={t('admin.nests.delete_variable')}
-                confirm={t('common.delete')}
+                title={t('ui.admin.nests.delete_variable')}
+                confirm={t('ui.common.delete')}
                 loading={deleting}
                 onClose={() => setConfirmDelete(false)}
                 onConfirmed={remove}
             >
-                {t('admin.nests.delete_variable_confirm')}
+                {t('ui.admin.nests.delete_variable_confirm')}
             </Dialog.Confirm>
         </form>
     );
@@ -334,13 +343,13 @@ const EggVariablesContainer = () => {
     return (
         <div className='flex flex-col gap-4'>
             <div className='flex items-center justify-between'>
-                <h2 className='text-sm font-semibold text-cream-50'>{t('admin.nests.variables_title')}</h2>
-                <Button onClick={() => setCreateOpen(true)}>{t('admin.nests.create_new_variable')}</Button>
+                <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.nests.variables_title')}</h2>
+                <Button onClick={() => setCreateOpen(true)}>{t('ui.admin.nests.create_new_variable')}</Button>
             </div>
 
             {data.data.length === 0 ? (
                 <div className={cardClass}>
-                    <p className='text-sm text-cream-400/50'>{t('admin.nests.no_variables')}</p>
+                    <p className='text-sm text-cream-400/50'>{t('ui.admin.nests.no_variables')}</p>
                 </div>
             ) : (
                 <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>

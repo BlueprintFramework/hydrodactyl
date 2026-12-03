@@ -40,7 +40,7 @@ const ApplicationApiCreateContainer = () => {
     }
 
     const resourceLabel = (resource: string) => {
-        const key = `admin.api.resources.${resource}`;
+        const key = `ui.admin.api.resources.${resource}`;
         const translated = t(key as TranslationKey);
 
         return translated === key ? labelFor(resource) : translated;
@@ -60,20 +60,20 @@ const ApplicationApiCreateContainer = () => {
         try {
             await createApplicationApiKey(payload);
             await mutate();
-            toast.success(t('admin.api.created'));
+            toast.success(t('ui.admin.api.created'));
             navigate('/api');
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.api.create_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.api.create_failed')));
         } finally {
             setSubmitting(false);
         }
     };
 
     return (
-        <PageContentBlock title={t('admin.api.new_credentials')}>
-            <MainPageHeader direction='column' title={t('admin.api.new_credentials')}>
-                <p className='text-sm text-neutral-400'>{t('admin.api.create_description')}</p>
+        <PageContentBlock title={t('ui.admin.api.new_credentials')}>
+            <MainPageHeader direction='column' title={t('ui.admin.api.new_credentials')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.api.create_description')}</p>
             </MainPageHeader>
 
             <form
@@ -84,7 +84,7 @@ const ApplicationApiCreateContainer = () => {
                 className='grid grid-cols-1 gap-4 lg:grid-cols-3'
             >
                 <div className={`${cardClass} lg:col-span-2`}>
-                    <h2 className='text-sm font-semibold text-cream-50'>{t('admin.api.select_permissions')}</h2>
+                    <h2 className='text-sm font-semibold text-cream-50'>{t('ui.admin.api.select_permissions')}</h2>
                     <div className='overflow-hidden rounded-lg border border-mocha-400'>
                         <table className='w-full text-sm'>
                             <tbody>
@@ -100,13 +100,16 @@ const ApplicationApiCreateContainer = () => {
                                                 options={[
                                                     {
                                                         value: String(data.permissions.read),
-                                                        label: t('admin.api.read'),
+                                                        label: t('ui.admin.api.read'),
                                                     },
                                                     {
                                                         value: String(data.permissions.read_write),
-                                                        label: t('admin.api.read_write'),
+                                                        label: t('ui.admin.api.read_write'),
                                                     },
-                                                    { value: String(data.permissions.none), label: t('common.none') },
+                                                    {
+                                                        value: String(data.permissions.none),
+                                                        label: t('ui.common.none'),
+                                                    },
                                                 ]}
                                             />
                                         </td>
@@ -118,13 +121,17 @@ const ApplicationApiCreateContainer = () => {
                 </div>
 
                 <div className={cardClass}>
-                    <Field label={t('admin.common.description')} error={errors.memo} hint={t('admin.api.memo_hint')}>
+                    <Field
+                        label={t('ui.admin.common.description')}
+                        error={errors.memo}
+                        hint={t('ui.admin.api.memo_hint')}
+                    >
                         <Input.Text value={memo} onChange={(event) => setMemo(event.target.value)} />
                     </Field>
-                    <p className='text-xs text-cream-400/60'>{t('admin.api.warning')}</p>
+                    <p className='text-xs text-cream-400/60'>{t('ui.admin.api.warning')}</p>
                     <div className='flex justify-end'>
                         <Button type='submit' disabled={submitting}>
-                            {t('admin.api.create_credentials')}
+                            {t('ui.admin.api.create_credentials')}
                         </Button>
                     </div>
                 </div>

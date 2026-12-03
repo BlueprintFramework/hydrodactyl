@@ -31,26 +31,26 @@ const NodeCreateContainer = () => {
 
         try {
             const node = await createNode(values);
-            toast.success(t('admin.nodes.created'));
+            toast.success(t('ui.admin.nodes.created'));
             navigate(`/nodes/${node.id}`);
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.nodes.create_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.nodes.create_failed')));
         } finally {
             setSubmitting(false);
         }
     };
 
     return (
-        <PageContentBlock title={t('admin.nodes.create')}>
-            <MainPageHeader direction='column' title={t('admin.nodes.create')}>
-                <p className='text-sm text-neutral-400'>{t('admin.nodes.create_description')}</p>
+        <PageContentBlock title={t('ui.admin.nodes.create')}>
+            <MainPageHeader direction='column' title={t('ui.admin.nodes.create')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.nodes.create_description')}</p>
             </MainPageHeader>
 
             <NodeForm
                 options={options}
                 initialValues={emptyNodeValues}
-                submitLabel={t('admin.nodes.create')}
+                submitLabel={t('ui.admin.nodes.create')}
                 submitting={submitting}
                 errors={errors}
                 onSubmit={submit}

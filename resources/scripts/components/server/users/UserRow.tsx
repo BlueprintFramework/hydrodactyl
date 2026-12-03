@@ -44,11 +44,13 @@ const UserRow = ({ subuser }: Props) => {
                                 : 'text-zinc-400 bg-zinc-500/20 border border-zinc-500/30'
                         }`}
                     >
-                        {subuser.twoFactorEnabled ? t('server.users.mfa_enabled') : t('server.users.mfa_disabled')}
+                        {subuser.twoFactorEnabled
+                            ? t('ui.server.users.mfa_enabled')
+                            : t('ui.server.users.mfa_disabled')}
                     </span>
                 </div>
                 <p className='text-xs text-zinc-400'>
-                    {t('server.users.permissions_assigned', {
+                    {t('ui.server.users.permissions_assigned', {
                         count: subuser.permissions.filter((permission) => permission !== 'websocket.connect').length,
                     })}
                 </p>
@@ -63,7 +65,7 @@ const UserRow = ({ subuser }: Props) => {
                                 size='sm'
                                 className='p-2'
                                 onClick={handleEditClick}
-                                title={t('server.users.edit_subuser')}
+                                title={t('ui.server.users.edit_subuser')}
                             >
                                 <Pencil width={22} height={22} fill='currentColor' />
                             </Button>

@@ -55,14 +55,14 @@ const getTimezoneInfo = (serverTimezone: string, t: Translate, dateFnsLocale: Lo
         // - values mean ahead of UTC
         offsetDifferenceMinutes = userOffsetValue - serverOffsetValue;
     } catch {
-        serverOffsetString = t('common.unknown');
+        serverOffsetString = t('ui.common.unknown');
         isServerTimezoneValid = false;
     }
 
     let differenceDescription = '';
     let hasDifference = false;
     if (!isServerTimezoneValid) {
-        differenceDescription = t('server.schedules.timezone.unknown_difference');
+        differenceDescription = t('ui.server.schedules.timezone.unknown_difference');
         hasDifference = true;
     } else if (offsetDifferenceMinutes !== 0) {
         hasDifference = true;
@@ -75,11 +75,11 @@ const getTimezoneInfo = (serverTimezone: string, t: Translate, dateFnsLocale: Lo
             // whole hours
             const wholeHourKey = isAhead
                 ? absDifferenceHours === 1
-                    ? 'server.schedules.timezone.ahead_one'
-                    : 'server.schedules.timezone.ahead_other'
+                    ? 'ui.server.schedules.timezone.ahead_one'
+                    : 'ui.server.schedules.timezone.ahead_other'
                 : absDifferenceHours === 1
-                  ? 'server.schedules.timezone.behind_one'
-                  : 'server.schedules.timezone.behind_other';
+                  ? 'ui.server.schedules.timezone.behind_one'
+                  : 'ui.server.schedules.timezone.behind_other';
 
             differenceDescription = t(wholeHourKey, { count: absDifferenceHours });
         } else {
@@ -90,18 +90,18 @@ const getTimezoneInfo = (serverTimezone: string, t: Translate, dateFnsLocale: Lo
             if (hours > 0) {
                 differenceDescription = t(
                     isAhead
-                        ? 'server.schedules.timezone.hours_minutes_ahead'
-                        : 'server.schedules.timezone.hours_minutes_behind',
+                        ? 'ui.server.schedules.timezone.hours_minutes_ahead'
+                        : 'ui.server.schedules.timezone.hours_minutes_behind',
                     { hours, minutes },
                 );
             } else {
                 const minuteKey = isAhead
                     ? minutes === 1
-                        ? 'server.schedules.timezone.minutes_ahead_one'
-                        : 'server.schedules.timezone.minutes_ahead_other'
+                        ? 'ui.server.schedules.timezone.minutes_ahead_one'
+                        : 'ui.server.schedules.timezone.minutes_ahead_other'
                     : minutes === 1
-                      ? 'server.schedules.timezone.minutes_behind_one'
-                      : 'server.schedules.timezone.minutes_behind_other';
+                      ? 'ui.server.schedules.timezone.minutes_behind_one'
+                      : 'ui.server.schedules.timezone.minutes_behind_other';
 
                 differenceDescription = t(minuteKey, { count: minutes });
             }
@@ -144,12 +144,12 @@ const getCronDescription = (
         // cronstrue returns the same localized parse-error message for any
         // invalid expression; detect it without hardcoding English copy.
         if (description === cronstrue.toString('invalid', options)) {
-            return t('server.schedules.cron.invalid');
+            return t('ui.server.schedules.cron.invalid');
         }
 
         return description;
     } catch {
-        return t('server.schedules.cron.invalid_period');
+        return t('ui.server.schedules.cron.invalid_period');
     }
 };
 
@@ -160,7 +160,7 @@ const EditScheduleModal = ({ schedule, visible, onDismissed, ...props }: Props) 
     const uuid = ServerContext.useStoreState((state) => state.server.data?.uuid);
     const appendSchedule = ServerContext.useStoreActions((actions) => actions.schedules.appendSchedule);
     const storedTimezone = useStoreState((state) => state.settings.data?.timezone);
-    const serverTimezone = storedTimezone || t('common.unknown');
+    const serverTimezone = storedTimezone || t('ui.common.unknown');
 
     const timezoneInfo = useMemo(() => {
         return getTimezoneInfo(serverTimezone, t, dateFnsLocale);
@@ -231,21 +231,21 @@ const EditScheduleModal = ({ schedule, visible, onDismissed, ...props }: Props) 
                         onDismissed={onDismissed}
                         {...props}
                         showSpinnerOverlay={isSubmitting}
-                        title={schedule ? t('server.schedules.edit_title') : t('server.schedules.create_title')}
+                        title={schedule ? t('ui.server.schedules.edit_title') : t('ui.server.schedules.create_title')}
                     >
                         <Form>
                             <FlashMessageRender byKey={'schedule:edit'} />
                             <Field
                                 name={'name'}
-                                label={t('server.schedules.name_label')}
-                                description={t('server.schedules.name_description')}
+                                label={t('ui.server.schedules.name_label')}
+                                description={t('ui.server.schedules.name_description')}
                             />
                             <div className={`grid grid-cols-2 sm:grid-cols-5 gap-4 mt-6 [&_label]:min-h-10`}>
-                                <Field name={'minute'} label={t('server.schedules.cron.minute')} />
-                                <Field name={'hour'} label={t('server.schedules.cron.hour')} />
-                                <Field name={'dayOfWeek'} label={t('server.schedules.field_day_of_week')} />
-                                <Field name={'dayOfMonth'} label={t('server.schedules.field_day_of_month')} />
-                                <Field name={'month'} label={t('server.schedules.cron.month')} />
+                                <Field name={'minute'} label={t('ui.server.schedules.cron.minute')} />
+                                <Field name={'hour'} label={t('ui.server.schedules.cron.hour')} />
+                                <Field name={'dayOfWeek'} label={t('ui.server.schedules.field_day_of_week')} />
+                                <Field name={'dayOfMonth'} label={t('ui.server.schedules.field_day_of_month')} />
+                                <Field name={'month'} label={t('ui.server.schedules.cron.month')} />
                             </div>
                             <a
                                 href='https://crontab.guru/'
@@ -253,7 +253,7 @@ const EditScheduleModal = ({ schedule, visible, onDismissed, ...props }: Props) 
                                 rel='noreferrer'
                                 className='text-zinc-500 text-xs hover:text-zinc-300 transition-colors'
                             >
-                                {t('server.schedules.cron_help')}
+                                {t('ui.server.schedules.cron_help')}
                             </a>
 
                             <div className={`mt-1 p-3 rounded-lg bg-zinc-800/50 border border-zinc-700/50`}>
@@ -261,12 +261,12 @@ const EditScheduleModal = ({ schedule, visible, onDismissed, ...props }: Props) 
                             </div>
 
                             <p className={`text-zinc-400 text-xs mt-2`}>
-                                {t('server.schedules.cron_syntax_description')}
+                                {t('ui.server.schedules.cron_syntax_description')}
                             </p>
 
                             {timezoneInfo.isDifferent && (
                                 <p className={'text-zinc-500 text-xs my-2'}>
-                                    {t('server.schedules.timezone.notice', {
+                                    {t('ui.server.schedules.timezone.notice', {
                                         timezone: formatTimezoneDisplay(
                                             timezoneInfo.server.timezone,
                                             timezoneInfo.server.offset,
@@ -275,7 +275,7 @@ const EditScheduleModal = ({ schedule, visible, onDismissed, ...props }: Props) 
                                     {timezoneInfo.hasDifference && (
                                         <>
                                             {' '}
-                                            {t('server.schedules.timezone.difference_suffix', {
+                                            {t('ui.server.schedules.timezone.difference_suffix', {
                                                 difference: timezoneInfo.difference,
                                             })}
                                         </>
@@ -286,13 +286,13 @@ const EditScheduleModal = ({ schedule, visible, onDismissed, ...props }: Props) 
                             <div className='my-3 space-y-3'>
                                 <FormikSwitchV2
                                     name={'onlyWhenOnline'}
-                                    description={t('server.schedules.only_when_online_description')}
-                                    label={t('server.schedules.only_when_online_label')}
+                                    description={t('ui.server.schedules.only_when_online_description')}
+                                    label={t('ui.server.schedules.only_when_online_label')}
                                 />
                                 <FormikSwitchV2
                                     name={'enabled'}
-                                    description={t('server.schedules.enabled_description')}
-                                    label={t('server.schedules.enabled_label')}
+                                    description={t('ui.server.schedules.enabled_description')}
+                                    label={t('ui.server.schedules.enabled_label')}
                                 />
                             </div>
                             <div className={`mb-6 text-right`}>
@@ -302,7 +302,7 @@ const EditScheduleModal = ({ schedule, visible, onDismissed, ...props }: Props) 
                                     type={'submit'}
                                     disabled={isSubmitting}
                                 >
-                                    {schedule ? t('server.schedules.save_changes') : t('server.schedules.create')}
+                                    {schedule ? t('ui.server.schedules.save_changes') : t('ui.server.schedules.create')}
                                 </Button>
                             </div>
                         </Form>

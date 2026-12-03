@@ -25,8 +25,8 @@ const emptyValues: MountValues = {
 };
 
 const boolOptions = (t: Translate) => [
-    { value: 'false', label: t('admin.common.false') },
-    { value: 'true', label: t('admin.common.true') },
+    { value: 'false', label: t('ui.admin.common.false') },
+    { value: 'true', label: t('ui.admin.common.true') },
 ];
 
 const CreateMountDialog = ({
@@ -58,20 +58,20 @@ const CreateMountDialog = ({
 
         try {
             await createMount(values);
-            toast.success(t('admin.mounts.created'));
+            toast.success(t('ui.admin.mounts.created'));
             setValues(emptyValues);
             onCreated();
             onClose();
         } catch (error) {
             setErrors(parseValidationErrors(error));
-            toast.error(errorToMessage(error, t('admin.mounts.create_failed')));
+            toast.error(errorToMessage(error, t('ui.admin.mounts.create_failed')));
         } finally {
             setSubmitting(false);
         }
     };
 
     return (
-        <Dialog open={open} title={t('admin.mounts.create')} onClose={close} preventExternalClose={submitting}>
+        <Dialog open={open} title={t('ui.admin.mounts.create')} onClose={close} preventExternalClose={submitting}>
             <div className='mt-4'>
                 <form
                     id='create-mount-form'
@@ -81,13 +81,13 @@ const CreateMountDialog = ({
                     }}
                     className='flex flex-col gap-4'
                 >
-                    <Field label={t('admin.common.name')} error={errors.name} hint={t('admin.mounts.name_hint')}>
+                    <Field label={t('ui.admin.common.name')} error={errors.name} hint={t('ui.admin.mounts.name_hint')}>
                         <Input.Text value={values.name} onChange={(event) => set('name', event.target.value)} />
                     </Field>
                     <Field
-                        label={t('admin.common.description')}
+                        label={t('ui.admin.common.description')}
                         error={errors.description}
-                        hint={t('admin.mounts.description_hint')}
+                        hint={t('ui.admin.mounts.description_hint')}
                     >
                         <Input.Text
                             value={values.description}
@@ -96,25 +96,25 @@ const CreateMountDialog = ({
                     </Field>
                     <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
                         <Field
-                            label={t('admin.mounts.source')}
+                            label={t('ui.admin.mounts.source')}
                             error={errors.source}
-                            hint={t('admin.mounts.source_hint')}
+                            hint={t('ui.admin.mounts.source_hint')}
                         >
                             <Input.Text value={values.source} onChange={(event) => set('source', event.target.value)} />
                         </Field>
                         <Field
-                            label={t('admin.mounts.target')}
+                            label={t('ui.admin.mounts.target')}
                             error={errors.target}
-                            hint={t('admin.mounts.target_hint')}
+                            hint={t('ui.admin.mounts.target_hint')}
                         >
                             <Input.Text value={values.target} onChange={(event) => set('target', event.target.value)} />
                         </Field>
                     </div>
                     <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
                         <Field
-                            label={t('admin.mounts.read_only')}
+                            label={t('ui.admin.mounts.read_only')}
                             error={errors.read_only}
-                            hint={t('admin.mounts.read_only_hint')}
+                            hint={t('ui.admin.mounts.read_only_hint')}
                         >
                             <Dropdown
                                 value={String(values.read_only)}
@@ -123,9 +123,9 @@ const CreateMountDialog = ({
                             />
                         </Field>
                         <Field
-                            label={t('admin.mounts.user_mountable')}
+                            label={t('ui.admin.mounts.user_mountable')}
                             error={errors.user_mountable}
-                            hint={t('admin.mounts.user_mountable_hint')}
+                            hint={t('ui.admin.mounts.user_mountable_hint')}
                         >
                             <Dropdown
                                 value={String(values.user_mountable)}
@@ -136,10 +136,10 @@ const CreateMountDialog = ({
                     </div>
                     <Dialog.Footer>
                         <Button type='button' variant='secondary' onClick={close} disabled={submitting}>
-                            {t('common.cancel')}
+                            {t('ui.common.cancel')}
                         </Button>
                         <Button type='submit' form='create-mount-form' disabled={submitting}>
-                            {t('common.create')}
+                            {t('ui.common.create')}
                         </Button>
                     </Dialog.Footer>
                 </form>
@@ -162,26 +162,26 @@ const MountsContainer = () => {
     }
 
     return (
-        <PageContentBlock title={t('admin.nav.mounts')}>
-            <MainPageHeader direction='column' title={t('admin.nav.mounts')}>
-                <p className='text-sm text-neutral-400'>{t('admin.mounts.description')}</p>
+        <PageContentBlock title={t('ui.admin.nav.mounts')}>
+            <MainPageHeader direction='column' title={t('ui.admin.nav.mounts')}>
+                <p className='text-sm text-neutral-400'>{t('ui.admin.mounts.description')}</p>
             </MainPageHeader>
 
             <div className='mb-4 flex justify-end'>
-                <Button onClick={() => setCreateOpen(true)}>{t('admin.mounts.create')}</Button>
+                <Button onClick={() => setCreateOpen(true)}>{t('ui.admin.mounts.create')}</Button>
             </div>
 
             <div className='overflow-x-auto rounded-xl border border-mocha-400'>
                 <table className='w-full text-sm'>
                     <thead className='text-left text-xs uppercase tracking-wide text-cream-400/60'>
                         <tr className='border-b border-mocha-400'>
-                            <th className='px-4 py-3'>{t('admin.common.id')}</th>
-                            <th className='px-4 py-3'>{t('admin.common.name')}</th>
-                            <th className='px-4 py-3'>{t('admin.mounts.source')}</th>
-                            <th className='px-4 py-3'>{t('admin.mounts.target')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.mounts.eggs')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.common.nodes')}</th>
-                            <th className='px-4 py-3 text-center'>{t('admin.common.servers')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.id')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.common.name')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.mounts.source')}</th>
+                            <th className='px-4 py-3'>{t('ui.admin.mounts.target')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.mounts.eggs')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.common.nodes')}</th>
+                            <th className='px-4 py-3 text-center'>{t('ui.admin.common.servers')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -207,7 +207,7 @@ const MountsContainer = () => {
                         {data.length === 0 && (
                             <tr>
                                 <td colSpan={7} className='px-4 py-8 text-center text-cream-400/50'>
-                                    {t('admin.mounts.empty')}
+                                    {t('ui.admin.mounts.empty')}
                                 </td>
                             </tr>
                         )}
